@@ -140,7 +140,7 @@ the plugin's `companion/` folder, as it uses the plugin's reader):
 python3 wowf_sync.py --once --print
 
 # MQTT: set Transport to MQTT with the same broker
-pip install paho-mqtt        # or have mosquitto_pub installed
+pip install paho-mqtt
 python3 wowf_sync.py --mqtt-host 192.168.1.10
 
 # No broker? Copy a file to the Pi over SSH (key login), and set

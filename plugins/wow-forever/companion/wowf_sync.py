@@ -14,7 +14,7 @@ game's ``WTF`` folder for SavedVariables written on logout or ``/reload``:
 It turns them into one JSON document and delivers it to the plugin by MQTT
 (retained, so the Pi gets it even after a restart), by copying a file to the
 Pi with ``scp``, or by writing a local file. Python 3.8+, standard library
-only; ``paho-mqtt`` (or the ``mosquitto_pub`` command) is needed for MQTT.
+only; ``paho-mqtt`` is needed for MQTT.
 
 Examples::
 
@@ -39,7 +39,7 @@ import json
 import logging
 import os
 import shutil
-import subprocess  # nosec B404 - scp/mosquitto_pub with argument lists, no shell
+import subprocess  # nosec B404 - only runs scp, with an argument list and no shell
 import sys
 import tempfile
 import time
@@ -114,40 +114,26 @@ def source_mtimes(wtf: str) -> Tuple[float, ...]:
 # ----------------------------------------------------------------------
 
 def publish_mqtt(payload: str, args: argparse.Namespace) -> bool:
-    """Publish ``payload`` retained to the broker, with paho-mqtt if installed, else ``mosquitto_pub``.
+    """Publish ``payload`` retained to the broker with paho-mqtt.
 
-    Note: ``mosquitto_pub`` takes the password as an argument, which other local
-    users can see in the process list; install paho-mqtt to avoid that.
+    There is deliberately no ``mosquitto_pub`` fallback: it takes the password
+    as a command-line argument, which other local users can read in the
+    process list.
     """
     try:
         import paho.mqtt.publish as publish  # type: ignore
     except ImportError:
-        publish = None
-    if publish is not None:
-        auth = {"username": args.mqtt_user, "password": args.mqtt_password or None} if args.mqtt_user else None
-        try:
-            publish.single(args.topic, payload, qos=1, retain=True, hostname=args.mqtt_host,
-                           port=args.mqtt_port, auth=auth, tls={} if args.tls else None,
-                           client_id=f"wowf-sync-{os.getpid()}")
-            return True
-        except Exception as exc:  # noqa: BLE001 - report and retry next change
-            LOG.error("MQTT publish to %s failed: %s", args.mqtt_host, exc)
-            return False
-    tool = shutil.which("mosquitto_pub")
-    if not tool:
-        LOG.error("MQTT needs paho-mqtt (pip install paho-mqtt) or mosquitto_pub")
+        LOG.error("MQTT needs paho-mqtt: pip install paho-mqtt")
         return False
-    cmd = [tool, "-h", args.mqtt_host, "-p", str(args.mqtt_port), "-t", args.topic, "-r", "-q", "1", "-s"]
-    if args.mqtt_user:
-        cmd += ["-u", args.mqtt_user]
-        if args.mqtt_password:
-            cmd += ["-P", args.mqtt_password]
-    if args.tls:
-        cmd += ["--capath", "/etc/ssl/certs"]
-    result = subprocess.run(cmd, input=payload.encode(), capture_output=True, timeout=30, check=False)  # nosec B603
-    if result.returncode != 0:
-        LOG.error("mosquitto_pub failed: %s", result.stderr.decode(errors="replace").strip())
-    return result.returncode == 0
+    auth = {"username": args.mqtt_user, "password": args.mqtt_password or None} if args.mqtt_user else None
+    try:
+        publish.single(args.topic, payload, qos=1, retain=True, hostname=args.mqtt_host,
+                       port=args.mqtt_port, auth=auth, tls={} if args.tls else None,
+                       client_id=f"wowf-sync-{os.getpid()}")
+        return True
+    except Exception as exc:  # noqa: BLE001 - report and retry next change
+        LOG.error("MQTT publish to %s failed: %s", args.mqtt_host, exc)
+        return False
 
 
 def write_file(payload: str, path: str) -> bool:
@@ -171,7 +157,9 @@ def copy_scp(payload: str, target: str) -> bool:
         fh.write(payload)
         tmp = fh.name
     try:
-        result = subprocess.run([tool, "-q", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "--", tmp, target],  # nosec B603
+        # Argument list, no shell: ``target`` can't inject shell syntax, and the
+        # "--" stops a target starting with "-" being read as an scp option.
+        result = subprocess.run([tool, "-q", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "--", tmp, target],  # nosec B603 # nosemgrep
                                 capture_output=True, timeout=60, check=False)
         if result.returncode != 0:
             LOG.error("scp to %s failed: %s", target, result.stderr.decode(errors="replace").strip())

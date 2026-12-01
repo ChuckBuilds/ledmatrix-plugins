@@ -43,7 +43,7 @@ class Session:
 
     def post(self, url, **kw):
         self.calls.append(("POST", url))
-        return Resp(200, {"access_token": "tok", "expires_in": 3600})
+        return Resp(200, {"access_token": "tok", "expires_in": 3600})  # nosec B105 - fake token for the test double
 
     def get(self, url, params=None, headers=None, **kw):
         self.calls.append(("GET", url, params.get("namespace")))

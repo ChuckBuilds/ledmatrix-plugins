@@ -30,7 +30,7 @@ from urllib.parse import quote
 import requests
 
 USER_AGENT = "LEDMatrix-WoWForever/1.0 (+https://github.com/ChuckBuilds/ledmatrix-plugins)"
-TOKEN_URL = "https://oauth.battle.net/token"
+TOKEN_URL = "https://oauth.battle.net/token"  # nosec B105 - an endpoint URL, not a password
 API_HOST = "https://{region}.api.blizzard.com"
 REGIONS = ("us", "eu", "kr", "tw")
 #: The character sub-resources fetched, and how long each stays fresh.
@@ -66,7 +66,7 @@ class BattleNetClient:
     """Fetches and caches Forever character profiles."""
 
     def __init__(self, cache_manager, logger: Optional[logging.Logger], plugin_id: str,
-                 client_id: str = "", client_secret: str = "", region: str = "us",
+                 client_id: str = "", client_secret: str = "", region: str = "us",  # nosec B107 - blank means "no keys"
                  timeout: float = 15.0, session: Optional[requests.Session] = None):
         """``client_id``/``client_secret`` may be blank: the client then serves only cached
         data and keyless icons (:meth:`file_icon`). ``session`` is injectable for tests."""
@@ -332,5 +332,5 @@ class BattleNetClient:
         """Close the HTTP session (plugin cleanup)."""
         try:
             self.session.close()
-        except Exception:  # noqa: BLE001 - best effort
-            pass
+        except Exception as exc:  # noqa: BLE001 - shutting down; nothing useful to do but note it
+            self.logger.debug("closing the HTTP session failed: %s", exc)

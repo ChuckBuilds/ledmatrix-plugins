@@ -78,7 +78,7 @@ MAX_CONNECTIONS = 8                 # requests handled at once; more are closed 
 MAX_WRONG_CODES = 5                 # wrong codes in a row before pairing pauses
 LOCKOUT_SECONDS = 60.0              # the first pause; doubles each time up to MAX_LOCKOUT_SECONDS
 MAX_LOCKOUT_SECONDS = 3600.0
-TOKEN_PREFIX = "wowf_"              # makes a leaked token recognisable in logs or bug reports
+TOKEN_PREFIX = "wowf_"  # nosec B105 - a prefix, not a secret; makes a leaked token recognisable in logs or bug reports
 SHOW_CODE_SECONDS = 120.0           # how long a show-code request keeps the code on the panel
 SHOW_CODE_MIN_GAP = 3.0             # show-code requests closer together than this are ignored
 
@@ -426,9 +426,12 @@ def _handler_for(receiver: Receiver):
         sys_version = ""
         timeout = 20  # seconds a connection may sit idle before it's dropped
 
-        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002 - quiet: the plugin logs what matters
-            """Route http.server's access log to debug level (it would otherwise print every request)."""
-            receiver.logger.debug("receiver %s - " + format, self.client_address[0], *args)
+        def log_message(self, fmt: str, *args: Any) -> None:  # pylint: disable=arguments-renamed
+            """Route http.server's access log to debug level (it would otherwise print every request).
+
+            http.server calls this positionally, so naming the parameter ``fmt``
+            instead of the base class's ``format`` (a built-in) is safe."""
+            receiver.logger.debug("receiver %s - " + fmt, self.client_address[0], *args)
 
         def _send(self, status: int, body: Dict[str, Any]) -> None:
             """Reply with ``body`` as JSON."""
