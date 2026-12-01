@@ -1,0 +1,217 @@
+{
+  "plugin": "wow-forever",
+  "_comment": "Rendered from the docs fixture: four invented characters in the companion cache, one recorded-shape Battle.net profile, and a queued level-up. Frozen on 2026-11-28. The companion receiver and icon downloads are off so renders are offline and repeatable.",
+  "defaults": {
+    "width": 128,
+    "height": 64,
+    "scale": 5,
+    "freeze_time": "2026-11-28T18:00:00+00:00",
+    "mock_data": "../../../plugins/wow-forever/test/fixtures/docs_cache.json",
+    "config": {
+      "enabled": true,
+      "auto_discover": true,
+      "characters": [
+        {
+          "name": "Thrak",
+          "surname": "Ironhide",
+          "nickname": "",
+          "enabled": true
+        },
+        {
+          "name": "Zuli",
+          "surname": "Moonfang",
+          "nickname": "",
+          "enabled": true
+        }
+      ],
+      "screens": {
+        "pvp": {
+          "season_start": "2026-11-04"
+        },
+        "professions": {
+          "enabled": true
+        },
+        "legacy": {
+          "enabled": true
+        }
+      },
+      "advanced": {
+        "animations": false,
+        "official_icons": false
+      },
+      "companion": {
+        "transport": "off"
+      }
+    }
+  },
+  "shots": [
+    {
+      "name": "hero",
+      "display_mode": "wowf_character"
+    },
+    {
+      "name": "s-character",
+      "display_mode": "wowf_character",
+      "standalone": false
+    },
+    {
+      "name": "s-rested",
+      "display_mode": "wowf_rested",
+      "standalone": false
+    },
+    {
+      "name": "s-pvp",
+      "display_mode": "wowf_pvp",
+      "standalone": false
+    },
+    {
+      "name": "s-reputation",
+      "display_mode": "wowf_reputation",
+      "standalone": false
+    },
+    {
+      "name": "s-mail",
+      "display_mode": "wowf_mail",
+      "standalone": false
+    },
+    {
+      "name": "s-roster",
+      "display_mode": "wowf_roster",
+      "standalone": false
+    },
+    {
+      "name": "s-gear",
+      "display_mode": "wowf_gear",
+      "standalone": false
+    },
+    {
+      "name": "s-professions",
+      "display_mode": "wowf_professions",
+      "standalone": false
+    },
+    {
+      "name": "s-legacy",
+      "display_mode": "wowf_legacy",
+      "standalone": false
+    },
+    {
+      "name": "s-alerts",
+      "display_mode": "wowf_alerts",
+      "standalone": false
+    },
+    {
+      "name": "size-64x32",
+      "display_mode": "wowf_character",
+      "width": 64,
+      "height": 32,
+      "scale": 5,
+      "standalone": false
+    },
+    {
+      "name": "size-128x32",
+      "display_mode": "wowf_character",
+      "width": 128,
+      "height": 32,
+      "scale": 5,
+      "standalone": false
+    },
+    {
+      "name": "size-192x32",
+      "display_mode": "wowf_character",
+      "width": 192,
+      "height": 32,
+      "scale": 4,
+      "standalone": false
+    },
+    {
+      "name": "size-128x64",
+      "display_mode": "wowf_character",
+      "width": 128,
+      "height": 64,
+      "scale": 5,
+      "standalone": false
+    },
+    {
+      "name": "size-256x64",
+      "display_mode": "wowf_character",
+      "width": 256,
+      "height": 64,
+      "scale": 3,
+      "standalone": false
+    }
+  ],
+  "composites": [
+    {
+      "name": "screens",
+      "columns": 2,
+      "cells": [
+        {
+          "shot": "s-character",
+          "label": "character card"
+        },
+        {
+          "shot": "s-rested",
+          "label": "rested xp"
+        },
+        {
+          "shot": "s-pvp",
+          "label": "field of honor"
+        },
+        {
+          "shot": "s-reputation",
+          "label": "reputation"
+        },
+        {
+          "shot": "s-mail",
+          "label": "mailbox"
+        },
+        {
+          "shot": "s-roster",
+          "label": "roster"
+        },
+        {
+          "shot": "s-gear",
+          "label": "gear"
+        },
+        {
+          "shot": "s-professions",
+          "label": "professions"
+        },
+        {
+          "shot": "s-legacy",
+          "label": "legacy"
+        },
+        {
+          "shot": "s-alerts",
+          "label": "ding!"
+        }
+      ]
+    },
+    {
+      "name": "panel-sizes",
+      "columns": 1,
+      "cells": [
+        {
+          "shot": "size-64x32",
+          "label": "64x32"
+        },
+        {
+          "shot": "size-128x32",
+          "label": "128x32"
+        },
+        {
+          "shot": "size-192x32",
+          "label": "192x32"
+        },
+        {
+          "shot": "size-128x64",
+          "label": "128x64"
+        },
+        {
+          "shot": "size-256x64",
+          "label": "256x64"
+        }
+      ]
+    }
+  ]
+}

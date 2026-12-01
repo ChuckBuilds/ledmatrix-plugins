@@ -1,0 +1,9 @@
+# Floors are security floors, not API floors (see fantasy-blitz): kept at the
+# newest release of each so a fresh install cannot resolve to a flagged one.
+requests>=2.34.2
+Pillow>=12.3.0
+# Only for the MQTT companion transport; the plugin runs without it.
+paho-mqtt>=1.6.0
+# Only for the LEDForeverSync app transport: lets the desktop app find this
+# Pi on the network by itself. Without it the user types the Pi's address.
+zeroconf>=0.136.0

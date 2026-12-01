@@ -1,0 +1,85 @@
+{
+  "id": "wow-forever",
+  "name": "WoW: Forever Characters",
+  "version": "1.0.0",
+  "author": "ChuckBuilds",
+  "description": "Your World of Warcraft: Forever characters on the matrix: animated character cards with level, XP and rested XP, class, race and faction emblems, gold and mail, a rested tracker that keeps filling while you are offline, a Field of Honor PvP tracker, reputations, professions, gear, Legacy Points, a roster leaderboard and celebrations when a character dings, ranks up or hits Exalted. Uses the Battle.net profile API and an optional companion addon.",
+  "entry_point": "manager.py",
+  "class_name": "WowForeverPlugin",
+  "category": "gaming",
+  "tags": [
+    "world-of-warcraft",
+    "wow",
+    "warcraft",
+    "forever",
+    "gaming",
+    "battle.net",
+    "mmo",
+    "characters"
+  ],
+  "icon": "fas fa-dragon",
+  "display_modes": [
+    "wowf_character",
+    "wowf_rested",
+    "wowf_pvp",
+    "wowf_reputation",
+    "wowf_professions",
+    "wowf_gear",
+    "wowf_mail",
+    "wowf_roster",
+    "wowf_legacy",
+    "wowf_alerts"
+  ],
+  "update_interval": 60,
+  "default_duration": 20,
+  "config_schema": "config_schema.json",
+  "requirements_file": "requirements.txt",
+  "compatible_versions": [
+    ">=3.8.8"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-11-29",
+      "ledmatrix_min_version": "3.8.8",
+      "notes": "First release: character cards, rested XP tracker, Field of Honor PvP tracker, reputations, professions, gear, mailbox, roster, Legacy Points, celebrations and a Vegas ticker, from the Battle.net profile API and the LEDForeverSync companion addon."
+    }
+  ],
+  "requires": {
+    "python": ">=3.9",
+    "display_size": {
+      "min_width": 64,
+      "min_height": 32
+    }
+  },
+  "display": {
+    "design_size": {
+      "width": 128,
+      "height": 64
+    }
+  },
+  "vegas_participation": "scroll",
+  "api_requirements": [
+    {
+      "name": "Battle.net profile API",
+      "required": false,
+      "description": "Optional: not needed with the LEDForeverSync app. Shows characters without the addon (level 10+) plus achievement points, using a free client id and secret from develop.battle.net. Forever's API is undocumented by Blizzard.",
+      "url": "https://develop.battle.net/"
+    },
+    {
+      "name": "LEDForeverSync companion addon",
+      "required": false,
+      "description": "Rested XP, gold, mail, honor, rank points, durability and bag space, which the Battle.net API does not provide. The addon saves them on logout; the desktop sync agent in companion/ pushes them over MQTT or as a file.",
+      "url": "https://github.com/ChuckBuilds/LEDForeverSync"
+    }
+  ],
+  "assets": {
+    "uses_core_assets": false
+  },
+  "stars": 0,
+  "downloads": 0,
+  "verified": false,
+  "screenshot": "",
+  "license": "GPL-3.0",
+  "last_updated": "2026-11-29"
+}
