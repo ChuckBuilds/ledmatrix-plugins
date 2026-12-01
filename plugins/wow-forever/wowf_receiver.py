@@ -426,7 +426,7 @@ def _handler_for(receiver: Receiver):
         sys_version = ""
         timeout = 20  # seconds a connection may sit idle before it's dropped
 
-        def log_message(self, fmt: str, *args: Any) -> None:  # pylint: disable=arguments-renamed
+        def log_message(self, fmt: str, *args: Any) -> None:  # pylint: disable=arguments-differ,arguments-renamed
             """Route http.server's access log to debug level (it would otherwise print every request).
 
             http.server calls this positionally, so naming the parameter ``fmt``
