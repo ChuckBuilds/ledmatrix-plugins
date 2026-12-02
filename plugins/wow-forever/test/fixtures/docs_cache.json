@@ -1,0 +1,492 @@
+{
+ "wow-forever:char:thrak-ironhide:equipment": {
+  "data": {
+   "equipped_items": [
+    {
+     "durability": {
+      "display_string": "Durability 12 / 80",
+      "value": 12
+     },
+     "level": {
+      "value": 63
+     },
+     "quality": {
+      "name": "Epic",
+      "type": "EPIC"
+     },
+     "slot": {
+      "name": "Head",
+      "type": "HEAD"
+     }
+    },
+    {
+     "durability": {
+      "display_string": "Durability 40 / 135",
+      "value": 40
+     },
+     "level": {
+      "value": 58
+     },
+     "quality": {
+      "name": "Rare",
+      "type": "RARE"
+     },
+     "slot": {
+      "name": "Chest",
+      "type": "CHEST"
+     }
+    },
+    {
+     "durability": {
+      "display_string": "Durability 70 / 120",
+      "value": 70
+     },
+     "level": {
+      "value": 66
+     },
+     "quality": {
+      "name": "Epic",
+      "type": "EPIC"
+     },
+     "slot": {
+      "name": "Main Hand",
+      "type": "MAIN_HAND"
+     }
+    },
+    {
+     "level": {
+      "value": 1
+     },
+     "quality": {
+      "name": "Common",
+      "type": "COMMON"
+     },
+     "slot": {
+      "name": "Shirt",
+      "type": "SHIRT"
+     }
+    },
+    {
+     "durability": {
+      "display_string": "Durability 75 / 75",
+      "value": 75
+     },
+     "level": {
+      "value": 52
+     },
+     "quality": {
+      "name": "Uncommon",
+      "type": "UNCOMMON"
+     },
+     "slot": {
+      "name": "Legs",
+      "type": "LEGS"
+     }
+    }
+   ]
+  },
+  "fetched_at": 1795886400
+ },
+ "wow-forever:char:thrak-ironhide:professions": {
+  "data": {
+   "primaries": [
+    {
+     "max_skill_points": 300,
+     "profession": {
+      "id": 186,
+      "name": "Mining"
+     },
+     "skill_points": 300
+    },
+    {
+     "profession": {
+      "id": 164,
+      "name": "Blacksmithing"
+     },
+     "tiers": [
+      {
+       "max_skill_points": 300,
+       "skill_points": 287,
+       "tier": {
+        "name": "Blacksmithing"
+       }
+      }
+     ]
+    }
+   ],
+   "secondaries": [
+    {
+     "max_skill_points": 300,
+     "profession": {
+      "id": 129,
+      "name": "First Aid"
+     },
+     "skill_points": 225
+    }
+   ]
+  },
+  "fetched_at": 1795886400
+ },
+ "wow-forever:char:thrak-ironhide:reputations": {
+  "data": {
+   "reputations": [
+    {
+     "faction": {
+      "id": 76,
+      "name": "Orgrimmar"
+     },
+     "standing": {
+      "max": 1000,
+      "name": "Exalted",
+      "raw": 42999,
+      "tier": 7,
+      "value": 999
+     }
+    },
+    {
+     "faction": {
+      "id": 729,
+      "name": "Frostwolf Clan"
+     },
+     "standing": {
+      "max": 21000,
+      "name": "Revered",
+      "raw": 30200,
+      "tier": 6,
+      "value": 14200
+     }
+    }
+   ]
+  },
+  "fetched_at": 1795886400
+ },
+ "wow-forever:char:thrak-ironhide:summary": {
+  "data": {
+   "_links": {
+    "self": {
+     "href": "https://us.api.blizzard.com/profile/wow/character/thrak-ironhide?namespace=profile-forever-us"
+    }
+   },
+   "achievement_points": 1240,
+   "active_title": {
+    "display_string": "Warlord {name}",
+    "name": "Warlord"
+   },
+   "average_item_level": 57,
+   "character_class": {
+    "id": 1,
+    "key": {
+     "href": "https://us.api.blizzard.com/data/wow/playable-class/1?namespace=static-1.60.1_71139-forever-us"
+    },
+    "name": "Warrior"
+   },
+   "equipped_item_level": 58,
+   "experience": 0,
+   "faction": {
+    "name": "Horde",
+    "type": "HORDE"
+   },
+   "gender": {
+    "name": "Male",
+    "type": "MALE"
+   },
+   "guild": {
+    "id": 5512,
+    "name": "Ashen Vanguard"
+   },
+   "id": 180042,
+   "last_login_timestamp": 1795878000000,
+   "level": 60,
+   "name": "Thrak",
+   "race": {
+    "id": 2,
+    "key": {
+     "href": "https://us.api.blizzard.com/data/wow/playable-race/2?namespace=static-1.60.1_71139-forever-us"
+    },
+    "name": "Orc"
+   },
+   "ruleset": {
+    "name": "PvP",
+    "type": "PVP"
+   },
+   "surname": "Ironhide"
+  },
+  "fetched_at": 1795886400
+ },
+ "wow-forever:companion": {
+  "data": {
+   "account": {
+    "legacy_points": 23
+   },
+   "characters": {
+    "brannoc-ashwood": {
+     "bags_free": 2,
+     "class": "druid",
+     "durability": 92,
+     "faction": "horde",
+     "ilvl": 21,
+     "legacy_spent": 7,
+     "level": 24,
+     "logout_at": 1795456800,
+     "mail": {
+      "count": 1,
+      "expires_at": 1798135200,
+      "unread": true
+     },
+     "money": 21550,
+     "name": "Brannoc",
+     "professions": [
+      {
+       "max": 150,
+       "name": "Herbalism",
+       "skill": 118
+      },
+      {
+       "max": 150,
+       "name": "Alchemy",
+       "skill": 96
+      }
+     ],
+     "race": "tauren",
+     "reps": [
+      {
+       "max": 6000,
+       "name": "Thunder Bluff",
+       "standing": 4,
+       "value": 4800
+      }
+     ],
+     "rested": 2600,
+     "resting": false,
+     "ruleset": "pvp",
+     "surname": "Ashwood",
+     "xp": 8100,
+     "xp_max": 17800,
+     "zone": "The Barrens"
+    },
+    "elira-dawnsong": {
+     "bags_free": 19,
+     "class": "paladin",
+     "durability": 55,
+     "faction": "alliance",
+     "honor": 640,
+     "ilvl": 49,
+     "legacy_spent": 16,
+     "level": 52,
+     "logout_at": 1795111200,
+     "mail": {
+      "count": 0
+     },
+     "money": 1296400,
+     "name": "Elira",
+     "race": "human",
+     "rank": 5,
+     "reps": [
+      {
+       "max": 21000,
+       "name": "Stormwind",
+       "standing": 6,
+       "value": 10400
+      },
+      {
+       "max": 12000,
+       "name": "Ironforge",
+       "standing": 5,
+       "value": 2000
+      },
+      {
+       "max": 12000,
+       "name": "Argent Dawn",
+       "standing": 5,
+       "value": 8800
+      }
+     ],
+     "rested": 158000,
+     "resting": true,
+     "ruleset": "normal",
+     "surname": "Dawnsong",
+     "watched_rep": "Argent Dawn",
+     "xp": 104000,
+     "xp_max": 158000,
+     "zone": "Eastern Plaguelands"
+    },
+    "thrak-ironhide": {
+     "bags_free": 4,
+     "bags_total": 80,
+     "class": "warrior",
+     "durability": 18,
+     "faction": "horde",
+     "guild": "Ashen Vanguard",
+     "honor": 18450,
+     "honorable_kills": 2412,
+     "ilvl": 58,
+     "legacy_spent": 16,
+     "level": 60,
+     "logout_at": 1795881600,
+     "mail": {
+      "checked_at": 1795878000,
+      "count": 3,
+      "expires_at": 1796079600,
+      "unread": true
+     },
+     "money": 4825317,
+     "name": "Thrak",
+     "professions": [
+      {
+       "max": 300,
+       "name": "Mining",
+       "skill": 300
+      },
+      {
+       "max": 300,
+       "name": "Blacksmithing",
+       "skill": 287
+      },
+      {
+       "max": 300,
+       "name": "First Aid",
+       "secondary": true,
+       "skill": 225
+      }
+     ],
+     "race": "orc",
+     "rank": 11,
+     "rank_points": 41200,
+     "reps": [
+      {
+       "max": 0,
+       "name": "Orgrimmar",
+       "standing": 7,
+       "value": 0
+      },
+      {
+       "max": 21000,
+       "name": "Frostwolf Clan",
+       "standing": 6,
+       "value": 14200
+      },
+      {
+       "max": 12000,
+       "name": "Warsong Outriders",
+       "standing": 5,
+       "value": 7300
+      },
+      {
+       "max": 12000,
+       "name": "Thunder Bluff",
+       "standing": 5,
+       "value": 9000
+      },
+      {
+       "max": 6000,
+       "name": "Cenarion Circle",
+       "standing": 4,
+       "value": 2100
+      }
+     ],
+     "rested": 0,
+     "resting": true,
+     "ruleset": "pvp",
+     "surname": "Ironhide",
+     "watched_rep": "Frostwolf Clan",
+     "weekly_rank_cap": 10000,
+     "weekly_rank_points": 6800,
+     "xp": 0,
+     "xp_max": 0,
+     "zone": "Orgrimmar"
+    },
+    "zuli-moonfang": {
+     "bags_free": 11,
+     "class": "mage",
+     "durability": 74,
+     "faction": "horde",
+     "guild": "Ashen Vanguard",
+     "honor": 2310,
+     "ilvl": 33,
+     "legacy_spent": 12,
+     "level": 37,
+     "logout_at": 1795780800,
+     "mail": {
+      "count": 0,
+      "unread": false
+     },
+     "money": 180629,
+     "name": "Zuli",
+     "professions": [
+      {
+       "max": 225,
+       "name": "Tailoring",
+       "skill": 182
+      },
+      {
+       "max": 225,
+       "name": "Enchanting",
+       "skill": 160
+      },
+      {
+       "max": 150,
+       "name": "Cooking",
+       "secondary": true,
+       "skill": 120
+      }
+     ],
+     "race": "troll",
+     "rank": 3,
+     "reps": [
+      {
+       "max": 12000,
+       "name": "Orgrimmar",
+       "standing": 5,
+       "value": 6100
+      },
+      {
+       "max": 12000,
+       "name": "Darkspear Trolls",
+       "standing": 5,
+       "value": 11800
+      },
+      {
+       "max": 6000,
+       "name": "Undercity",
+       "standing": 4,
+       "value": 3100
+      }
+     ],
+     "rested": 30240,
+     "resting": true,
+     "ruleset": "pvp",
+     "surname": "Moonfang",
+     "watched_rep": "Darkspear Trolls",
+     "weekly_rank_cap": 10000,
+     "weekly_rank_points": 1200,
+     "xp": 21450,
+     "xp_max": 37800,
+     "zone": "Stranglethorn Vale"
+    }
+   },
+   "generated_at": 1795887300
+  },
+  "fetched_at": 1795887600
+ },
+ "wow-forever:missing:thrak-ironhide:pvp-summary": {
+  "data": true,
+  "fetched_at": 1795881600
+ },
+ "wow-forever:snapshot": {
+  "data": {
+   "pending": [
+    {
+     "char": "zuli-moonfang",
+     "detected_at": 1795888680,
+     "key": "ding:zuli-moonfang:37",
+     "kind": "ding",
+     "level": 37,
+     "max": false
+    }
+   ],
+   "seen": [],
+   "snapshot": {}
+  },
+  "fetched_at": 1795888200
+ }
+}

@@ -1,0 +1,12 @@
+# Floors are security floors, not API floors (see fantasy-blitz): kept at the
+# newest release of each so a fresh install cannot resolve to a flagged one.
+requests>=2.34.2
+# 13.0.0 fixes the 12.x CVEs (JPEG/TIFF decoder overflows among them); LEDMatrix
+# core allows 13 since ChuckBuilds/LEDMatrix#807, and the panel driver was
+# verified on it.
+Pillow>=13.0.0
+# Only for the MQTT companion transport; the plugin runs without it.
+paho-mqtt>=1.6.0
+# Only for the LEDForeverSync app transport: lets the desktop app find this
+# Pi on the network by itself. Without it the user types the Pi's address.
+zeroconf>=0.154.0

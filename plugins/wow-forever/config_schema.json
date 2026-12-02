@@ -1,0 +1,751 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WoW: Forever Characters Configuration",
+  "description": "Your World of Warcraft: Forever characters on the matrix. Data comes from the Battle.net profile API (free client id/secret) and/or the LEDForeverSync companion addon.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "enabled"
+  ],
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable WoW: Forever Characters"
+    },
+    "region": {
+      "type": "string",
+      "default": "us",
+      "description": "Your Battle.net region (the one your characters play in)",
+      "title": "Region",
+      "enum": [
+        "us",
+        "eu",
+        "kr",
+        "tw"
+      ],
+      "x-options": {
+        "labels": {
+          "us": "Americas",
+          "eu": "Europe",
+          "kr": "Korea",
+          "tw": "Taiwan"
+        }
+      }
+    },
+    "battlenet": {
+      "type": "object",
+      "title": "Battle.net API (optional)",
+      "description": "Not needed with the LEDForeverSync app: official icons work without it. Add a free client from develop.battle.net (Create Client, any name, redirect URL http://localhost) only to show characters without the addon, or for achievements.",
+      "additionalProperties": false,
+      "properties": {
+        "client_id": {
+          "type": "string",
+          "default": "",
+          "description": "Client ID from develop.battle.net",
+          "title": "Client ID",
+          "maxLength": 128,
+          "x-secret": true
+        },
+        "client_secret": {
+          "type": "string",
+          "default": "",
+          "description": "Client secret from develop.battle.net",
+          "title": "Client secret",
+          "maxLength": 128,
+          "x-secret": true
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "title": "Characters",
+      "x-widget": "array-table",
+      "x-columns": [
+        "name",
+        "surname",
+        "nickname",
+        "enabled"
+      ],
+      "description": "Characters to show, in this order. Forever names are first name + surname (e.g. Thrak Ironhide). Untick Show to hide a character the companion found.",
+      "maxItems": 20,
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "maxLength": 24,
+            "description": "First name"
+          },
+          "surname": {
+            "type": "string",
+            "title": "Surname",
+            "maxLength": 24,
+            "description": "Surname (Forever has no realms; name + surname is unique)"
+          },
+          "nickname": {
+            "type": "string",
+            "title": "Nickname",
+            "maxLength": 16,
+            "description": "Optional. Shown instead of the full name"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Show",
+            "default": true,
+            "description": "Show this character"
+          }
+        }
+      }
+    },
+    "auto_discover": {
+      "type": "boolean",
+      "default": true,
+      "description": "Also show characters the companion addon has seen that are not in the list above",
+      "title": "Find characters automatically"
+    },
+    "min_level": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 60,
+      "description": "Hide characters below this level (keeps bank alts off the board)",
+      "title": "Minimum level"
+    },
+    "fields": {
+      "type": "object",
+      "title": "What to show",
+      "description": "Turn each piece of information on or off everywhere it appears",
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "type": "boolean",
+          "default": true,
+          "description": "Level number on the cards",
+          "title": "Level"
+        },
+        "xp": {
+          "type": "boolean",
+          "default": true,
+          "description": "Experience bar (purple) on the cards and roster",
+          "title": "XP bar"
+        },
+        "rested": {
+          "type": "boolean",
+          "default": true,
+          "description": "Rested XP: the blue part of the XP bar, the rested screen and percentages. Needs the companion addon",
+          "title": "Rested XP"
+        },
+        "honor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Honor points (needs the companion addon unless Blizzard serves PvP data for Forever)",
+          "title": "Honor"
+        },
+        "pvp_rank": {
+          "type": "boolean",
+          "default": true,
+          "description": "PvP rank insignia and rank names (Scout to High Warlord, Private to Grand Marshal)",
+          "title": "PvP rank"
+        },
+        "rank_points": {
+          "type": "boolean",
+          "default": true,
+          "description": "Weekly rank-point progress on the PvP screen",
+          "title": "Rank points"
+        },
+        "gold": {
+          "type": "boolean",
+          "default": true,
+          "description": "Gold on the cards, roster and stats. Turn off to keep your bank balance private",
+          "title": "Gold"
+        },
+        "mail": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mail indicator, the mailbox screen and new-mail alerts",
+          "title": "Mail"
+        },
+        "guild": {
+          "type": "boolean",
+          "default": true,
+          "description": "Guild name under the character name",
+          "title": "Guild"
+        },
+        "item_level": {
+          "type": "boolean",
+          "default": true,
+          "description": "Average item level",
+          "title": "Item level"
+        },
+        "ruleset": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ruleset tag (PVP, RP, HC skull for Hardcore)",
+          "title": "Ruleset"
+        },
+        "reputation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Reputation screen",
+          "title": "Reputation"
+        },
+        "professions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Profession skills (stats panel and the professions screen)",
+          "title": "Professions"
+        },
+        "durability": {
+          "type": "boolean",
+          "default": true,
+          "description": "Lowest gear durability and a repair warning below 25%",
+          "title": "Durability"
+        },
+        "zone": {
+          "type": "boolean",
+          "default": false,
+          "description": "Current zone (where the character logged out)",
+          "title": "Zone"
+        },
+        "legacy": {
+          "type": "boolean",
+          "default": true,
+          "description": "Legacy Points (account-wide talents)",
+          "title": "Legacy"
+        },
+        "race_class": {
+          "type": "boolean",
+          "default": true,
+          "description": "Race and class name next to the level",
+          "title": "Race and class"
+        }
+      }
+    },
+    "screens": {
+      "type": "object",
+      "title": "Screens",
+      "description": "Turn each screen on or off. Duration 0 means long enough to show every character",
+      "additionalProperties": false,
+      "properties": {
+        "character": {
+          "type": "object",
+          "title": "Character cards",
+          "description": "Each character: emblem, name, level, XP and rested bar, gold, mail and more",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show the character cards screen"
+            },
+            "duration": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "description": "Seconds on screen (0 = long enough to show every character)"
+            }
+          }
+        },
+        "rested": {
+          "type": "object",
+          "title": "Rested XP",
+          "description": "How much rested XP each character has banked, still filling while you are offline",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show the rested xp screen"
+            },
+            "duration": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "description": "Seconds on screen (0 = long enough to show every character)"
+            }
+          }
+        },
+        "pvp": {
+          "type": "object",
+          "title": "Field of Honor",
+          "description": "PvP rank insignia, honor toward the 25,000 cap, weekly rank points and the season's weeks",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show the field of honor screen"
+            },
+            "duration": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "description": "Seconds on screen (0 = long enough to show every character)"
+            },
+            "season_start": {
+              "type": "string",
+              "default": "",
+              "description": "First day of the current PvP season (YYYY-MM-DD), for the week pips and countdown. Blank hides them",
+              "title": "Season start",
+              "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+              "maxLength": 10
+            },
+            "season_weeks": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 26,
+              "description": "Weeks in a season (Field of Honor runs 10)",
+              "title": "Season weeks"
+            },
+            "weekly_rank_point_cap": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 1000000,
+              "description": "Weekly rank-point cap, if the addon does not report it (0 = unknown)",
+              "title": "Weekly rank-point cap"
+            }
+          }
+        },
+        "reputation": {
+          "type": "object",
+          "title": "Reputation",
+          "description": "Faction standings with bars coloured Hated to Exalted",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show the reputation screen"
+            },
+            "duration": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "description": "Seconds on screen (0 = long enough to show every character)"
+            },
+            "watchlist": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "maxItems": 12,
+              "default": [],
+              "title": "Factions to show",
+              "description": "Faction names to show, in order (e.g. Frostwolf Clan). Empty shows the watched faction and the best standings"
+            },
+            "use_watched": {
+              "type": "boolean",
+              "default": true,
+              "description": "Lead with the faction you are watching in game (companion addon)",
+              "title": "Watched faction first"
+            },
+            "max_rows": {
+              "type": "integer",
+              "default": 6,
+              "minimum": 1,
+              "maximum": 12,
+              "description": "Most factions per character",
+              "title": "Factions per character"
+            }
+          }
+        },
+        "professions": {
+          "type": "object",
+          "title": "Professions",
+          "description": "Skill levels with progress to the cap",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false,
+              "description": "Show the professions screen"
+            },
+            "duration": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "description": "Seconds on screen (0 = long enough to show every character)"
+            }
+          }
+        },
+        "gear": {
+          "type": "object",
+          "title": "Gear",
+          "description": "Item level, gear quality mix, durability and bag space",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show the gear screen"
+            },
+            "duration": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "description": "Seconds on screen (0 = long enough to show every character)"
+            }
+          }
+        },
+        "mail": {
+          "type": "object",
+          "title": "Mailbox",
+          "description": "Who has mail, how much, and when the oldest expires",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show the mailbox screen"
+            },
+            "duration": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "description": "Seconds on screen (0 = long enough to show every character)"
+            },
+            "show_when_empty": {
+              "type": "boolean",
+              "default": false,
+              "description": "Show the mailbox even when nobody has mail",
+              "title": "Show when empty"
+            }
+          }
+        },
+        "roster": {
+          "type": "object",
+          "title": "Roster",
+          "description": "All characters ranked, two or more needed",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show the roster screen"
+            },
+            "duration": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "description": "Seconds on screen (0 = long enough to show every character)"
+            },
+            "sort_by": {
+              "type": "string",
+              "default": "level",
+              "description": "How the roster is ranked",
+              "title": "Sort by",
+              "enum": [
+                "level",
+                "item_level",
+                "gold",
+                "honor",
+                "rested"
+              ],
+              "x-options": {
+                "labels": {
+                  "level": "Level",
+                  "item_level": "Item level",
+                  "gold": "Gold",
+                  "honor": "PvP rank / honor",
+                  "rested": "Rested XP"
+                }
+              }
+            }
+          }
+        },
+        "legacy": {
+          "type": "object",
+          "title": "Legacy Points",
+          "description": "Account Legacy Points earned and spent per character",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false,
+              "description": "Show the legacy points screen"
+            },
+            "duration": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 300,
+              "description": "Seconds on screen (0 = long enough to show every character)"
+            }
+          }
+        }
+      }
+    },
+    "alerts": {
+      "type": "object",
+      "title": "Celebrations",
+      "description": "Animated alerts when something changes between syncs",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show celebrations",
+          "title": "Enabled"
+        },
+        "live_priority": {
+          "type": "boolean",
+          "default": true,
+          "description": "Let a celebration interrupt the rotation",
+          "title": "Interrupt rotation"
+        },
+        "level_up": {
+          "type": "boolean",
+          "default": true,
+          "description": "DING! when a character levels up",
+          "title": "Level up"
+        },
+        "rank_up": {
+          "type": "boolean",
+          "default": true,
+          "description": "When a character reaches a new PvP rank",
+          "title": "Rank up"
+        },
+        "exalted": {
+          "type": "boolean",
+          "default": true,
+          "description": "When a reputation reaches Exalted",
+          "title": "Exalted"
+        },
+        "mail": {
+          "type": "boolean",
+          "default": true,
+          "description": "When new mail arrives",
+          "title": "New mail"
+        },
+        "rested_full": {
+          "type": "boolean",
+          "default": true,
+          "description": "When a character's rested XP pool is full",
+          "title": "Fully rested"
+        },
+        "duration": {
+          "type": "integer",
+          "default": 8,
+          "minimum": 3,
+          "maximum": 60,
+          "description": "Seconds each celebration stays up",
+          "title": "Duration"
+        }
+      }
+    },
+    "rested": {
+      "type": "object",
+      "title": "Rested XP",
+      "description": "How rested XP is projected between syncs",
+      "additionalProperties": false,
+      "properties": {
+        "well_rested_rank": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Your rank in the Well Rested Legacy perk (each rank: +4% rested rate and pool)",
+          "title": "Well Rested rank"
+        }
+      }
+    },
+    "companion": {
+      "type": "object",
+      "title": "Companion addon",
+      "description": "How the LEDForeverSync data arrives from your gaming PC (see the README)",
+      "additionalProperties": false,
+      "properties": {
+        "transport": {
+          "type": "string",
+          "default": "app",
+          "description": "How addon data reaches this Pi. The default, 'LEDForeverSync app', is the easiest: install the app on your gaming PC and type in the code the panel shows",
+          "title": "Transport",
+          "enum": [
+            "off",
+            "app",
+            "mqtt",
+            "file"
+          ],
+          "x-options": {
+            "labels": {
+              "off": "Off",
+              "app": "LEDForeverSync app (easiest)",
+              "mqtt": "MQTT",
+              "file": "File on this Pi"
+            }
+          }
+        },
+        "show_pairing_code": {
+          "type": "boolean",
+          "default": false,
+          "title": "Pair another PC",
+          "description": "Show the pairing code on the panel again so a second PC can connect (the first PC is shown it automatically)"
+        },
+        "listen_port": {
+          "type": "integer",
+          "default": 5771,
+          "minimum": 1024,
+          "maximum": 65535,
+          "title": "App port",
+          "description": "Network port the LEDForeverSync app connects to. Change only if something else uses 5771",
+          "x-advanced": true
+        },
+        "mqtt_host": {
+          "type": "string",
+          "default": "",
+          "description": "MQTT broker host or IP",
+          "title": "MQTT host",
+          "maxLength": 255
+        },
+        "mqtt_port": {
+          "type": "integer",
+          "default": 1883,
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "MQTT broker port",
+          "title": "MQTT port"
+        },
+        "mqtt_username": {
+          "type": "string",
+          "default": "",
+          "description": "MQTT username (blank for none)",
+          "title": "MQTT username",
+          "maxLength": 128
+        },
+        "mqtt_password": {
+          "type": "string",
+          "default": "",
+          "description": "MQTT password",
+          "title": "MQTT password",
+          "maxLength": 256,
+          "x-secret": true
+        },
+        "mqtt_topic": {
+          "type": "string",
+          "default": "ledmatrix/wow-forever/state",
+          "description": "Topic the sync agent publishes to (retained)",
+          "title": "MQTT topic",
+          "maxLength": 200
+        },
+        "mqtt_tls": {
+          "type": "boolean",
+          "default": false,
+          "description": "Connect to the broker with TLS",
+          "title": "Use TLS"
+        },
+        "file_path": {
+          "type": "string",
+          "default": "",
+          "description": "Path of the JSON file the sync agent copies here (file transport), e.g. /home/ledpi/wow-forever/state.json",
+          "title": "File path",
+          "maxLength": 400
+        },
+        "stale_hours": {
+          "type": "integer",
+          "default": 48,
+          "minimum": 1,
+          "maximum": 720,
+          "description": "Mark the sync time orange when the newest data is older than this",
+          "title": "Stale after (hours)"
+        }
+      }
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 20,
+      "minimum": 5,
+      "maximum": 300,
+      "description": "Seconds per screen when a screen's own duration is 0 and it has nothing to count"
+    },
+    "update_interval": {
+      "type": "integer",
+      "default": 900,
+      "minimum": 300,
+      "maximum": 86400,
+      "description": "Seconds between Battle.net API refreshes per character (Forever data lags a few minutes anyway)",
+      "title": "API refresh (seconds)"
+    },
+    "item_seconds": {
+      "type": "integer",
+      "default": 7,
+      "minimum": 3,
+      "maximum": 60,
+      "description": "Seconds each character stays on a screen before the next",
+      "title": "Seconds per character"
+    },
+    "vegas_mode": {
+      "type": "string",
+      "default": "scroll",
+      "description": "How this plugin appears in Vegas mode: scroll (one ticker card per character), fixed (each screen as a panel-sized block) or static (pause the scroll and play the screens)",
+      "title": "Vegas mode",
+      "enum": [
+        "scroll",
+        "fixed",
+        "static"
+      ],
+      "x-advanced": true
+    },
+    "advanced": {
+      "type": "object",
+      "title": "Advanced",
+      "description": "Fine-tuning",
+      "additionalProperties": false,
+      "properties": {
+        "animations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Animate intros, embers, sparkles and celebrations (off draws still frames)",
+          "title": "Animations"
+        },
+        "animation_fps": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 60,
+          "description": "Frames per second while animating",
+          "title": "Animation FPS"
+        },
+        "request_timeout": {
+          "type": "integer",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 60,
+          "description": "Seconds before a Battle.net request gives up",
+          "title": "Request timeout"
+        },
+        "official_icons": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Blizzard's official class and item icons, downloaded from Blizzard's own icon server onto this Pi (no Battle.net keys needed). Off: the plugin's own pixel art",
+          "title": "Official icons"
+        },
+        "vegas_label": {
+          "type": "string",
+          "default": "MY HEROES",
+          "description": "Title card text at the start of the Vegas ticker",
+          "title": "Ticker title",
+          "maxLength": 16
+        }
+      },
+      "x-advanced": true
+    }
+  }
+}

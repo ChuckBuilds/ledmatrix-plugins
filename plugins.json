@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-22",
+  "last_updated": "2026-12-02",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -253,10 +253,10 @@
       "plugin_path": "",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-11-07",
+      "last_updated": "2026-11-29",
       "verified": false,
       "screenshot": "",
-      "latest_version": "1.13.0",
+      "latest_version": "1.13.4",
       "ledmatrix_min_version": "2.0.0"
     },
     {
@@ -1593,6 +1593,35 @@
       "icon": "fas fa-clock",
       "ledmatrix_min_version": "2.0.0",
       "commit": "d1684f61b28ee308226cd5192e6aa0117e398d5f"
+    },
+    {
+      "id": "wow-forever",
+      "name": "WoW: Forever Characters",
+      "description": "Your World of Warcraft: Forever characters on the matrix: animated character cards with level, XP and rested XP, class, race and faction emblems, gold and mail, a rested tracker that keeps filling while you are offline, a Field of Honor PvP tracker, reputations, professions, gear, Legacy Points, a roster leaderboard and celebrations when a character dings, ranks up or hits Exalted. Uses the Battle.net profile API and an optional companion addon.",
+      "author": "ChuckBuilds",
+      "category": "gaming",
+      "tags": [
+        "world-of-warcraft",
+        "wow",
+        "warcraft",
+        "forever",
+        "gaming",
+        "battle.net",
+        "mmo",
+        "characters"
+      ],
+      "icon": "fas fa-dragon",
+      "repo": "https://github.com/ChuckBuilds/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/wow-forever",
+      "stars": 0,
+      "downloads": 0,
+      "last_updated": "2026-11-29",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "ledmatrix_min_version": "3.8.8",
+      "commit": "8091c3110de779e79e841e217d0b9df2b74698a9"
     }
   ]
 }
