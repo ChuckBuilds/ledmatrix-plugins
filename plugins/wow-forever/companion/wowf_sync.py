@@ -42,6 +42,7 @@ import shutil
 import subprocess  # nosec B404 - only runs scp, with an argument list and no shell
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -119,11 +120,18 @@ MQTT_DEADLINE = 30.0  # seconds a whole MQTT delivery may take before it counts 
 def publish_mqtt(payload: str, args: argparse.Namespace) -> bool:
     """Publish ``payload`` retained (QoS 1) to the broker with paho-mqtt.
 
-    The whole attempt (connect, publish, broker acknowledgement) is bounded by
-    MQTT_DEADLINE, so an unreachable or stalled broker makes this return False
-    instead of blocking the other destinations and the watch loop. (paho's
-    ``publish.single`` helper has no such bound: it can sit in its reconnect
-    loop indefinitely.)
+    The whole attempt is bounded by MQTT_DEADLINE: DNS lookup, TCP connect,
+    TLS handshake, MQTT CONNECT, publish and the broker's acknowledgement. An
+    unreachable or stalled broker makes this return False instead of
+    blocking the other destinations and the watch loop.
+
+    How: ``connect_async`` + ``loop_start`` move all of the connecting into
+    paho's network thread, and this thread only waits, on events, for the
+    time that is left. (A plain ``connect()`` would block right here, and
+    paho bounds its TLS handshake only by the keepalive; ``publish.single``
+    can sit in its reconnect loop indefinitely.) The keepalive is set to the
+    deadline too, so a network thread stuck in a stalled handshake gives up
+    on its own soon after; it is stopped in the background, never waited for.
 
     There is deliberately no ``mosquitto_pub`` fallback: it takes the password
     as a command-line argument, which other local users can read in the
@@ -134,40 +142,60 @@ def publish_mqtt(payload: str, args: argparse.Namespace) -> bool:
     except ImportError:
         LOG.error("MQTT needs paho-mqtt: pip install paho-mqtt")
         return False
+    deadline = time.monotonic() + MQTT_DEADLINE
     client_id = f"wowf-sync-{os.getpid()}"
     try:  # paho-mqtt 2.x needs the callback API version; 1.x has no such argument
         client = mqtt.Client(callback_api_version=mqtt.CallbackAPIVersion.VERSION1, client_id=client_id)
     except AttributeError:
         client = mqtt.Client(client_id=client_id)
-    started = False
+    connected = threading.Event()
+    result = {"rc": None}
+
+    def on_connect(_client, _userdata, _flags, rc):
+        """paho calls this from its network thread once the broker answers CONNECT."""
+        result["rc"] = rc
+        connected.set()
+
+    client.on_connect = on_connect
+    ok = False
     try:
         if args.mqtt_user:
             client.username_pw_set(args.mqtt_user, args.mqtt_password or None)
         if args.tls:
             client.tls_set()
-        client.connect(args.mqtt_host, args.mqtt_port, keepalive=60)
+        client.connect_async(args.mqtt_host, args.mqtt_port, keepalive=max(5, int(MQTT_DEADLINE)))
         client.loop_start()
-        started = True
+        if not connected.wait(max(0.0, deadline - time.monotonic())):
+            LOG.error("MQTT publish to %s: not connected within %.0f s", args.mqtt_host, MQTT_DEADLINE)
+            return False
+        if result["rc"] != 0:
+            LOG.error("MQTT broker %s refused the connection (code %s)", args.mqtt_host, result["rc"])
+            return False
         info = client.publish(args.topic, payload, qos=1, retain=True)
-        info.wait_for_publish(timeout=MQTT_DEADLINE)
+        info.wait_for_publish(timeout=max(0.0, deadline - time.monotonic()))
         if not info.is_published():
             LOG.error("MQTT publish to %s: no acknowledgement within %.0f s", args.mqtt_host, MQTT_DEADLINE)
             return False
+        ok = True
         return True
     except Exception as exc:  # noqa: BLE001 - report and retry next change
         LOG.error("MQTT publish to %s failed: %s", args.mqtt_host, exc)
         return False
     finally:
         try:
-            # disconnect() first: it tells paho's network thread to exit, so
-            # loop_stop() returns at once instead of waiting out the keepalive
-            # (up to a minute) on a broker that accepted the TCP connection
-            # but never answered.
+            # disconnect() tells paho's network thread to finish. After a clean
+            # publish the thread exits at once, so it is joined here. After a
+            # failure it may still be inside a stalled connect or handshake, so
+            # it is stopped from a throwaway daemon thread instead: this call
+            # returns now, and the network thread ends when its socket timeout
+            # (the keepalive, about MQTT_DEADLINE) expires.
             client.disconnect()
-            if started:
+            if ok:
                 client.loop_stop()
+            else:
+                threading.Thread(target=client.loop_stop, name="wowf-mqtt-stop", daemon=True).start()
         except Exception:  # noqa: BLE001 - tearing down a connection that may never have opened
-            LOG.debug("MQTT disconnect after a failed publish raised; ignored")
+            LOG.debug("MQTT teardown raised; ignored")
 
 
 def write_file(payload: str, path: str) -> bool:

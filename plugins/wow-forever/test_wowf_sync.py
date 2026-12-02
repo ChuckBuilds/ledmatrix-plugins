@@ -31,12 +31,17 @@ class _Info:
         return self.acked
 
 
-def _fake_paho(monkeypatch, acked=True, connect_error=None):
-    """Install a stand-in paho.mqtt.client that records what the agent did."""
+def _fake_paho(monkeypatch, acked=True, connect_rc=0, never_connects=False):
+    """Install a stand-in paho.mqtt.client that records what the agent did.
+
+    Like the real one, connect_async() only records the target; the network
+    thread (loop_start here) does the connecting and reports via on_connect.
+    """
     calls = []
 
     class Client:
         def __init__(self, **kw):
+            self.on_connect = None
             calls.append(("init", kw))
 
         def username_pw_set(self, user, password):
@@ -45,13 +50,13 @@ def _fake_paho(monkeypatch, acked=True, connect_error=None):
         def tls_set(self):
             calls.append(("tls",))
 
-        def connect(self, host, port, keepalive=60):
-            if connect_error:
-                raise connect_error
-            calls.append(("connect", host, port))
+        def connect_async(self, host, port, keepalive=60):
+            calls.append(("connect_async", host, port, keepalive))
 
         def loop_start(self):
             calls.append(("loop_start",))
+            if not never_connects:
+                self.on_connect(self, None, {}, connect_rc)
 
         def loop_stop(self):
             calls.append(("loop_stop",))
@@ -79,23 +84,34 @@ def _fake_paho(monkeypatch, acked=True, connect_error=None):
 def test_mqtt_publish_is_retained_qos1_and_waits_for_the_ack(monkeypatch):
     calls = _fake_paho(monkeypatch, acked=True)
     assert sync.publish_mqtt("{}", _args(mqtt_user="u", mqtt_password="p")) is True  # nosec B106 - fake credentials for a stand-in client
-    names = [c[0] for c in calls]
     assert ("publish", "t", 1, True) in calls and ("auth", "u", "p") in calls
+    assert ("connect_async", "broker", 1883, int(sync.MQTT_DEADLINE)) in calls
     info = next(c[1] for c in calls if c[0] == "info")
-    assert info.waited == sync.MQTT_DEADLINE
-    assert names[-2:] == ["disconnect", "loop_stop"]
+    assert 0 < info.waited <= sync.MQTT_DEADLINE  # only the time left of the one deadline
+    assert [c[0] for c in calls][-2:] == ["disconnect", "loop_stop"]
 
 
 def test_mqtt_without_an_ack_in_time_is_a_failure_not_a_hang(monkeypatch):
     calls = _fake_paho(monkeypatch, acked=False)
     assert sync.publish_mqtt("{}", _args()) is False
-    assert [c[0] for c in calls][-2:] == ["disconnect", "loop_stop"]
+    assert ("disconnect",) in calls
 
 
-def test_mqtt_unreachable_broker_is_a_failure(monkeypatch):
-    calls = _fake_paho(monkeypatch, connect_error=OSError("refused"))
+def test_mqtt_broker_that_never_connects_fails_at_the_deadline(monkeypatch):
+    """DNS, TCP and TLS all happen in paho's thread; a stall there is bounded too."""
+    import time
+    monkeypatch.setattr(sync, "MQTT_DEADLINE", 0.3)
+    calls = _fake_paho(monkeypatch, never_connects=True)
+    start = time.monotonic()
     assert sync.publish_mqtt("{}", _args()) is False
-    assert ("loop_start",) not in calls and calls[-1] == ("disconnect",)
+    assert time.monotonic() - start < 2
+    assert not any(c[0] == "publish" for c in calls) and ("disconnect",) in calls
+
+
+def test_mqtt_refused_connection_is_a_failure(monkeypatch):
+    calls = _fake_paho(monkeypatch, connect_rc=5)  # 5 = not authorised
+    assert sync.publish_mqtt("{}", _args()) is False
+    assert not any(c[0] == "publish" for c in calls)
 
 
 def test_scp_that_stalls_or_cannot_start_is_a_failed_delivery(monkeypatch):
