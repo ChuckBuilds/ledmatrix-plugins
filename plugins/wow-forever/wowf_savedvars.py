@@ -41,6 +41,7 @@ _TOKEN = re.compile(r"""
   | (?P<name>[A-Za-z_][A-Za-z0-9_]*)
   | (?P<op>[{}\[\]=,;])
 """, re.X)
+_DECIMAL_ESCAPE = re.compile(r"[0-9]{1,3}")
 _ESCAPES = {"n": "\n", "t": "\t", "r": "\r", "\\": "\\", '"': '"', "'": "'", "a": "\a", "b": "\b", "f": "\f",
             "v": "\v", "\n": "\n"}
 
@@ -55,8 +56,11 @@ def _unescape(s: str) -> str:
         ch = body[i]
         if ch == "\\" and i + 1 < len(body):
             nxt = body[i + 1]
-            if nxt.isdigit():
-                m = re.match(r"\d{1,3}", body[i + 1:])
+            if "0" <= nxt <= "9":
+                # Match in place (pattern.match with a start offset): slicing
+                # body[i + 1:] here would copy the rest of the string for every
+                # escape, which is quadratic on a string made of escapes.
+                m = _DECIMAL_ESCAPE.match(body, i + 1)
                 out.append(chr(int(m.group(0)) % 256))
                 i += 1 + len(m.group(0))
                 continue

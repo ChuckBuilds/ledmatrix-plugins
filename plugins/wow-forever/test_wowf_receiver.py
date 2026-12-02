@@ -325,6 +325,16 @@ def test_reader_is_fast_on_hostile_text():
     assert sv.read_text('X = "a\\\nb" --[[ note ]] Y = [[raw]]') == {"X": "a\nb", "Y": "raw"}
 
 
+def test_decimal_escapes_are_linear_and_correct():
+    """Each \\ddd escape used to copy the rest of the string: quadratic on a string of escapes."""
+    import time as t
+    start = t.time()
+    assert sv.read_text('X = "' + "\\065" * 300_000 + '"') == {"X": "A" * 300_000}
+    assert t.time() - start < 5
+    # one, two and three digits; a fourth digit is a plain character; values wrap at 256
+    assert sv.read_text('X = "\\9\\65\\0651\\300"') == {"X": "\t" + "A" + "A1" + chr(300 % 256)}
+
+
 def test_worn_items_survive_the_whole_path_from_the_addon_file(server):
     """Addon file -> receiver -> companion feed -> plugin fields: the icon file number arrives."""
     feed = comp.CompanionFeed(Cache(), None, "wow-forever")
