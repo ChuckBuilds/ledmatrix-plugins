@@ -1,0 +1,56 @@
+{
+  "_comment": "Invented characters (four Horde and Alliance heroes) in the companion cache plus a recorded-shape Battle.net profile for one of them; no credentials, so nothing is fetched; the companion is off so the pairing card stays out of the goldens; official icons are off so the harness never downloads anything. Frozen on 2026-11-28.",
+  "config": {
+    "enabled": true,
+    "auto_discover": true,
+    "characters": [
+      {
+        "name": "Thrak",
+        "surname": "Ironhide",
+        "nickname": "",
+        "enabled": true
+      },
+      {
+        "name": "Zuli",
+        "surname": "Moonfang",
+        "nickname": "",
+        "enabled": true
+      }
+    ],
+    "screens": {
+      "pvp": {
+        "season_start": "2026-11-04"
+      },
+      "professions": {
+        "enabled": true
+      },
+      "legacy": {
+        "enabled": true
+      },
+      "mail": {
+        "show_when_empty": true
+      }
+    },
+    "advanced": {
+      "animations": false,
+      "official_icons": false
+    },
+    "companion": {
+      "transport": "off"
+    }
+  },
+  "mock_data": "test/fixtures/cache.json",
+  "freeze_time": "2026-11-28 18:00:00",
+  "empty_check": "strict",
+  "variants": [
+    {
+      "name": "animated",
+      "config": {
+        "advanced": {
+          "animations": true,
+          "official_icons": false
+        }
+      }
+    }
+  ]
+}

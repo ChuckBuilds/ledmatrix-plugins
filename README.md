@@ -160,11 +160,12 @@ curl -X POST http://your-pi-ip:5000/api/v3/plugins/install \
 | [Pomodoro Timer](./plugins/pomodoro-timer/) | Focus/break timer with MQTT control and Home Assistant discovery | <a href="./plugins/pomodoro-timer/"><img src="./plugins/pomodoro-timer/assets/hero.png" width="240" alt="pomodoro-timer on an LED panel"></a> |
 | [Incoming Packages](./plugins/incoming-packages/) | Rotating carrier cards for packages arriving today, via Home Assistant, AfterShip or Parcel | <a href="./plugins/incoming-packages/"><img src="./docs/assets/incoming-packages/hero.png" width="240" alt="incoming-packages on an LED panel"></a> |
 
-### Games (1)
+### Games (2)
 
 | Plugin | Description | Preview |
 |--------|-------------|---------|
 | [Blackjack](./plugins/blackjack/) | A hand of Las Vegas blackjack per rotation, dealt off a shuffled shoe and played by basic strategy | <a href="./plugins/blackjack/"><img src="./plugins/blackjack/assets/hero.png" width="240" alt="blackjack on an LED panel"></a> |
+| [WoW: Forever Characters](./plugins/wow-forever/) | Your World of Warcraft: Forever characters: animated cards with level, XP and rested XP, PvP rank and honor, reputations, mail and level-up celebrations | <a href="./plugins/wow-forever/"><img src="./docs/assets/wow-forever/hero.png" width="240" alt="wow-forever on an LED panel"></a> |
 
 ### Custom (3)
 
