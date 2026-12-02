@@ -3221,6 +3221,7 @@
     "scroll_card",
     "background_service",
     "no_data_interval_seconds",
-    "live_idle_max_interval_seconds"
+    "live_idle_max_interval_seconds",
+    "yield_live_to_music"
   ]
 }

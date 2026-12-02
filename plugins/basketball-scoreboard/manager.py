@@ -1496,6 +1496,8 @@ class BasketballScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
 
     #: Plugin ids the music player is installed under (store id, legacy id).
     _MUSIC_PLUGIN_IDS = ("ledmatrix-music", "music")
+    #: How long one answer from the music plugin is reused.
+    _MUSIC_CHECK_SECONDS = 1.0
 
     def _music_is_playing(self) -> bool:
         """yield_live_to_music: whether the music plugin is playing with live
@@ -1507,6 +1509,17 @@ class BasketballScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         """
         if not self.config.get("yield_live_to_music", False):
             return False
+        # has_live_content() runs once per frame; ask the music plugin (which
+        # logs every call) at most once per _MUSIC_CHECK_SECONDS.
+        now = time.monotonic()
+        cached = getattr(self, "_music_check", None)
+        if cached is not None and now - cached[0] < self._MUSIC_CHECK_SECONDS:
+            return cached[1]
+        playing = self._ask_music_plugin()
+        self._music_check = (now, playing)
+        return playing
+
+    def _ask_music_plugin(self) -> bool:
         getter = getattr(getattr(self, "plugin_manager", None), "get_plugin", None)
         if getter is None:
             return False

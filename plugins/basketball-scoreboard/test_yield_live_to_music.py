@@ -67,6 +67,17 @@ p = make(plugins={"ledmatrix-music": FakeMusic()})
 p.is_enabled = True
 check("has_live_content() is False while music plays", p.has_live_content() is False)
 
+music = FakeMusic()
+p = make(plugins={"ledmatrix-music": music})
+calls = []
+music.has_live_content = lambda: calls.append(1) or True
+for _ in range(50):
+    p._music_is_playing()
+check("music plugin is asked once per second, not every frame", len(calls) == 1)
+p._music_check = (p._music_check[0] - p._MUSIC_CHECK_SECONDS, True)
+music.has_live_content = lambda: False
+check("a stopped song is noticed once the answer expires", p._music_is_playing() is False)
+
 failed = [n for n, ok in results if not ok]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed")
 sys.exit(1 if failed else 0)
