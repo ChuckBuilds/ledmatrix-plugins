@@ -1,0 +1,23 @@
+# systemd user unit for the WoW: Forever sync agent (Linux gaming PCs).
+# Run from the plugin folder (plugins/wow-forever). wowf_sync.py imports the
+# shared parser from its parent folder, so keep that layout:
+#   mkdir -p ~/.local/share/wowf-sync/companion
+#   cp wowf_savedvars.py ~/.local/share/wowf-sync/
+#   cp companion/wowf_sync.py ~/.local/share/wowf-sync/companion/
+#   cd companion
+#   cp wowf-sync.env.example ~/.config/wowf-sync.env   # then edit it
+#   cp wowf-sync.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now wowf-sync
+[Unit]
+Description=Push WoW: Forever character data to LEDMatrix
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/wowf-sync.env
+ExecStart=/usr/bin/python3 -I %h/.local/share/wowf-sync/companion/wowf_sync.py
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target
