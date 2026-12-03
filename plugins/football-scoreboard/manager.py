@@ -755,6 +755,9 @@ class FootballScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 "live_priority": league_config.get("live_priority", False),
                 "show_favorite_teams_only": show_favorites_only,
                 "show_all_live": show_all_live,
+                "live_priority_show_todays_finals": bool(
+                    filtering.get("live_priority_show_todays_finals", False)
+                ),
                 "celebration_enabled": league_config.get("celebration_enabled", True),
                 "celebration_duration": league_config.get("celebration_duration", 8),
                 "celebrate_opponent_scores": league_config.get(
@@ -1459,6 +1462,29 @@ class FootballScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         "league", "status",                        # added by the display pipeline
     })
 
+    def _live_scroll_fingerprint(self, league=None) -> tuple:
+        """The core fingerprint, plus today's finals when the strip shows them.
+
+        The core one covers live_games only. On a favourites-only board a
+        non-favourite going final changes todays_finals and nothing in
+        live_games, so while the favourite's clock was the only thing moving
+        the strip never rebuilt and the final waited for the cycle to end.
+        Finals are fingerprinted the same way (clock excluded), and their
+        disappearance at midnight changes the result too. With the setting
+        off, or no finals yet, this is exactly the core fingerprint.
+        """
+        # Named, not super(): test_live_scroll_refresh borrows this method
+        # onto a stand-in class that does not inherit from the plugin.
+        base = SportsLiveScrollMixin._live_scroll_fingerprint(self, league)
+        finals: List[Dict[str, Any]] = []
+        for manager in self._live_scroll_managers(league):
+            if (getattr(manager, "show_todays_finals_in_live", False)
+                    and hasattr(manager, "get_todays_finals")):
+                finals.extend(manager.get_todays_finals())
+        if not finals:
+            return base
+        return (base, ("todays_finals", self._fingerprint_games(finals)))
+
     def _display_scroll_mode(self, display_mode: str, mode_type: str, force_clear: bool) -> bool:
         """Handle display for scroll mode.
         
@@ -1649,6 +1675,16 @@ class FootballScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
 
             if live_priority_active:
                 games = [g for g in games if g.get('is_live', False) and not g.get('is_final', False)]
+                # A favourite's game holds the panel: optionally follow the
+                # games in progress with today's finals (oldest kickoff first).
+                if getattr(manager, 'show_todays_finals_in_live', False) and hasattr(manager, 'get_todays_finals'):
+                    live_ids = {g.get('id') for g in games}
+                    for final in manager.get_todays_finals():
+                        if final.get('id') in live_ids:
+                            continue
+                        final['league'] = league
+                        final['status'] = dict(final.get('status') or {}, state='post')
+                        games.append(final)
 
             if not games:
                 self.logger.debug(f"No games to scroll for {display_mode}")

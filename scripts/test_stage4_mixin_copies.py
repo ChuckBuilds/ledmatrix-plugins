@@ -98,6 +98,10 @@ KEEP = {
     ("baseball", "baseball.py", "_recent_date_text"),
     # A standalone asset generator run by hand, with no core on its path.
     ("ufc", "generate_placeholder_icon.py", FONT_NAME),
+    # An override, not a copy: live_priority_show_todays_finals puts today's
+    # finals in the live strip, so they join core's live_games fingerprint
+    # (which it calls by name) and a new final rebuilds the strip (#683).
+    ("football", "manager.py", "_live_scroll_fingerprint"),
 }
 
 _CATCHES_IMPORT_ERROR = {"ImportError", "ModuleNotFoundError", "Exception", "BaseException"}
