@@ -1,7 +1,7 @@
 {
   "id": "basketball-scoreboard",
   "name": "Basketball Scoreboard",
-  "version": "1.53.0",
+  "version": "1.53.1",
   "update_interval": 60,
   "description": "Live, recent, and upcoming basketball games across NBA, NCAA Men's, NCAA Women's, and WNBA with real-time scores, schedules, and March Madness tournament support",
   "author": "ChuckBuilds",
@@ -19,6 +19,12 @@
   "branch": "main",
   "plugin_path": "plugins/basketball-scoreboard",
   "versions": [
+    {
+      "version": "1.53.1",
+      "released": "2026-12-03",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Settings help text only: the recent and upcoming game counts now explain all three cases -- per favorite team with 'Show favorite teams only' on, a total shared across favorites (plus 'Other ... games to show') with it off, and a league-wide total with no favorites. The old text said 'per favorite team' whenever favorites were set. No behavior change."
+    },
     {
       "version": "1.53.0",
       "released": "2026-11-22",
