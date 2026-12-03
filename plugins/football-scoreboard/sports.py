@@ -2811,11 +2811,38 @@ class SportsLive(SportsCelebrationMixin, SportsGameOverMixin, SportsLiveSharedMi
                 return
         except Exception:  # noqa: BLE001 - never let this break the live poll
             return
+        if not details.get("is_final", False):
+            # Inferred over (Q4 0:00, unequal score) while the feed still
+            # lists it in play: the card draws period_text, which says "Q4".
+            details = dict(details, is_final=True, is_live=False,
+                           is_halftime=False,
+                           period_text=self._inferred_final_label(details))
         with self._games_lock:
             if self._todays_finals_date != today:
                 self.todays_finals = {}
                 self._todays_finals_date = today
             self.todays_finals[game_id] = details
+
+    @staticmethod
+    def _inferred_final_label(details: Dict) -> str:
+        """The label for an inferred final: Final/OT past regulation, as football.py labels it."""
+        try:
+            period = int(details.get("period") or 0)
+        except (TypeError, ValueError, OverflowError):
+            period = 0
+        return "Final/OT" if period > 4 else "Final"
+
+    def _forget_todays_final(self, game_id) -> None:
+        """Drop a recorded final whose game the feed shows back in play.
+
+        A game inferred over at 0:00 can resume (an untimed down, a review
+        putting time back). Called for every polled game that is not over,
+        so a favourites-only board, which filters it out of live_games,
+        still stops showing the stale FINAL card."""
+        if not game_id or not getattr(self, "todays_finals", None):
+            return
+        with self._games_lock:
+            self.todays_finals.pop(game_id, None)
 
     def get_todays_finals(self) -> List[Dict]:
         """Today's finished games, earliest kickoff first (copies)."""
@@ -3050,7 +3077,12 @@ class SportsLive(SportsCelebrationMixin, SportsGameOverMixin, SportsLiveSharedMi
                                 f"(clock={details.get('clock')}, period={details.get('period')}, period_text={details.get('period_text')})"
                             )
                             continue
-                        
+
+                        # Not over: if it was recorded as today's final, it
+                        # has resumed. Before live filtering, so a game a
+                        # favourites-only board skips is dropped too.
+                        self._forget_todays_final(details.get("id"))
+
                         # Check if game should be considered live
                         # First check explicit flags
                         is_explicitly_live = details["is_live"] or details["is_halftime"]

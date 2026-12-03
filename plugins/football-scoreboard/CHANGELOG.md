@@ -10,7 +10,10 @@
   without leaving the live screen. Finals come from the live poll (today's
   scoreboard), so one appears within a `live_update_interval` of its game
   ending; games from earlier days are left out and `exclude_teams` still
-  applies. Scroll live display mode only.
+  applies. Scroll live display mode only. A new or changed final rebuilds the
+  strip even when only the favorite's clock is moving, a game recorded over
+  at 0:00 that resumes play leaves the list, and a game inferred over (still
+  marked Q4 by the feed) is shown as Final or Final/OT.
 
 ## [3.28.2] - 2026-11-03
 
