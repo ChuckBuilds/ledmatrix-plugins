@@ -315,7 +315,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "3.29.0",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "3f5d50ab3534b10d520672be6ed11552790489a8"
     },
     {
       "id": "geochron",
