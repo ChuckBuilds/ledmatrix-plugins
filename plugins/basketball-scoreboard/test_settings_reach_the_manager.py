@@ -72,6 +72,8 @@ ROOT_ALLOW = {
     "background_service": "plugin-level; the adapter pins the per-league "
                           "service settings",
     "timezone": "resolved into the adapter's root 'timezone' (checked separately)",
+    "yield_live_to_music": "read by manager.py (has_live_content) from the "
+                           "plugin config",
 }
 
 
