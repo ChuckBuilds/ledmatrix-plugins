@@ -361,7 +361,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Premier League team abbreviation exactly as ESPN writes it, e.g. LIV or MAN (see TEAMS.md). Club names do not match."
+                "description": "Premier League club: its ESPN abbreviation, e.g. LIV or MAN, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -371,7 +371,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Premier League team abbreviation exactly as ESPN writes it, e.g. LIV or MAN (see TEAMS.md). Club names do not match."
+                "description": "Premier League club: its ESPN abbreviation, e.g. LIV or MAN, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -848,7 +848,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "La Liga team abbreviation exactly as ESPN writes it, e.g. RMA or BAR (see TEAMS.md). Club names do not match."
+                "description": "La Liga club: its ESPN abbreviation, e.g. RMA or BAR, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -858,7 +858,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "La Liga team abbreviation exactly as ESPN writes it, e.g. RMA or BAR (see TEAMS.md). Club names do not match."
+                "description": "La Liga club: its ESPN abbreviation, e.g. RMA or BAR, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -1335,7 +1335,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Bundesliga team abbreviation exactly as ESPN writes it, e.g. MUN or DOR (see TEAMS.md). Club names do not match."
+                "description": "Bundesliga club: its ESPN abbreviation, e.g. MUN or DOR, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 18,
@@ -1345,7 +1345,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Bundesliga team abbreviation exactly as ESPN writes it, e.g. MUN or DOR (see TEAMS.md). Club names do not match."
+                "description": "Bundesliga club: its ESPN abbreviation, e.g. MUN or DOR, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -1822,7 +1822,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Serie A team abbreviation exactly as ESPN writes it, e.g. JUV or ROMA (see TEAMS.md). Club names do not match."
+                "description": "Serie A club: its ESPN abbreviation, e.g. JUV or ROMA, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -1832,7 +1832,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Serie A team abbreviation exactly as ESPN writes it, e.g. JUV or ROMA (see TEAMS.md). Club names do not match."
+                "description": "Serie A club: its ESPN abbreviation, e.g. JUV or ROMA, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -2309,7 +2309,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Ligue 1 team abbreviation exactly as ESPN writes it, e.g. PSG or LYON (see TEAMS.md). Club names do not match."
+                "description": "Ligue 1 club: its ESPN abbreviation, e.g. PSG or LYON, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 18,
@@ -2319,7 +2319,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Ligue 1 team abbreviation exactly as ESPN writes it, e.g. PSG or LYON (see TEAMS.md). Club names do not match."
+                "description": "Ligue 1 club: its ESPN abbreviation, e.g. PSG or LYON, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -2796,7 +2796,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "MLS team abbreviation exactly as ESPN writes it, e.g. MIA or LA (see TEAMS.md). Club names do not match."
+                "description": "MLS club: its ESPN abbreviation, e.g. MIA or LA, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 29,
@@ -2806,7 +2806,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "MLS team abbreviation exactly as ESPN writes it, e.g. MIA or LA (see TEAMS.md). Club names do not match."
+                "description": "MLS club: its ESPN abbreviation, e.g. MIA or LA, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -3283,7 +3283,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Champions League team abbreviation exactly as ESPN writes it, e.g. RMA or LIV, from its domestic league (see TEAMS.md). Club names do not match."
+                "description": "Champions League club: its ESPN abbreviation from its domestic league, e.g. RMA or LIV, or a club name listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 32,
@@ -3293,7 +3293,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Champions League team abbreviation exactly as ESPN writes it, e.g. RMA or LIV, from its domestic league (see TEAMS.md). Club names do not match."
+                "description": "Champions League club: its ESPN abbreviation from its domestic league, e.g. RMA or LIV, or a club name listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -3770,7 +3770,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Europa League team abbreviation exactly as ESPN writes it, e.g. ROMA or FCP, from its domestic league (see TEAMS.md). Club names do not match."
+                "description": "Europa League club: its ESPN abbreviation from its domestic league, e.g. ROMA or FCP, or a club name listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 32,
@@ -3780,7 +3780,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Europa League team abbreviation exactly as ESPN writes it, e.g. ROMA or FCP, from its domestic league (see TEAMS.md). Club names do not match."
+                "description": "Europa League club: its ESPN abbreviation from its domestic league, e.g. ROMA or FCP, or a club name listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -4257,7 +4257,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Liga Portugal team abbreviation exactly as ESPN writes it, e.g. SLB or FCP (see TEAMS.md). Club names do not match."
+                "description": "Liga Portugal club: its ESPN abbreviation, e.g. SLB or FCP, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -4267,7 +4267,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Liga Portugal team abbreviation exactly as ESPN writes it, e.g. SLB or FCP (see TEAMS.md). Club names do not match."
+                "description": "Liga Portugal club: its ESPN abbreviation, e.g. SLB or FCP, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -4754,7 +4754,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "National team abbreviation exactly as ESPN writes it, e.g. USA, BRA or ARG. Country names do not match."
+                "description": "National team: its ESPN abbreviation, e.g. USA, BRA or ARG, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -5289,7 +5289,7 @@
             ],
             "items": {
               "type": "string",
-              "description": "Team abbreviation exactly as ESPN writes it for this league. Club names do not match."
+              "description": "Team: its ESPN abbreviation for this league, or a club name listed in TEAMS.md. Case does not matter; other names do not match."
             },
             "uniqueItems": true,
             "maxItems": 20,

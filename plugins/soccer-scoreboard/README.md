@@ -43,8 +43,8 @@ API key required.
 1. Install **Soccer Scoreboard** from the LEDMatrix Plugin Store.
 2. Turn on `enabled`, then the leagues you want. The seven domestic leagues are
    on by default; the two UEFA competitions and the World Cup are off.
-3. Add your clubs under each league's **Favorite Teams**, using ESPN
-   abbreviations.
+3. Add your clubs under each league's **Favorite Teams**, by ESPN
+   abbreviation or by the club name listed in [TEAMS.md](TEAMS.md).
 
 ```json
 {
@@ -221,8 +221,12 @@ Knockout ties use the extra-time and penalty states in
 
 ## Team abbreviations
 
-`favorite_teams` takes the **ESPN API abbreviation** for each club (`"LIV"`,
-`"MCI"`). Full club names are not accepted.
+`favorite_teams` and `exclude_teams` match the **ESPN API abbreviation** for
+each club (`"LIV"`, `"MCI"`). You can also write the club name exactly as
+TEAMS.md lists it (`"Liverpool"`, `"Atlético Madrid"`); it is turned into the
+abbreviation when the config loads. Case and accents do not matter. Any other
+name, such as a nickname or a club TEAMS.md does not list, is used as an
+abbreviation and will not match.
 
 See **[TEAMS.md](TEAMS.md)** for a complete list across all supported leagues.
 
@@ -298,7 +302,9 @@ involving one of your clubs gets `filtering.favorite_live_boost` turns for every
 one turn other live matches get, and is queued first whenever the rotation
 refreshes. It never interrupts a match already on screen. Set it to `1` for even
 rotation, and note it is independent of `live_priority`, which controls whether
-live matches preempt the recent/upcoming rotation at all.
+live matches preempt the recent/upcoming rotation at all. `live_priority` is per
+league: only a league with it on interrupts the rotation; a live match in a
+league with it off waits for that league's live screen in the normal rotation.
 
 When a favorite club scores or wins a live match, the scorebug gives way to a
 full-screen celebration — `celebration_enabled` (default on),
@@ -704,7 +710,8 @@ plugin level reaches every league; odds default on, so a league whose
 Turn it back on for that league.
 
 **A club I follow never shows up.** `favorite_teams` needs the ESPN
-abbreviation, not the club name — see [TEAMS.md](TEAMS.md). Enable debug logging
+abbreviation or the club name exactly as [TEAMS.md](TEAMS.md) lists it; a
+nickname, or a club TEAMS.md does not list, written by name, never matches. Enable debug logging
 and the plugin prints `home_abbr` and `away_abbr` for every match it processes.
 
 **A custom league will not save.** Both the name and the league code are

@@ -63,6 +63,7 @@ from soccer_managers import (
 )
 
 from soccer_timezone import resolve_timezone_name
+from soccer_team_aliases import normalize_team_list
 from src.common.favorite_team_check import FavoriteTeamCheck
 from src.common.sports_plugin_host import SportsPluginHostMixin
 from src.common.sports_live_scroll import SportsLiveScrollMixin
@@ -503,8 +504,8 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         manager_config = {
             f"soccer_{league_key}_scoreboard": {
                 "enabled": league_config.get("enabled", False),
-                "favorite_teams": league_config.get("favorite_teams", []),
-                "exclude_teams": league_config.get("exclude_teams", []),
+                "favorite_teams": normalize_team_list(league_config.get("favorite_teams", [])),
+                "exclude_teams": normalize_team_list(league_config.get("exclude_teams", [])),
                 "display_modes": manager_display_modes,
                 # Every dup() below is a key the schema declares both in this
                 # league block and at the plugin root: a changed league value
@@ -868,8 +869,8 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         manager_config = {
             f"soccer_{league_code}_scoreboard": {
                 "enabled": custom_league.get("enabled", True),
-                "favorite_teams": custom_league.get("favorite_teams", []),
-                "exclude_teams": custom_league.get("exclude_teams", []),
+                "favorite_teams": normalize_team_list(custom_league.get("favorite_teams", [])),
+                "exclude_teams": normalize_team_list(custom_league.get("exclude_teams", [])),
                 "display_modes": manager_display_modes,
                 "recent_games_to_show": game_limits.get("recent_games_to_show", 1),
                 # These ride the same source as the limits above, which is where the
@@ -2282,15 +2283,19 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             return bool(getattr(self, "enable_scrolling", False))
 
     def has_live_priority(self) -> bool:
-        """Check if any league has live priority enabled."""
+        """Whether a league with Live Priority on has something live right now.
+
+        The core only ever asks ``has_live_priority() and has_live_content()``
+        together, to decide whether to interrupt the rotation (and to weight
+        Vegas). has_live_content() stays true for any league's live game, since
+        the rotation and the gameday check rely on that; asking here only
+        whether some league *had the setting on* meant one league's Live
+        Priority let every league's live game take the panel. Now the answer
+        is about the leagues that opted in.
+        """
         if not self.is_enabled:
             return False
-        with self._config_lock:
-            registry = dict(self._league_registry)
-        return any(
-            league_data.get('enabled', False) and league_data.get('live_priority', False)
-            for _lk, league_data in registry.items()
-        )
+        return bool(self._live_league_keys(priority_only=True))
 
     def _get_active_celebration_manager(self):
         """Return the (league_key, live_manager) of an enabled league whose live
@@ -2404,13 +2409,22 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         """
         if not self.is_enabled:
             return []
+        # Only leagues with Live Priority on: these are the modes the core
+        # switches to, and a league that left the setting off must not
+        # interrupt the rotation just because another league turned it on.
+        return [f"soccer_{key}_live" for key in self._live_league_keys(priority_only=True)]
 
+    def _live_league_keys(self, priority_only: bool = False) -> list:
+        """Enabled leagues with something live to show: a celebration, or a
+        live game that passes show_all_live / the favourites filter."""
         with self._config_lock:
             registry = dict(self._league_registry)
 
-        live_modes = []
+        keys = []
         for league_key, league_data in registry.items():
             if not league_data.get('enabled', False):
+                continue
+            if priority_only and not league_data.get('live_priority', False):
                 continue
 
             live_manager = self._get_league_manager_for_mode(league_key, 'live')
@@ -2423,7 +2437,7 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 hasattr(live_manager, "has_active_celebration")
                 and live_manager.has_active_celebration()
             ):
-                live_modes.append(f"soccer_{league_key}_live")
+                keys.append(league_key)
                 continue
 
             live_games = getattr(live_manager, "live_games", [])
@@ -2432,7 +2446,7 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
 
             show_all_live = league_data.get('show_all_live', False) or getattr(live_manager, 'show_all_live', False)
             if show_all_live:
-                live_modes.append(f"soccer_{league_key}_live")
+                keys.append(league_key)
                 continue
 
             favorite_teams = getattr(live_manager, "favorite_teams", [])
@@ -2441,9 +2455,9 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 or game.get("away_abbr") in favorite_teams
                 for game in live_games
             ):
-                live_modes.append(f"soccer_{league_key}_live")
+                keys.append(league_key)
 
-        return live_modes
+        return keys
 
     def get_info(self) -> Dict[str, Any]:
         """Get plugin information."""

@@ -129,7 +129,9 @@ def probe_value(node):
             if lo <= cand <= hi and cand != default:
                 return int(cand) if kind == "integer" else float(cand)
     if kind == "array":
-        return ["zz-probe"]
+        # Upper case: favorite/exclude team lists are normalised to ESPN
+        # abbreviations (soccer_team_aliases), which upper-cases unknown entries.
+        return ["ZZ-PROBE"]
     return "zz-probe"
 
 

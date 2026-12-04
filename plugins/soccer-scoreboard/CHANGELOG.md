@@ -9,10 +9,15 @@
   'switch' never appeared and each scroll league's slot repeated the same strip.
   A scroll league's mode now scrolls its own games, and a switch league's mode
   draws its own cards.
-
-### Changed
-- Favorite and excluded team tooltips say what matches: the team abbreviation
-  exactly as ESPN writes it (see TEAMS.md), not a club name.
+- Live Priority interrupts the rotation only for leagues that turned it on.
+  With one league's Live Priority on, a live match in any other league also
+  took over the panel. A league with it off now waits for its live screen in
+  the normal rotation.
+- Favorite and excluded teams can be written by club name. Matching compared
+  each match's ESPN abbreviation with the list as written, so "Liverpool" or
+  "liv" never matched: the club was never a favourite, or never hidden. A name
+  listed in TEAMS.md is now turned into its abbreviation, and case and accents
+  no longer matter. The tooltips say what matches.
 
 ## [2.50.1] - 2026-11-03
 
