@@ -3,9 +3,8 @@
 ## [3.29.2] - 2026-12-04
 
 ### Changed
-- Settings tooltips corrected to match what each setting does; settings that
-  have no effect are hidden from the web UI (saved configs still load). No
-  behavior change.
+- Settings tooltips corrected to match what each setting does. No behavior
+  change.
 
 ## [3.29.1] - 2026-12-03
 

@@ -808,7 +808,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "upcoming_mode_duration": {
@@ -819,7 +819,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "live_mode_duration": {
@@ -830,7 +830,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 }
               }
@@ -1295,7 +1295,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "upcoming_mode_duration": {
@@ -1306,7 +1306,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "live_mode_duration": {
@@ -1317,7 +1317,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 }
               }
@@ -1782,7 +1782,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "upcoming_mode_duration": {
@@ -1793,7 +1793,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "live_mode_duration": {
@@ -1804,7 +1804,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 }
               }
@@ -2269,7 +2269,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "upcoming_mode_duration": {
@@ -2280,7 +2280,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "live_mode_duration": {
@@ -2291,7 +2291,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 }
               }
@@ -2756,7 +2756,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "upcoming_mode_duration": {
@@ -2767,7 +2767,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "live_mode_duration": {
@@ -2778,7 +2778,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 }
               }
@@ -3243,7 +3243,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "upcoming_mode_duration": {
@@ -3254,7 +3254,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "live_mode_duration": {
@@ -3265,7 +3265,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 }
               }
@@ -3730,7 +3730,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "upcoming_mode_duration": {
@@ -3741,7 +3741,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "live_mode_duration": {
@@ -3752,7 +3752,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 }
               }
@@ -4217,7 +4217,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "upcoming_mode_duration": {
@@ -4228,7 +4228,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "live_mode_duration": {
@@ -4239,7 +4239,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 }
               }
@@ -4704,7 +4704,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "upcoming_mode_duration": {
@@ -4715,7 +4715,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "live_mode_duration": {
@@ -4726,7 +4726,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 }
               }
@@ -5191,7 +5191,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Recent screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "upcoming_mode_duration": {
@@ -5202,7 +5202,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Upcoming screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 },
                 "live_mode_duration": {
@@ -5213,7 +5213,7 @@
                   "default": null,
                   "minimum": 10,
                   "maximum": 600,
-                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; still capped by the dynamic-duration maximum. Empty: number of games x per-game duration.",
+                  "description": "Total seconds the Live screen stays up before moving on. Only used when this league's dynamic duration is on; capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger. Empty: number of games x per-game duration.",
                   "x-advanced": true
                 }
               }

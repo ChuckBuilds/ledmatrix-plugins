@@ -248,14 +248,14 @@
               "default": 5,
               "minimum": 1,
               "maximum": 20,
-              "description": "'Show favorite fighters only' on: this many fights per favorite fighter. Favorites set and 'Show favorite fighters only' off: this many favorite fights in total (each favorite fighter gets one before any gets a second), followed by up to the same number of other fights. No favorites set: this many fights in total, newest first."
+              "description": "No favorite fighters or weight classes set: this many of the newest fights. Favorites set: the newest fight of each favorite fighter and each favorite weight class (one each, however many this is set to, and no other fights), whether or not 'Show favorite fighters only' is on."
             },
             "upcoming_games_to_show": {
               "type": "integer",
               "default": 5,
               "minimum": 1,
               "maximum": 20,
-              "description": "'Show favorite fighters only' on: this many fights per favorite fighter. Favorites set and 'Show favorite fighters only' off: this many favorite fights in total (each favorite fighter gets one before any gets a second), followed by up to the same number of other fights. No favorites set: this many fights in total, soonest first."
+              "description": "How many upcoming fights to show in total. 'Show favorite fighters only' on (with favorites set): only fights with a favorite fighter or in a favorite weight class are counted. When there are more fights than this, the soonest card fills first and each card keeps its main event and co-main, dropping its earliest bouts first; the rest are shown in start order."
             },
             "favorite_rotation_boost": {
               "type": "integer",
