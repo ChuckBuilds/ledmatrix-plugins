@@ -163,7 +163,7 @@
         "enabled": {
           "type": "boolean",
           "default": false,
-          "description": "Clamp each mode's total time (matches x per-match duration) between the minimum and maximum below",
+          "description": "Clamp each mode's total time (matches x per-match duration) between the minimum and maximum below. A mode with its own mode duration set uses that value instead, without the clamp.",
           "x-advanced": true
         },
         "min_duration_seconds": {

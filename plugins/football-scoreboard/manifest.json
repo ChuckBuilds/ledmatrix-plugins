@@ -29,7 +29,7 @@
       "version": "3.29.2",
       "released": "2026-12-04",
       "ledmatrix_min_version": "3.9.0",
-      "notes": "Settings help text only: tooltips corrected to match what each setting does, and settings that have no effect are hidden from the web UI (saved configs still load). No behavior change."
+      "notes": "Settings help text only: tooltips corrected to match what each setting does. No behavior change."
     },
     {
       "version": "3.29.1",
