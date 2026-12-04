@@ -95,7 +95,7 @@ def _make_plugin(managers_by_league, enabled=None):
     plugin.logger = logging.getLogger("test")
     plugin._should_use_scroll_mode = lambda mode_type: False
     plugin._display_mode_settings = {}  # every league on 'switch'
-    plugin._get_active_celebration_manager = lambda: None
+    plugin._get_active_celebration_manager = lambda only_league=None: None
     plugin._refresh_switch_mode_managers = lambda mode_type: None
     plugin._get_enabled_leagues_for_mode = lambda mode_type: list(enabled)
     plugin._get_league_manager_for_mode = (

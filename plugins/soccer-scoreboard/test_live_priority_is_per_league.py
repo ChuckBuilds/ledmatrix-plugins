@@ -21,6 +21,7 @@ Run standalone from the plugin directory:
 
 from __future__ import annotations
 
+import logging
 import sys
 import threading
 from pathlib import Path
@@ -120,10 +121,10 @@ def test_per_league_live_screen_shows_only_its_own_celebration():
     assert plugin._get_active_celebration_manager("eng.1") is None
     assert plugin._get_active_celebration_manager("usa.1")[0] == "usa.1"
     assert plugin._get_active_celebration_manager()[0] == "usa.1", "generic: any league"
-    try:
-        plugin.display("soccer_eng.1_live")
-    except Exception:  # the stand-in has no switch-mode state; only routing matters
-        pass
+    # The stand-in has no switch-mode state, so display() logs the failure
+    # past the celebration step and returns False; only the routing matters.
+    plugin.logger = logging.getLogger("test")
+    plugin.display("soccer_eng.1_live")
     assert mls.shown == 0, "eng.1's live screen drew usa.1's celebration"
 
 
