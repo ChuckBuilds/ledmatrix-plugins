@@ -1976,7 +1976,13 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             # celebrating manager's switch-style takeover directly.
             is_live_request = display_mode is None or display_mode.endswith("_live")
             if is_live_request:
-                celebrating = self._get_active_celebration_manager()
+                # A per-league live screen celebrates only its own league; the
+                # generic soccer_live mode and internal cycling take any league.
+                only_league = None
+                if (display_mode and display_mode.startswith("soccer_")
+                        and display_mode != "soccer_live"):
+                    only_league = display_mode[len("soccer_"):-len("_live")]
+                celebrating = self._get_active_celebration_manager(only_league)
                 if celebrating is not None:
                     league_key, live_manager = celebrating
                     self._current_display_league = league_key
@@ -2297,13 +2303,19 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             return False
         return bool(self._live_league_keys(priority_only=True))
 
-    def _get_active_celebration_manager(self):
+    def _get_active_celebration_manager(self, only_league: Optional[str] = None):
         """Return the (league_key, live_manager) of an enabled league whose live
-        manager currently has an active goal/win celebration, else None."""
+        manager currently has an active goal/win celebration, else None.
+
+        ``only_league`` limits the search to that league: a per-league live
+        screen (soccer_eng.1_live) must not show another league's celebration.
+        """
         with self._config_lock:
             registry = dict(self._league_registry)
         for league_key, league_data in registry.items():
             if not league_data.get('enabled', False):
+                continue
+            if only_league is not None and league_key != only_league:
                 continue
             live_manager = self._get_league_manager_for_mode(league_key, 'live')
             if (

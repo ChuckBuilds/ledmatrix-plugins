@@ -98,6 +98,35 @@ def test_favourites_filter_still_applies():
     assert plugin.has_live_priority() is True
 
 
+class CelebratingManager(LiveManager):
+    def __init__(self, celebrating):
+        super().__init__()
+        self.celebrating = celebrating
+        self.shown = 0
+
+    def has_active_celebration(self):
+        return self.celebrating
+
+    def display(self, force_clear=False):
+        self.shown += 1
+        return True
+
+
+def test_per_league_live_screen_shows_only_its_own_celebration():
+    epl, mls = CelebratingManager(False), CelebratingManager(True)
+    plugin = _make_plugin({"eng.1": (True, epl), "usa.1": (False, mls)})
+    plugin._current_display_league = None
+    plugin._current_display_mode_type = None
+    assert plugin._get_active_celebration_manager("eng.1") is None
+    assert plugin._get_active_celebration_manager("usa.1")[0] == "usa.1"
+    assert plugin._get_active_celebration_manager()[0] == "usa.1", "generic: any league"
+    try:
+        plugin.display("soccer_eng.1_live")
+    except Exception:  # the stand-in has no switch-mode state; only routing matters
+        pass
+    assert mls.shown == 0, "eng.1's live screen drew usa.1's celebration"
+
+
 def main() -> int:
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
