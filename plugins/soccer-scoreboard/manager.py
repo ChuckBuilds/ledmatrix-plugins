@@ -1343,7 +1343,8 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
     def _collect_games_for_scroll(
         self,
         mode_type: Optional[str] = None,
-        live_priority_active: bool = False
+        live_priority_active: bool = False,
+        only_league: Optional[str] = None,
     ) -> Tuple[List[Dict], List[str]]:
         """
         Collect all games from enabled leagues for scroll mode.
@@ -1352,6 +1353,8 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             mode_type: Optional game type filter ('live', 'recent', 'upcoming').
                       If None, collects all game types organized by league.
             live_priority_active: If True, only include live games
+            only_league: Collect this league only (a per-league mode such as
+                      soccer_eng.1_recent scrolls its own league's games).
 
         Returns:
             Tuple of (games list with league info, list of leagues included)
@@ -1372,6 +1375,8 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         ordered_leagues = []
         for mt in mode_types:
             for league_key in self._get_enabled_leagues_for_mode(mt):
+                if only_league is not None and league_key != only_league:
+                    continue
                 if league_key not in ordered_leagues:
                     ordered_leagues.append(league_key)
 
@@ -1733,13 +1738,17 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         "period_text",
     })
 
-    def _display_scroll_mode(self, display_mode: str, mode_type: str, force_clear: bool) -> bool:
+    def _display_scroll_mode(self, display_mode: str, mode_type: str, force_clear: bool,
+                             league_key: Optional[str] = None) -> bool:
         """Handle display for scroll mode.
         
         Args:
             display_mode: External mode name (e.g., 'soccer_live')
             mode_type: Game type ('live', 'recent', 'upcoming')
             force_clear: Whether to force clear display
+            league_key: For a per-league mode (soccer_eng.1_recent), the league
+                whose games the strip holds. None scrolls every league set to
+                'scroll' for this game type (the generic soccer_<type> modes).
             
         Returns:
             True if content was displayed, False otherwise
@@ -1762,10 +1771,12 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             # Update managers first to get latest game data
             # Use _get_enabled_leagues_for_mode to respect per-mode enablement
             enabled_league_keys = self._get_enabled_leagues_for_mode(mode_type)
-            for league_key in enabled_league_keys:
-                if self._get_display_mode(league_key, mode_type) != 'scroll':
+            for scroll_league in enabled_league_keys:
+                if league_key is not None and scroll_league != league_key:
                     continue
-                manager = self._get_league_manager_for_mode(league_key, mode_type)
+                if self._get_display_mode(scroll_league, mode_type) != 'scroll':
+                    continue
+                manager = self._get_league_manager_for_mode(scroll_league, mode_type)
                 if manager:
                     self._ensure_manager_updated(manager)
 
@@ -1781,7 +1792,9 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             )
             
             # Collect games from all leagues using scroll mode
-            games, leagues = self._collect_games_for_scroll(mode_type, live_priority_active)
+            games, leagues = self._collect_games_for_scroll(
+                mode_type, live_priority_active, only_league=league_key
+            )
             
             if not games:
                 self.logger.debug(f"No games to scroll for {display_mode}")
@@ -1802,6 +1815,13 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 )
             
             if success:
+                # The scroll manager holds one strip per game type, so this
+                # one replaced whatever another league's mode of the same
+                # type had built: that mode must rebuild when it comes round.
+                for other_key in list(self._scroll_prepared):
+                    if other_key != scroll_key and other_key.endswith(f"_{mode_type}"):
+                        self._scroll_prepared[other_key] = False
+                        self._scroll_active[other_key] = False
                 self._note_live_scroll_built(scroll_key, mode_type, pending_live_fingerprint)
                 self._scroll_prepared[scroll_key] = True
                 self._scroll_active[scroll_key] = True
@@ -2053,10 +2073,6 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                     self.logger.warning(f"Unknown display_mode: {display_mode}")
                     return False
                 
-                # Check if any enabled league uses scroll mode for this type
-                if self._should_use_scroll_mode(mode_type):
-                    return self._display_scroll_mode(display_mode, mode_type, force_clear)
-                
                 # Extract league from mode: soccer_{league_key}_{mode_type}
                 # Use rsplit to handle custom league codes with underscores
                 if not display_mode.startswith('soccer_'):
@@ -2079,6 +2095,15 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                         f"but mode_type is '{mode_type}'"
                     )
                     return False
+
+                # This league's own Display Mode decides. Asking whether ANY
+                # league scrolls this game type sent every league's slot to
+                # one strip of the scroll leagues' games, so a league left on
+                # 'switch' never showed while another league scrolled.
+                if self._get_display_mode(league_key, mode_type) == 'scroll':
+                    return self._display_scroll_mode(
+                        display_mode, mode_type, force_clear, league_key=league_key
+                    )
                 
                 # Switch mode: only the league named in the mode. A per-league
                 # mode such as soccer_esp.1_recent must never fall through to
@@ -2198,11 +2223,13 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                     mode_without_prefix = current_mode[7:]  # Remove "soccer_" prefix
                     parts = mode_without_prefix.rsplit('_', 1)
                     if len(parts) == 2:
-                        mode_type = parts[1]  # 'live', 'recent', or 'upcoming'
+                        league_key, mode_type = parts  # e.g. 'eng.1', 'live'
                         
-                        # Check if scroll mode should be used
-                        if self._should_use_scroll_mode(mode_type):
-                            return self._display_scroll_mode(current_mode, mode_type, force_clear)
+                        # This league's own Display Mode decides (see display()).
+                        if self._get_display_mode(league_key, mode_type) == 'scroll':
+                            return self._display_scroll_mode(
+                                current_mode, mode_type, force_clear, league_key=league_key
+                            )
             
             # Use switch mode
             current_manager = self._get_current_manager()

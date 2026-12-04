@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.51.0] - 2026-12-04
+
+### Fixed
+- Each league's Display Mode (switch or scroll) now applies to that league only.
+  If any league set a game type to 'scroll', every league's screen of that type
+  showed one combined strip of the scroll leagues' games, so leagues left on
+  'switch' never appeared and each scroll league's slot repeated the same strip.
+  A scroll league's mode now scrolls its own games, and a switch league's mode
+  draws its own cards.
+
+### Changed
+- Favorite and excluded team tooltips say what matches: the team abbreviation
+  exactly as ESPN writes it (see TEAMS.md), not a club name.
+
 ## [2.50.1] - 2026-11-03
 
 ### Changed
