@@ -49,7 +49,8 @@ def test_table_matches_teams_md():
 
 
 def test_manager_config_is_normalised():
-    import test_per_league_mode_scope  # noqa: F401  (installs host stubs)
+    import importlib
+    importlib.import_module("test_per_league_mode_scope")  # installs host stubs
     import manager
     src = (PLUGIN_DIR / "manager.py").read_text(encoding="utf-8")
     for key in ("favorite_teams", "exclude_teams"):
