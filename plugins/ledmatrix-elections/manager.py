@@ -34,7 +34,7 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
 import json  # noqa: E402
-from datetime import date  # noqa: E402
+from datetime import date, timedelta  # noqa: E402
 
 from election_data_model import Race  # noqa: E402
 from providers import create_providers  # noqa: E402
@@ -280,10 +280,10 @@ class ElectionPlugin(BasePlugin):
         A manual override wins; otherwise the built-in calendar decides whether
         today falls inside an election window for the user's state.
         """
-        ev = self._override_event()
-        if ev is not None:
-            return ev
         today = date.fromtimestamp(now)
+        ev = self._override_event()
+        if ev is not None and not self._override_expired(ev, today):
+            return ev
         return resolve_active(self.state, today, self._config_events())
 
     def _override_event(self) -> Optional[ElectionEvent]:
@@ -310,6 +310,24 @@ class ElectionPlugin(BasePlugin):
             feed_filename=(o.get("feed_filename") or None),
             feed_url=feed_url or None,
         )
+
+    def _override_expired(self, ev: ElectionEvent, today: date) -> bool:
+        """An override set by Election Date alone ends trail_days after it.
+
+        'Active' keeps the override on regardless (it skips the window check by
+        design). Without it, an Election Date used to keep the override on
+        forever: the plugin never went back to the calendar until the date was
+        cleared by hand.
+        """
+        if self.override_cfg.get("active"):
+            return False
+        if not (self.override_cfg.get("election_date") or "").strip():
+            return False
+        try:
+            last_day = ev.election_day() + timedelta(days=ev.trail_days)
+        except Exception:
+            return False
+        return today > last_day
 
     def _config_events(self) -> List[ElectionEvent]:
         """Extra scheduled elections supplied via the ``calendar_events`` config."""

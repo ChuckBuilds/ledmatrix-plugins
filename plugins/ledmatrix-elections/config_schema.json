@@ -77,8 +77,7 @@
         },
         "trail_days": {
           "type": "integer",
-          "description": "How many days after the election day to keep showing results. HIDDEN: An override is used without a date-window check, so it stays on until it is cleared.",
-          "x-display": "hidden",
+          "description": "When the override is set by Election Date with 'Active' off: how many days after that date it stays on before the plugin goes back to its calendar. 'Active' keeps the override on regardless.",
           "minimum": 0,
           "maximum": 60,
           "default": 14

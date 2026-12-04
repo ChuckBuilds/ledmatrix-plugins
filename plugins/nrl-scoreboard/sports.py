@@ -299,9 +299,15 @@ class SportsCore(SportsCardOptionsMixin, SportsGameRulesMixin, SportsFetchMixin,
                 self.cache_manager, max_workers=1
             )
             self.background_fetch_requests = {}  # Track background fetch requests
-            self.background_enabled = True
+            # background_service.enabled: off fetches the season on this
+            # thread instead (it used to be ignored and the service always on).
+            self.background_enabled = bool(
+                (self.mode_config.get("background_service") or {}).get("enabled", True)
+            )
             self.logger.info(
-                "Background service enabled with 1 worker (memory optimized)"
+                "Background service %s",
+                "enabled with 1 worker (memory optimized)" if self.background_enabled
+                else "disabled in settings - using synchronous fetching",
             )
         except ImportError:
             # Fallback if background service is not available
