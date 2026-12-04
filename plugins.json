@@ -81,7 +81,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.66.4",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "4ada354e1eb89682e604c499d56e835afa7b6520"
     },
     {
       "id": "basketball-scoreboard",
@@ -107,7 +108,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.53.1",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "4ada354e1eb89682e604c499d56e835afa7b6520"
     },
     {
       "id": "calendar",
@@ -313,7 +315,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "3.29.1",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "4ada354e1eb89682e604c499d56e835afa7b6520"
     },
     {
       "id": "geochron",
@@ -419,7 +422,8 @@
       "screenshot": "",
       "latest_version": "1.55.3",
       "icon": "fas fa-hockey-puck",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "4ada354e1eb89682e604c499d56e835afa7b6520"
     },
     {
       "id": "lacrosse-scoreboard",
@@ -444,7 +448,8 @@
       "screenshot": "",
       "latest_version": "1.45.4",
       "icon": "fas fa-baseball-ball",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "4ada354e1eb89682e604c499d56e835afa7b6520"
     },
     {
       "id": "birdnet-go",
@@ -878,7 +883,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "2.50.3",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "4ada354e1eb89682e604c499d56e835afa7b6520"
     },
     {
       "id": "static-image",
@@ -1038,7 +1044,8 @@
       "screenshot": "",
       "latest_version": "1.27.4",
       "icon": "fas fa-fist-raised",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "4ada354e1eb89682e604c499d56e835afa7b6520"
     },
     {
       "id": "weather",
@@ -1194,7 +1201,8 @@
       "screenshot": "",
       "latest_version": "1.44.3",
       "last_updated": "2026-12-03",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "4ada354e1eb89682e604c499d56e835afa7b6520"
     },
     {
       "id": "tidbyt-baseball-scoreboard",
@@ -1241,7 +1249,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.43.3",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "4ada354e1eb89682e604c499d56e835afa7b6520"
     },
     {
       "id": "jellyfin-now-playing",
