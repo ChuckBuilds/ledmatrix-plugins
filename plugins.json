@@ -28,7 +28,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.3.4",
-      "ledmatrix_min_version": "2.0.0"
+      "ledmatrix_min_version": "2.0.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "7-segment-clock",
@@ -52,7 +53,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.0.12",
-      "ledmatrix_min_version": "2.0.0"
+      "ledmatrix_min_version": "2.0.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "baseball-scoreboard",
@@ -79,7 +81,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.66.5",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "basketball-scoreboard",
@@ -105,7 +108,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.53.2",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "calendar",
@@ -153,7 +157,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "2.0.5",
-      "ledmatrix_min_version": "2.0.0"
+      "ledmatrix_min_version": "2.0.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "clock-simple",
@@ -175,7 +180,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.1.5",
-      "ledmatrix_min_version": "2.0.0"
+      "ledmatrix_min_version": "2.0.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "countdown",
@@ -200,7 +206,8 @@
       "screenshot": "",
       "latest_version": "3.3.6",
       "icon": "fa-clock",
-      "ledmatrix_min_version": "2.0.0"
+      "ledmatrix_min_version": "2.0.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "f1-scoreboard",
@@ -225,7 +232,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.10.2",
-      "ledmatrix_min_version": "3.6.1"
+      "ledmatrix_min_version": "3.6.1",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "f1-live",
@@ -307,7 +315,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "3.29.2",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "geochron",
@@ -413,7 +422,8 @@
       "screenshot": "",
       "latest_version": "1.55.4",
       "icon": "fas fa-hockey-puck",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "lacrosse-scoreboard",
@@ -438,7 +448,8 @@
       "screenshot": "",
       "latest_version": "1.45.5",
       "icon": "fas fa-baseball-ball",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "birdnet-go",
@@ -464,7 +475,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.2.11",
-      "ledmatrix_min_version": "2.0.0"
+      "ledmatrix_min_version": "2.0.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "leaderboard",
@@ -495,7 +507,8 @@
       "ledmatrix_min_version": "3.4.0",
       "aliases": [
         "ledmatrix-leaderboard"
-      ]
+      ],
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "ledmatrix-flights",
@@ -523,7 +536,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.16.3",
-      "ledmatrix_min_version": "3.8.0"
+      "ledmatrix_min_version": "3.8.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "march-madness",
@@ -574,7 +588,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "3.2.6",
-      "ledmatrix_min_version": "3.4.0"
+      "ledmatrix_min_version": "3.4.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "mqtt-notifications",
@@ -626,7 +641,8 @@
       "ledmatrix_min_version": "2.0.0",
       "aliases": [
         "ledmatrix-music"
-      ]
+      ],
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "news",
@@ -651,7 +667,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.7.1",
-      "ledmatrix_min_version": "3.4.0"
+      "ledmatrix_min_version": "3.4.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "on-air",
@@ -677,7 +694,8 @@
       "screenshot": "",
       "latest_version": "1.2.16",
       "icon": "fa-circle-dot",
-      "ledmatrix_min_version": "2.0.0"
+      "ledmatrix_min_version": "2.0.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "nfl-draft",
@@ -702,7 +720,8 @@
       "screenshot": "",
       "latest_version": "2.2.3",
       "icon": "fas fa-football-ball",
-      "ledmatrix_min_version": "3.4.0"
+      "ledmatrix_min_version": "3.4.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "odds-ticker",
@@ -782,7 +801,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "3.1.6",
-      "ledmatrix_min_version": "2.0.0"
+      "ledmatrix_min_version": "2.0.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "pga-tour-leaderboard",
@@ -863,7 +883,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "2.50.4",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "static-image",
@@ -887,7 +908,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.1.9",
-      "ledmatrix_min_version": "2.0.0"
+      "ledmatrix_min_version": "2.0.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "stock-news",
@@ -914,7 +936,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "2.9.2",
-      "ledmatrix_min_version": "3.4.0"
+      "ledmatrix_min_version": "3.4.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "stocks",
@@ -942,7 +965,8 @@
       "ledmatrix_min_version": "3.4.0",
       "aliases": [
         "ledmatrix-stocks"
-      ]
+      ],
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "text-display",
@@ -966,7 +990,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.3.4",
-      "ledmatrix_min_version": "3.4.0"
+      "ledmatrix_min_version": "3.4.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "tide-display",
@@ -1019,7 +1044,8 @@
       "screenshot": "",
       "latest_version": "1.27.5",
       "icon": "fas fa-fist-raised",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "weather",
@@ -1124,7 +1150,8 @@
       "verified": false,
       "screenshot": "",
       "latest_version": "1.3.3",
-      "ledmatrix_min_version": "3.4.0"
+      "ledmatrix_min_version": "3.4.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "ledmatrix-dresden-departures",
@@ -1174,7 +1201,8 @@
       "screenshot": "",
       "latest_version": "1.44.4",
       "last_updated": "2026-12-04",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "tidbyt-baseball-scoreboard",
@@ -1221,7 +1249,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.43.4",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "jellyfin-now-playing",
@@ -1273,7 +1302,8 @@
       "verified": false,
       "screenshot": "",
       "latest_version": "1.0.1",
-      "ledmatrix_min_version": "3.8.0"
+      "ledmatrix_min_version": "3.8.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "incoming-packages",
@@ -1300,7 +1330,8 @@
       "screenshot": "https://raw.githubusercontent.com/ChuckBuilds/ledmatrix-plugins/main/plugins/incoming-packages/assets/screenshot.png",
       "latest_version": "1.2.1",
       "icon": "fas fa-box",
-      "ledmatrix_min_version": "3.4.0"
+      "ledmatrix_min_version": "3.4.0",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "pomodoro-timer",
@@ -1460,7 +1491,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.2.1",
-      "ledmatrix_min_version": "3.8.8"
+      "ledmatrix_min_version": "3.8.8",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     },
     {
       "id": "home-assistant",
@@ -1589,7 +1621,8 @@
       "verified": false,
       "screenshot": "",
       "latest_version": "1.0.1",
-      "ledmatrix_min_version": "3.8.8"
+      "ledmatrix_min_version": "3.8.8",
+      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
     }
   ]
 }
