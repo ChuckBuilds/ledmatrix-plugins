@@ -1,7 +1,7 @@
 {
   "id": "soccer-scoreboard",
   "name": "Soccer Scoreboard",
-  "version": "2.50.2",
+  "version": "2.50.3",
   "author": "ChuckBuilds",
   "description": "Live, recent, and upcoming soccer games across multiple leagues including Premier League, La Liga, Bundesliga, Serie A, Ligue 1, MLS, Liga Portugal, Champions League, Europa League, and FIFA World Cup",
   "category": "sports",
@@ -53,6 +53,12 @@
     "soccer_usa.1_upcoming"
   ],
   "versions": [
+    {
+      "version": "2.50.3",
+      "released": "2026-12-03",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Settings help text only: the recent and upcoming game counts now explain all three cases -- per favorite team with 'Show favorite teams only' on, a total shared across favorites (plus 'Other ... games to show') with it off, and a league-wide total with no favorites. The old text said 'per favorite team' whenever favorites were set. No behavior change."
+    },
     {
       "version": "2.50.2",
       "released": "2026-11-17",

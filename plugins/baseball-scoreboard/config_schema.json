@@ -646,14 +646,14 @@
               "default": 5,
               "minimum": 1,
               "maximum": 20,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other recent games to show' other games. No favorites set: this many games in total, newest first."
             },
             "upcoming_games_to_show": {
               "type": "integer",
               "default": 1,
               "minimum": 1,
               "maximum": 20,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other upcoming games to show' other games. No favorites set: this many games in total, soonest first."
             },
             "other_upcoming_games_to_show": {
               "type": "integer",
@@ -1300,14 +1300,14 @@
               "default": 1,
               "minimum": 1,
               "maximum": 20,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other recent games to show' other games. No favorites set: this many games in total, newest first."
             },
             "upcoming_games_to_show": {
               "type": "integer",
               "default": 1,
               "minimum": 1,
               "maximum": 20,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other upcoming games to show' other games. No favorites set: this many games in total, soonest first."
             },
             "other_upcoming_games_to_show": {
               "type": "integer",
@@ -1940,14 +1940,14 @@
               "default": 1,
               "minimum": 1,
               "maximum": 20,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other recent games to show' other games. No favorites set: this many games in total, newest first."
             },
             "upcoming_games_to_show": {
               "type": "integer",
               "default": 1,
               "minimum": 1,
               "maximum": 20,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other upcoming games to show' other games. No favorites set: this many games in total, soonest first."
             },
             "other_upcoming_games_to_show": {
               "type": "integer",
