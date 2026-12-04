@@ -798,7 +798,7 @@
             "mode_durations": {
               "type": "object",
               "title": "Mode-Level Durations",
-              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration, capped by the dynamic-duration maximum.",
+              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration. Either way the total is capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger.",
               "properties": {
                 "recent_mode_duration": {
                   "type": [
@@ -1285,7 +1285,7 @@
             "mode_durations": {
               "type": "object",
               "title": "Mode-Level Durations",
-              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration, capped by the dynamic-duration maximum.",
+              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration. Either way the total is capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger.",
               "properties": {
                 "recent_mode_duration": {
                   "type": [
@@ -1772,7 +1772,7 @@
             "mode_durations": {
               "type": "object",
               "title": "Mode-Level Durations",
-              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration, capped by the dynamic-duration maximum.",
+              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration. Either way the total is capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger.",
               "properties": {
                 "recent_mode_duration": {
                   "type": [
@@ -2259,7 +2259,7 @@
             "mode_durations": {
               "type": "object",
               "title": "Mode-Level Durations",
-              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration, capped by the dynamic-duration maximum.",
+              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration. Either way the total is capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger.",
               "properties": {
                 "recent_mode_duration": {
                   "type": [
@@ -2746,7 +2746,7 @@
             "mode_durations": {
               "type": "object",
               "title": "Mode-Level Durations",
-              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration, capped by the dynamic-duration maximum.",
+              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration. Either way the total is capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger.",
               "properties": {
                 "recent_mode_duration": {
                   "type": [
@@ -3233,7 +3233,7 @@
             "mode_durations": {
               "type": "object",
               "title": "Mode-Level Durations",
-              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration, capped by the dynamic-duration maximum.",
+              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration. Either way the total is capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger.",
               "properties": {
                 "recent_mode_duration": {
                   "type": [
@@ -3720,7 +3720,7 @@
             "mode_durations": {
               "type": "object",
               "title": "Mode-Level Durations",
-              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration, capped by the dynamic-duration maximum.",
+              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration. Either way the total is capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger.",
               "properties": {
                 "recent_mode_duration": {
                   "type": [
@@ -4207,7 +4207,7 @@
             "mode_durations": {
               "type": "object",
               "title": "Mode-Level Durations",
-              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration, capped by the dynamic-duration maximum.",
+              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration. Either way the total is capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger.",
               "properties": {
                 "recent_mode_duration": {
                   "type": [
@@ -4694,7 +4694,7 @@
             "mode_durations": {
               "type": "object",
               "title": "Mode-Level Durations",
-              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration, capped by the dynamic-duration maximum.",
+              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration. Either way the total is capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger.",
               "properties": {
                 "recent_mode_duration": {
                   "type": [
@@ -5181,7 +5181,7 @@
             "mode_durations": {
               "type": "object",
               "title": "Mode-Level Durations",
-              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration, capped by the dynamic-duration maximum.",
+              "description": "Fixed total time for each mode type. Only used when this league's dynamic duration is on; then, if unset, the time is number of games x per-game duration. Either way the total is capped by the dynamic-duration maximum, but the dynamic-duration minimum wins if it is larger.",
               "properties": {
                 "recent_mode_duration": {
                   "type": [

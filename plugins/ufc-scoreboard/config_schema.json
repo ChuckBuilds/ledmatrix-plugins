@@ -255,7 +255,7 @@
               "default": 5,
               "minimum": 1,
               "maximum": 20,
-              "description": "How many upcoming fights to show in total. 'Show favorite fighters only' on (with favorites set): only fights with a favorite fighter or in a favorite weight class are counted. When there are more fights than this, the soonest card fills first and each card keeps its main event and co-main, dropping its earliest bouts first; the rest are shown in start order."
+              "description": "How many upcoming fights to show in total. 'Show favorite fighters only' on (with favorites set): only fights with a favorite fighter or in a favorite weight class are counted. When there are more fights than this, the soonest card fills first, and a card being cut keeps its later-listed bouts (the main event is listed last) and drops its earliest ones first; the rest are shown in start order."
             },
             "favorite_rotation_boost": {
               "type": "integer",
