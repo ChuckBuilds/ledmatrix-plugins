@@ -118,8 +118,8 @@ def test_per_league_live_screen_shows_only_its_own_celebration():
     plugin = _make_plugin({"eng.1": (True, epl), "usa.1": (False, mls)})
     plugin._current_display_league = None
     plugin._current_display_mode_type = None
-    assert plugin._get_active_celebration_manager("eng.1") is None
-    assert plugin._get_active_celebration_manager("usa.1")[0] == "usa.1"
+    assert plugin._get_active_celebration_manager(only_league="eng.1") is None
+    assert plugin._get_active_celebration_manager(only_league="usa.1")[0] == "usa.1"
     assert plugin._get_active_celebration_manager()[0] == "usa.1", "generic: any league"
     # The stand-in has no switch-mode state, so display() logs the failure
     # past the celebration step and returns False; only the routing matters.

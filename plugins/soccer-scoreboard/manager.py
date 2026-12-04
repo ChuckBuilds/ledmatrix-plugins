@@ -1982,7 +1982,7 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 if (display_mode and display_mode.startswith("soccer_")
                         and display_mode != "soccer_live"):
                     only_league = display_mode[len("soccer_"):-len("_live")]
-                celebrating = self._get_active_celebration_manager(only_league)
+                celebrating = self._get_active_celebration_manager(only_league=only_league)
                 if celebrating is not None:
                     league_key, live_manager = celebrating
                     self._current_display_league = league_key
