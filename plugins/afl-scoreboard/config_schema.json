@@ -782,8 +782,7 @@
         "enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Enable background service for data fetching HIDDEN: Nothing reads it; the background service is always used when the core provides one.",
-          "x-display": "hidden",
+          "description": "Fetch the season schedule on the core's background service. Off fetches it on the plugin's own thread instead, which can briefly hold up the display while it downloads.",
           "x-advanced": true
         },
         "max_workers": {

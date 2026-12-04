@@ -274,14 +274,12 @@
     },
     "offline_database_auto_update": {
       "type": "boolean",
-      "description": "Automatically update offline database HIDDEN: Nothing reads it; the offline aircraft database refreshes itself every 30 days.",
-      "x-display": "hidden",
+      "description": "Re-download the offline aircraft database when it is older than the update interval. Off keeps the current copy however old (one is still downloaded if there is none). Checked when the database first loads after the plugin starts.",
       "default": true
     },
     "offline_database_update_interval_days": {
       "type": "integer",
-      "description": "Interval in days between offline database updates HIDDEN: Nothing reads it; the refresh interval is fixed at 30 days (aircraft_database.py).",
-      "x-display": "hidden",
+      "description": "How old, in days, the offline aircraft database can get before it is downloaded again (when auto-update is on). Checked when the database first loads after the plugin starts.",
       "minimum": 1,
       "maximum": 365,
       "default": 30

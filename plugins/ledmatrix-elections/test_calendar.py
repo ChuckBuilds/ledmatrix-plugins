@@ -319,6 +319,20 @@ def test_manager_resolution():
         ok = False
     check(ok, "a calendar_events entry with a bad date is ignored, the good one still resolves")
 
+    # trail_days ends an override set by Election Date alone ('Active' off):
+    # it used to stay on forever, so the plugin never went back to the calendar.
+    p = _plugin({"state": "CA", "override": {
+        "election_date": "2026-03-03", "trail_days": 5}})
+    ev = p._resolve_active(_ts("2026-03-08"))
+    check(ev is not None and ev.date == "2026-03-03",
+          "date-only override shows through its last trail day")
+    check(p._resolve_active(_ts("2026-03-09")) is None,
+          "date-only override ends after trail_days (back to the calendar: dormant)")
+    p = _plugin({"state": "CA", "override": {
+        "active": True, "election_date": "2026-03-03", "trail_days": 5}})
+    check(p._resolve_active(_ts("2026-06-01")) is not None,
+          "'Active' keeps the override on regardless of trail_days")
+
 
 def test_local_provider_autoengage():
     print("[Local provider auto-engage]")

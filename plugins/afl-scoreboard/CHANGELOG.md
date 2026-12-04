@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.44.5] - 2026-12-04
+
+### Fixed
+- `background_service.enabled` works: off fetches the season schedule on the
+  plugin's own thread. The managers ignored it and always used the background
+  service. The setting is visible again.
+
 ## [1.44.4] - 2026-12-04
 
 ### Changed

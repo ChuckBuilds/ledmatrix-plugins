@@ -32,11 +32,17 @@ class AircraftDatabase:
     # OpenSky Network - community-maintained aircraft database
     OPENSKY_DB_URL = "https://opensky-network.org/datasets/metadata/aircraftDatabase.csv"
     
-    def __init__(self, cache_dir: Path):
+    def __init__(self, cache_dir: Path, refresh_interval_days: int = 30,
+                 auto_update: bool = True):
         """Initialize aircraft database.
         
         Args:
             cache_dir: Directory to store database and downloaded files
+            refresh_interval_days: Re-download once the data is this many days
+                old (offline_database_update_interval_days).
+            auto_update: When False, download only if there is no usable
+                database yet, never just because it is old
+                (offline_database_auto_update).
         """
         self.cache_dir = Path(cache_dir) / 'aircraft_db'
         self.cache_dir.mkdir(parents=True, exist_ok=True)
@@ -44,8 +50,9 @@ class AircraftDatabase:
         self.db_path = self.cache_dir / 'aircraft.db'
         self.last_update_file = self.cache_dir / 'last_update.txt'
         
-        # Database refresh interval (30 days - FAA updates monthly)
-        self.refresh_interval_days = 30
+        # Database refresh interval (default 30 days - FAA updates monthly)
+        self.refresh_interval_days = max(1, int(refresh_interval_days))
+        self.auto_update = bool(auto_update)
         
         # Initialize database
         self._init_database()
@@ -124,6 +131,11 @@ class AircraftDatabase:
         except Exception:
             return True
         
+        # A usable database exists: with auto-update off, keep it however old.
+        if not self.auto_update:
+            logger.info("[Aircraft DB] Auto-update off, keeping existing database")
+            return False
+
         # Check last update time
         if not self.last_update_file.exists():
             return True

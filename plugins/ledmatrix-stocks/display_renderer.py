@@ -143,13 +143,32 @@ class StockDisplayRenderer:
             self.symbol_font = self._load_custom_font_from_element_config(fonts_config.get('symbol', {}))
             self.price_font = self._load_custom_font_from_element_config(fonts_config.get('price', {}))
             self.price_delta_font = self._load_custom_font_from_element_config(fonts_config.get('price_delta', {}))
+            # The old format has one set of fonts for both.
+            self.crypto_symbol_font = self.symbol_font
+            self.crypto_price_font = self.price_font
+            self.crypto_price_delta_font = self.price_delta_font
         else:
-            # New format: fonts at customization.stocks/crypto.symbol/price/price_delta
-            # Use stocks font config (crypto can override later if needed, but currently shares fonts)
+            # New format: fonts at customization.stocks/crypto.symbol/price/price_delta.
+            # Crypto rows use customization.crypto's own fonts (they were
+            # declared and shown in the web UI but never loaded, so crypto
+            # always drew in the stock fonts).
             stocks_custom = customization.get('stocks', {})
             self.symbol_font = self._load_custom_font_from_element_config(stocks_custom.get('symbol', {}))
             self.price_font = self._load_custom_font_from_element_config(stocks_custom.get('price', {}))
             self.price_delta_font = self._load_custom_font_from_element_config(stocks_custom.get('price_delta', {}))
+            crypto_custom = customization.get('crypto', {})
+            self.crypto_symbol_font = self._load_custom_font_from_element_config(
+                {**stocks_custom.get('symbol', {}), **crypto_custom.get('symbol', {})})
+            self.crypto_price_font = self._load_custom_font_from_element_config(
+                {**stocks_custom.get('price', {}), **crypto_custom.get('price', {})})
+            self.crypto_price_delta_font = self._load_custom_font_from_element_config(
+                {**stocks_custom.get('price_delta', {}), **crypto_custom.get('price_delta', {})})
+
+    def _fonts_for(self, is_crypto: bool):
+        """(symbol, price, change) fonts for a stock or a crypto row."""
+        if is_crypto:
+            return self.crypto_symbol_font, self.crypto_price_font, self.crypto_price_delta_font
+        return self.symbol_font, self.price_font, self.price_delta_font
     
     @staticmethod
     def _bdf_pixel_size(path):
@@ -242,9 +261,7 @@ class StockDisplayRenderer:
         is_crypto = data.get('is_crypto', False)
 
         # Use custom fonts loaded from config
-        symbol_font = self.symbol_font
-        price_font = self.price_font
-        change_font = self.price_delta_font
+        symbol_font, price_font, change_font = self._fonts_for(is_crypto)
 
         # Create text elements
         display_symbol = symbol.replace('-USD', '') if is_crypto else symbol
@@ -375,9 +392,7 @@ class StockDisplayRenderer:
         logo = self._get_stock_logo(symbol, is_crypto)
         
         # Use custom fonts loaded from config
-        symbol_font = self.symbol_font
-        price_font = self.price_font
-        change_font = self.price_delta_font
+        symbol_font, price_font, change_font = self._fonts_for(is_crypto)
         
         # Create text
         display_symbol = symbol.replace('-USD', '') if is_crypto else symbol
