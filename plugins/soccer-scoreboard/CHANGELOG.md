@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.51.0] - 2026-12-04
+
+### Fixed
+- Each league's Display Mode (switch or scroll) now applies to that league only.
+  If any league set a game type to 'scroll', every league's screen of that type
+  showed one combined strip of the scroll leagues' games, so leagues left on
+  'switch' never appeared and each scroll league's slot repeated the same strip.
+  A scroll league's mode now scrolls its own games, and a switch league's mode
+  draws its own cards.
+- Live Priority interrupts the rotation only for leagues that turned it on.
+  With one league's Live Priority on, a live match in any other league also
+  took over the panel. A league with it off now waits for its live screen in
+  the normal rotation.
+- Favorite and excluded teams can be written by club name. Matching compared
+  each match's ESPN abbreviation with the list as written, so "Liverpool" or
+  "liv" never matched: the club was never a favourite, or never hidden. A name
+  listed in TEAMS.md is now turned into its abbreviation, and case and accents
+  no longer matter. The tooltips say what matches.
+
 ## [2.50.1] - 2026-11-03
 
 ### Changed

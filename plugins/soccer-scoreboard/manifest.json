@@ -1,7 +1,7 @@
 {
   "id": "soccer-scoreboard",
   "name": "Soccer Scoreboard",
-  "version": "2.50.2",
+  "version": "2.51.0",
   "author": "ChuckBuilds",
   "description": "Live, recent, and upcoming soccer games across multiple leagues including Premier League, La Liga, Bundesliga, Serie A, Ligue 1, MLS, Liga Portugal, Champions League, Europa League, and FIFA World Cup",
   "category": "sports",
@@ -53,6 +53,12 @@
     "soccer_usa.1_upcoming"
   ],
   "versions": [
+    {
+      "version": "2.51.0",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Each league's Display Mode (switch or scroll) and Live Priority now apply to that league only: one league set to 'scroll' no longer turns every league's screen of that type into one combined strip, and one league's Live Priority no longer lets every league's live match interrupt. Favorite and excluded teams can be written by club name (as listed in TEAMS.md) and in any case; before, only the exact ESPN abbreviation matched."
+    },
     {
       "version": "2.50.2",
       "released": "2026-11-17",

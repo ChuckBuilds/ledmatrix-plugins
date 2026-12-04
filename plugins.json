@@ -879,12 +879,11 @@
       "plugin_path": "plugins/soccer-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-11-17",
+      "last_updated": "2026-12-04",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.50.2",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "8b3ed4ba3036326ee94af0e605dc7e9488fee06e"
+      "latest_version": "2.51.0",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "static-image",

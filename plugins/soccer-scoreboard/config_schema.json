@@ -361,7 +361,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Premier League team name or abbreviation"
+                "description": "Premier League club: its ESPN abbreviation, e.g. LIV or MAN, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -371,7 +371,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "ENG team name or abbreviation"
+                "description": "Premier League club: its ESPN abbreviation, e.g. LIV or MAN, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -396,7 +396,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for live games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's live games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's live games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "recent": {
@@ -411,7 +411,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for recent games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's recent games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's recent games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "upcoming": {
@@ -426,7 +426,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for upcoming games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's upcoming games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's upcoming games across the panel. Applies to this league only.",
                   "x-advanced": true
                 }
               },
@@ -848,7 +848,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "La Liga team name or abbreviation"
+                "description": "La Liga club: its ESPN abbreviation, e.g. RMA or BAR, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -858,7 +858,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "ESP team name or abbreviation"
+                "description": "La Liga club: its ESPN abbreviation, e.g. RMA or BAR, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -883,7 +883,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for live games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's live games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's live games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "recent": {
@@ -898,7 +898,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for recent games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's recent games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's recent games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "upcoming": {
@@ -913,7 +913,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for upcoming games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's upcoming games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's upcoming games across the panel. Applies to this league only.",
                   "x-advanced": true
                 }
               },
@@ -1335,7 +1335,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Bundesliga team name or abbreviation"
+                "description": "Bundesliga club: its ESPN abbreviation, e.g. MUN or DOR, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 18,
@@ -1345,7 +1345,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "GER team name or abbreviation"
+                "description": "Bundesliga club: its ESPN abbreviation, e.g. MUN or DOR, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -1370,7 +1370,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for live games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's live games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's live games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "recent": {
@@ -1385,7 +1385,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for recent games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's recent games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's recent games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "upcoming": {
@@ -1400,7 +1400,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for upcoming games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's upcoming games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's upcoming games across the panel. Applies to this league only.",
                   "x-advanced": true
                 }
               },
@@ -1822,7 +1822,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Serie A team name or abbreviation"
+                "description": "Serie A club: its ESPN abbreviation, e.g. JUV or ROMA, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -1832,7 +1832,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "ITA team name or abbreviation"
+                "description": "Serie A club: its ESPN abbreviation, e.g. JUV or ROMA, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -1857,7 +1857,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for live games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's live games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's live games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "recent": {
@@ -1872,7 +1872,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for recent games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's recent games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's recent games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "upcoming": {
@@ -1887,7 +1887,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for upcoming games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's upcoming games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's upcoming games across the panel. Applies to this league only.",
                   "x-advanced": true
                 }
               },
@@ -2309,7 +2309,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Ligue 1 team name or abbreviation"
+                "description": "Ligue 1 club: its ESPN abbreviation, e.g. PSG or LYON, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 18,
@@ -2319,7 +2319,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "FRA team name or abbreviation"
+                "description": "Ligue 1 club: its ESPN abbreviation, e.g. PSG or LYON, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -2344,7 +2344,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for live games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's live games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's live games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "recent": {
@@ -2359,7 +2359,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for recent games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's recent games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's recent games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "upcoming": {
@@ -2374,7 +2374,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for upcoming games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's upcoming games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's upcoming games across the panel. Applies to this league only.",
                   "x-advanced": true
                 }
               },
@@ -2796,7 +2796,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "MLS team name or abbreviation"
+                "description": "MLS club: its ESPN abbreviation, e.g. MIA or LA, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 29,
@@ -2806,7 +2806,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "USA team name or abbreviation"
+                "description": "MLS club: its ESPN abbreviation, e.g. MIA or LA, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -2831,7 +2831,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for live games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's live games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's live games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "recent": {
@@ -2846,7 +2846,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for recent games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's recent games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's recent games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "upcoming": {
@@ -2861,7 +2861,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for upcoming games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's upcoming games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's upcoming games across the panel. Applies to this league only.",
                   "x-advanced": true
                 }
               },
@@ -3283,7 +3283,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Champions League team name or abbreviation"
+                "description": "Champions League club: its ESPN abbreviation from its domestic league, e.g. RMA or LIV, or a club name listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 32,
@@ -3293,7 +3293,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "UEFA team name or abbreviation"
+                "description": "Champions League club: its ESPN abbreviation from its domestic league, e.g. RMA or LIV, or a club name listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -3318,7 +3318,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for live games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's live games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's live games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "recent": {
@@ -3333,7 +3333,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for recent games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's recent games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's recent games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "upcoming": {
@@ -3348,7 +3348,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for upcoming games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's upcoming games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's upcoming games across the panel. Applies to this league only.",
                   "x-advanced": true
                 }
               },
@@ -3770,7 +3770,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Europa League team name or abbreviation"
+                "description": "Europa League club: its ESPN abbreviation from its domestic league, e.g. ROMA or FCP, or a club name listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 32,
@@ -3780,7 +3780,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "UEFA team name or abbreviation"
+                "description": "Europa League club: its ESPN abbreviation from its domestic league, e.g. ROMA or FCP, or a club name listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -3805,7 +3805,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for live games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's live games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's live games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "recent": {
@@ -3820,7 +3820,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for recent games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's recent games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's recent games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "upcoming": {
@@ -3835,7 +3835,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for upcoming games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's upcoming games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's upcoming games across the panel. Applies to this league only.",
                   "x-advanced": true
                 }
               },
@@ -4257,7 +4257,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "Liga Portugal team name or abbreviation"
+                "description": "Liga Portugal club: its ESPN abbreviation, e.g. SLB or FCP, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -4267,7 +4267,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "POR team name or abbreviation"
+                "description": "Liga Portugal club: its ESPN abbreviation, e.g. SLB or FCP, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -4292,7 +4292,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for live games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's live games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's live games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "recent": {
@@ -4307,7 +4307,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for recent games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's recent games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's recent games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "upcoming": {
@@ -4322,7 +4322,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for upcoming games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's upcoming games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's upcoming games across the panel. Applies to this league only.",
                   "x-advanced": true
                 }
               },
@@ -4754,7 +4754,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "description": "FIFA team name or abbreviation"
+                "description": "National team: its ESPN abbreviation, e.g. USA, BRA or ARG, or its name as listed in TEAMS.md. Case does not matter; other names do not match."
               },
               "uniqueItems": true,
               "maxItems": 20,
@@ -4779,7 +4779,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for live games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's live games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's live games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "recent": {
@@ -4794,7 +4794,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for recent games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's recent games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's recent games across the panel. Applies to this league only.",
                   "x-advanced": true
                 },
                 "upcoming": {
@@ -4809,7 +4809,7 @@
                     "scroll"
                   ],
                   "default": "switch",
-                  "description": "Display mode for upcoming games: 'switch' shows one game at a time, 'scroll' scrolls all games horizontally",
+                  "description": "How this league's upcoming games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's upcoming games across the panel. Applies to this league only.",
                   "x-advanced": true
                 }
               },
@@ -5289,7 +5289,7 @@
             ],
             "items": {
               "type": "string",
-              "description": "Custom league team name or abbreviation"
+              "description": "Team: its ESPN abbreviation for this league, or a club name listed in TEAMS.md. Case does not matter; other names do not match."
             },
             "uniqueItems": true,
             "maxItems": 20,
@@ -5355,7 +5355,7 @@
                   "scroll"
                 ],
                 "default": "switch",
-                "description": "Display mode for live games",
+                "description": "How this league's live games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's live games across the panel. Applies to this league only.",
                 "x-advanced": true
               },
               "recent": {
@@ -5370,7 +5370,7 @@
                   "scroll"
                 ],
                 "default": "switch",
-                "description": "Display mode for recent games",
+                "description": "How this league's recent games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's recent games across the panel. Applies to this league only.",
                 "x-advanced": true
               },
               "upcoming": {
@@ -5385,7 +5385,7 @@
                   "scroll"
                 ],
                 "default": "switch",
-                "description": "Display mode for upcoming games",
+                "description": "How this league's upcoming games are shown: 'switch' shows one game at a time, 'scroll' scrolls this league's upcoming games across the panel. Applies to this league only.",
                 "x-advanced": true
               }
             },
