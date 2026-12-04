@@ -21,7 +21,6 @@ Run standalone from the plugin directory:
 from __future__ import annotations
 
 import contextlib
-import logging
 import sys
 from pathlib import Path
 
