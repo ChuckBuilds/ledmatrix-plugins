@@ -13,7 +13,7 @@
       "type": "integer",
       "default": 30,
       "minimum": 1,
-      "description": "How often (seconds) to run background update tasks (image warmup, connection health)"
+      "description": "How often (seconds) the plugin's update step runs: checks if a REST poll is due and pre-fetches species images. 'Poll Interval' cannot poll faster than this."
     },
     "mqtt": {
       "type": "object",
@@ -100,7 +100,7 @@
           "type": "string",
           "enum": ["rotation", "interrupt", "both"],
           "default": "both",
-          "description": "rotation: always shows most recent bird during plugin's rotation slot. interrupt: pops up only on new detections. both: rotation slot plus interrupt on new detections."
+          "description": "rotation: shows birds during the plugin's rotation slot (latest, or a cycle of species if 'Unique Species' is on). interrupt: pops up only on new detections. both: rotation slot plus pop-ups."
         },
         "interrupt_duration": {
           "type": "number",
@@ -154,13 +154,13 @@
           "default": 8,
           "minimum": 1,
           "maximum": 50,
-          "description": "How many of today's species to cycle through"
+          "description": "How many of today's species to cycle through. Only used when 'Unique Species' is on."
         },
         "species_order": {
           "type": "string",
           "enum": ["recent", "frequency"],
           "default": "recent",
-          "description": "recent: most recently heard species first. frequency: most-heard species first."
+          "description": "Order of the species cycle when 'Unique Species' is on. recent: most recently heard first. frequency: most-heard first."
         },
         "show_today_count": {
           "type": "boolean",

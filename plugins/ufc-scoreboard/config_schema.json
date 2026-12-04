@@ -30,7 +30,8 @@
       "default": 15,
       "minimum": 3,
       "maximum": 60,
-      "description": "Duration in seconds to show each individual fight before rotating to the next fight within the same mode"
+      "description": "Duration in seconds to show each individual fight before rotating to the next fight within the same mode HIDDEN: Each fight's time comes from the live, recent and upcoming game durations; the fallback that reads this is never reached.",
+      "x-display": "hidden"
     },
     "timezone": {
       "x-advanced": true,
@@ -124,7 +125,8 @@
               "default": 50.0,
               "minimum": 1.0,
               "maximum": 200.0,
-              "description": "Scroll speed in pixels per second (default: 50). Higher values scroll faster."
+              "description": "Scroll speed in pixels per second (default: 50). Higher values scroll faster. HIDDEN: The plugin's own scroll strip is never drawn; in Vegas mode fight cards scroll at the Vegas speed.",
+              "x-display": "hidden"
             },
             "scroll_delay": {
               "x-advanced": true,
@@ -140,7 +142,8 @@
               "default": 48,
               "minimum": 8,
               "maximum": 128,
-              "description": "Gap in pixels between fight cards when scrolling"
+              "description": "Gap in pixels between fight cards when scrolling HIDDEN: The plugin's own scroll strip is never drawn; in Vegas mode the ticker spaces the fight cards.",
+              "x-display": "hidden"
             },
             "show_league_separators": {
               "type": "boolean",
@@ -150,7 +153,8 @@
             "dynamic_duration": {
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: The plugin's own scroll strip is never drawn, so its duration is never used.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "type": "integer",
@@ -178,14 +182,14 @@
           "default": 15,
           "minimum": 5,
           "maximum": 120,
-          "description": "Duration in seconds to show each recent fight before rotating. Falls back to game_display_duration if not set."
+          "description": "Duration in seconds to show each recent fight before rotating to the next."
         },
         "upcoming_game_duration": {
           "type": "integer",
           "default": 15,
           "minimum": 5,
           "maximum": 120,
-          "description": "Duration in seconds to show each upcoming fight before rotating. Falls back to game_display_duration if not set."
+          "description": "Duration in seconds to show each upcoming fight before rotating to the next."
         },
         "live_update_interval": {
           "type": "integer",
@@ -256,7 +260,8 @@
             "favorite_rotation_boost": {
               "type": "integer",
               "title": "Favorite game turns",
-              "description": "In switch mode, how many turns each favorite team's recent or upcoming game gets for every 1 turn other games get. The extra turns are spread through the rotation, and kept apart whenever there are enough other games to separate them. Set to 1 to show every game once per rotation.",
+              "description": "In switch mode, how many turns each favorite team's recent or upcoming game gets for every 1 turn other games get. The extra turns are spread through the rotation, and kept apart whenever there are enough other games to separate them. Set to 1 to show every game once per rotation. HIDDEN: The boost matches team abbreviations, which UFC never sets, so every fight gets the same weight.",
+              "x-display": "hidden",
               "default": 1,
               "minimum": 1,
               "maximum": 5,
@@ -299,12 +304,13 @@
             "show_favorite_fighters_only": {
               "type": "boolean",
               "default": false,
-              "description": "Only show fights involving favorite fighters or weight classes"
+              "description": "Upcoming: only show fights with a favorite fighter or weight class. Recent already shows only favorites when any are set; live fights are always all shown."
             },
             "show_all_live": {
               "type": "boolean",
               "default": true,
-              "description": "Show all live fights regardless of favorites"
+              "description": "Show all live fights regardless of favorites HIDDEN: Live fights are never filtered by favorites, so every live fight already shows.",
+              "x-display": "hidden"
             }
           }
         },
@@ -323,7 +329,7 @@
               "minimum": 10,
               "maximum": 300,
               "default": 30,
-              "description": "Minimum total duration in seconds, even if few fights are available"
+              "description": "Has no effect unless set above 'Maximum total duration', in which case it becomes the mode's time limit."
             },
             "max_duration_seconds": {
               "type": "number",
@@ -350,7 +356,7 @@
                       "minimum": 10,
                       "maximum": 300,
                       "default": 30,
-                      "description": "Minimum duration for live mode"
+                      "description": "Has no effect unless set above this mode's maximum duration, in which case it becomes the mode's time limit."
                     },
                     "max_duration_seconds": {
                       "type": "number",
@@ -374,7 +380,7 @@
                       "minimum": 10,
                       "maximum": 300,
                       "default": 30,
-                      "description": "Minimum duration for recent mode"
+                      "description": "Has no effect unless set above this mode's maximum duration, in which case it becomes the mode's time limit."
                     },
                     "max_duration_seconds": {
                       "type": "number",
@@ -398,7 +404,7 @@
                       "minimum": 10,
                       "maximum": 300,
                       "default": 30,
-                      "description": "Minimum duration for upcoming mode"
+                      "description": "Has no effect unless set above this mode's maximum duration, in which case it becomes the mode's time limit."
                     },
                     "max_duration_seconds": {
                       "type": "number",

@@ -84,7 +84,7 @@
         "scroll"
       ],
       "default": "switch",
-      "description": "'switch' shows one item at a time, rotating; 'scroll' scrolls every item past as a ticker. Vegas mode always uses scrolling cards."
+      "description": "'switch' shows one item at a time, rotating; 'scroll' scrolls every item past as a ticker. In Vegas mode, items scroll as cards unless 'Vegas mode' is 'static', which uses this setting."
     },
     "window": {
       "type": "string",

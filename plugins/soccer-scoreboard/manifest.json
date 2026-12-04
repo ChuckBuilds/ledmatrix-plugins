@@ -1,7 +1,7 @@
 {
   "id": "soccer-scoreboard",
   "name": "Soccer Scoreboard",
-  "version": "2.50.3",
+  "version": "2.50.4",
   "author": "ChuckBuilds",
   "description": "Live, recent, and upcoming soccer games across multiple leagues including Premier League, La Liga, Bundesliga, Serie A, Ligue 1, MLS, Liga Portugal, Champions League, Europa League, and FIFA World Cup",
   "category": "sports",
@@ -53,6 +53,12 @@
     "soccer_usa.1_upcoming"
   ],
   "versions": [
+    {
+      "version": "2.50.4",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does, and settings that have no effect are hidden from the web UI (saved configs still load). No behavior change."
+    },
     {
       "version": "2.50.3",
       "released": "2026-12-03",

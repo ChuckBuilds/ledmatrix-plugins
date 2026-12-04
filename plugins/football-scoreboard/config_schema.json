@@ -217,7 +217,7 @@
       "default": 15,
       "minimum": 3,
       "maximum": 60,
-      "description": "Duration in seconds to show each individual game before rotating to the next game within the same mode"
+      "description": "Fallback used only to estimate a mode's length before any games load (3 x this value). Per-game time comes from each league's Live/Recent/Upcoming game duration settings."
     },
     "nfl": {
       "type": "object",
@@ -419,7 +419,7 @@
               "default": 128,
               "minimum": 32,
               "maximum": 512,
-              "description": "Width of each game card in scroll mode (pixels). Default 128. Set lower on multi-panel chains to show more games simultaneously."
+              "description": "Width of each game card in scroll mode (pixels). Leave at 128 for automatic sizing to the panel height (128 on a 32-pixel-tall panel, wider on taller ones); any other value fixes the width."
             }
           }
         },
@@ -449,13 +449,13 @@
           "x-advanced": true,
           "type": "number",
           "default": 15,
-          "description": "Duration in seconds to show each recent game before rotating to the next game. If not set, uses the top-level game_display_duration setting (default: 15 seconds)."
+          "description": "Seconds to show each recent game before rotating to the next one in switch mode. Defaults to 15 if unset; the top-level per-game duration is not used."
         },
         "upcoming_game_duration": {
           "x-advanced": true,
           "type": "number",
           "default": 15,
-          "description": "Duration in seconds to show each upcoming game before rotating to the next game. If not set, uses the top-level game_display_duration setting (default: 15 seconds)."
+          "description": "Seconds to show each upcoming game before rotating to the next one in switch mode. Defaults to 15 if unset; the top-level per-game duration is not used."
         },
         "live_update_interval": {
           "x-advanced": true,
@@ -508,7 +508,7 @@
         "celebration_enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Show a celebratory takeover screen when a favorite team scores (touchdown, field goal, safety) or wins a live game"
+          "description": "Show a celebratory takeover screen when a favorite team scores or wins a live game. With no favorite teams set, any score in a shown live game is celebrated (wins still need a favorite)."
         },
         "celebration_duration": {
           "x-advanced": true,
@@ -970,7 +970,7 @@
               "default": 128,
               "minimum": 32,
               "maximum": 512,
-              "description": "Width of each game card in scroll mode (pixels). Default 128. Set lower on multi-panel chains to show more games simultaneously."
+              "description": "Width of each game card in scroll mode (pixels). Leave at 128 for automatic sizing to the panel height (128 on a 32-pixel-tall panel, wider on taller ones); any other value fixes the width."
             }
           }
         },
@@ -1000,13 +1000,13 @@
           "x-advanced": true,
           "type": "number",
           "default": 15,
-          "description": "Duration in seconds to show each recent game before rotating to the next game. If not set, uses the top-level game_display_duration setting (default: 15 seconds)."
+          "description": "Seconds to show each recent game before rotating to the next one in switch mode. Defaults to 15 if unset; the top-level per-game duration is not used."
         },
         "upcoming_game_duration": {
           "x-advanced": true,
           "type": "number",
           "default": 15,
-          "description": "Duration in seconds to show each upcoming game before rotating to the next game. If not set, uses the top-level game_display_duration setting (default: 15 seconds)."
+          "description": "Seconds to show each upcoming game before rotating to the next one in switch mode. Defaults to 15 if unset; the top-level per-game duration is not used."
         },
         "live_update_interval": {
           "x-advanced": true,
@@ -1059,7 +1059,7 @@
         "celebration_enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Show a celebratory takeover screen when a favorite team scores (touchdown, field goal, safety) or wins a live game"
+          "description": "Show a celebratory takeover screen when a favorite team scores or wins a live game. With no favorite teams set, any score in a shown live game is celebrated (wins still need a favorite)."
         },
         "celebration_duration": {
           "x-advanced": true,
@@ -1448,7 +1448,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the score text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the score text, on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -1503,7 +1503,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the period text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the period text, on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -1613,7 +1613,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the status text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the status text, on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -1668,7 +1668,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the detail text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the detail text, on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",

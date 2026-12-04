@@ -1,7 +1,7 @@
 {
   "id": "football-scoreboard",
   "name": "Football Scoreboard",
-  "version": "3.29.1",
+  "version": "3.29.2",
   "update_interval": 60,
   "author": "ChuckBuilds",
   "class_name": "FootballScoreboardPlugin",
@@ -25,6 +25,12 @@
     "ncaa_fb_live"
   ],
   "versions": [
+    {
+      "version": "3.29.2",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does, and settings that have no effect are hidden from the web UI (saved configs still load). No behavior change."
+    },
     {
       "version": "3.29.1",
       "released": "2026-12-03",

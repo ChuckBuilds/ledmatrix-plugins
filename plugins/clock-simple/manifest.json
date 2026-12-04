@@ -1,7 +1,7 @@
 {
   "id": "clock-simple",
   "name": "Simple Clock",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "author": "ChuckBuilds",
   "description": "A simple clock display with current time and date",
   "category": "time",
@@ -16,6 +16,12 @@
     "clock-simple"
   ],
   "versions": [
+    {
+      "version": "1.1.5",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does, and settings that have no effect are hidden from the web UI (saved configs still load). No behavior change."
+    },
     {
       "version": "1.1.4",
       "released": "2026-10-02",

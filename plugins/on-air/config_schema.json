@@ -139,7 +139,7 @@
       "minimum": 1,
       "maximum": 60,
       "title": "Display Duration (seconds)",
-      "description": "How long the sign stays on screen each rotation cycle while active.",
+      "description": "Rotation slot length while active. Normally unused: an ON command holds the screen until OFF.",
       "x-advanced": true
     }
   },

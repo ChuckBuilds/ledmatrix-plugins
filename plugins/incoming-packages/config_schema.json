@@ -48,7 +48,7 @@
     "highlight_today": {
       "type": "boolean",
       "default": true,
-      "description": "Prioritize and accent-color packages arriving today"
+      "description": "Draw counts for packages arriving today in the 'arriving today' accent colour. Cards for today's arrivals come first either way."
     },
     "accent_color": {
       "type": "array",

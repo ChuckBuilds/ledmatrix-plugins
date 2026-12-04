@@ -203,41 +203,46 @@
     },
     "defaults": {
       "type": "object",
-      "description": "Default settings that can be inherited by leagues (can be overridden per league)",
+      "description": "Plugin-wide settings. 'Display Duration' sets how long each hockey screen stays up. The other options here are overridden by each league's own settings and have no effect.",
       "properties": {
         "display_duration": {
           "type": "number",
           "default": 15,
           "minimum": 5,
           "maximum": 60,
-          "description": "Default duration in seconds to display each game"
+          "description": "Seconds each hockey screen (e.g. NHL Recent) stays up before the display moves on, unless the Rotation & Durations page sets one. How long each game shows is set per league under 'Display Durations'."
         },
         "show_records": {
           "type": "boolean",
           "default": false,
-          "description": "Default setting to show team records (wins-losses)"
+          "description": "Default setting to show team records (wins-losses) HIDDEN: Leagues never inherit it: each league's own Display Options value always applies.",
+          "x-display": "hidden"
         },
         "show_ranking": {
           "x-advanced": true,
           "type": "boolean",
           "default": false,
-          "description": "Default setting to show team rankings (when available)"
+          "description": "Default setting to show team rankings (when available) HIDDEN: Leagues never inherit it: each league's own Display Options value always applies.",
+          "x-display": "hidden"
         },
         "show_odds": {
           "x-advanced": true,
           "type": "boolean",
           "default": false,
-          "description": "Default setting to show betting odds for games"
+          "description": "Default setting to show betting odds for games HIDDEN: Leagues never inherit it: each league's own Display Options value always applies.",
+          "x-display": "hidden"
         },
         "show_shots_on_goal": {
           "type": "boolean",
           "default": false,
-          "description": "Default setting to display shots on goal statistics during games"
+          "description": "Default setting to display shots on goal statistics during games HIDDEN: Leagues never inherit it: each league's own Display Options value always applies.",
+          "x-display": "hidden"
         },
         "show_powerplay": {
           "type": "boolean",
           "default": true,
-          "description": "Default setting to highlight powerplay situations"
+          "description": "Default setting to highlight powerplay situations HIDDEN: Leagues never inherit it: each league's own Display Options value always applies.",
+          "x-display": "hidden"
         },
         "update_interval_seconds": {
           "x-advanced": true,
@@ -360,7 +365,8 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: Nothing reads the scroll helper's duration here; the strip scrolls through once, and the league's Dynamic Duration settings time the screen.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "x-advanced": true,
@@ -368,7 +374,7 @@
               "default": 128,
               "minimum": 32,
               "maximum": 512,
-              "description": "Width of each game card in scroll mode (pixels). Default 128. Set lower on multi-panel chains to show more games simultaneously."
+              "description": "Width of each scroll card in pixels. At 128 (the default) the width is automatic: two panel-height logos plus the score gap. Any other value fixes the width. Lower values fit more games on wide chains."
             }
           }
         },
@@ -474,7 +480,7 @@
             "show_all_live": {
               "type": "boolean",
               "default": false,
-              "description": "Show all live NHL games, not just favorites"
+              "description": "Show every live NHL game even when 'Show favorite teams only' is on. Has no effect when that option is off, because all live games show then anyway."
             },
             "favorite_live_boost": {
               "x-advanced": true,
@@ -749,7 +755,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Recent mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Recent screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             },
             "upcoming_mode_duration": {
               "x-advanced": true,
@@ -760,7 +766,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Upcoming mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Upcoming screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             },
             "live_mode_duration": {
               "x-advanced": true,
@@ -771,7 +777,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Live mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Live screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             }
           }
         },
@@ -783,7 +789,7 @@
         "celebration_enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Show a full-screen celebration takeover when a team scores or wins a live game: a gradient in the scoring team's colours, the goal net framing the score, confetti, and the scoring side's digits glowing. This is the takeover only. Naming the player who scored is a separate setting, Show Goal Scorer above, and neither one requires the other."
+          "description": "Full-screen takeover when a goal is scored or a favorite team wins a live game: a gradient in the scoring team's colours, the net framing the score, confetti and glowing digits. With favorites set, only their goals count unless 'Celebrate Opponent Goals' is on. The scorer card is separate ('Show Goal Scorer')."
         },
         "celebration_duration": {
           "x-advanced": true,
@@ -999,7 +1005,8 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: Nothing reads the scroll helper's duration here; the strip scrolls through once, and the league's Dynamic Duration settings time the screen.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "x-advanced": true,
@@ -1007,7 +1014,7 @@
               "default": 128,
               "minimum": 32,
               "maximum": 512,
-              "description": "Width of each game card in scroll mode (pixels). Default 128. Set lower on multi-panel chains to show more games simultaneously."
+              "description": "Width of each scroll card in pixels. At 128 (the default) the width is automatic: two panel-height logos plus the score gap. Any other value fixes the width. Lower values fit more games on wide chains."
             }
           }
         },
@@ -1040,7 +1047,7 @@
             "show_all_live": {
               "type": "boolean",
               "default": false,
-              "description": "Show all live NCAA Men's Hockey games, not just favorites"
+              "description": "Show every live NCAA Men's Hockey game even when 'Show favorite teams only' is on. Has no effect when that option is off, because all live games show then anyway."
             },
             "favorite_live_boost": {
               "x-advanced": true,
@@ -1301,7 +1308,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Recent mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Recent screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             },
             "upcoming_mode_duration": {
               "x-advanced": true,
@@ -1312,7 +1319,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Upcoming mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Upcoming screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             },
             "live_mode_duration": {
               "x-advanced": true,
@@ -1323,7 +1330,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Live mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Live screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             }
           }
         },
@@ -1335,7 +1342,7 @@
         "celebration_enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Show a celebratory takeover screen when a favorite team scores a goal or wins a live game"
+          "description": "Show a celebration takeover when a favorite team scores or wins a live game. With no favorites set, every goal celebrates (wins still need a favorite)."
         },
         "celebration_duration": {
           "x-advanced": true,
@@ -1551,7 +1558,8 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: Nothing reads the scroll helper's duration here; the strip scrolls through once, and the league's Dynamic Duration settings time the screen.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "x-advanced": true,
@@ -1559,7 +1567,7 @@
               "default": 128,
               "minimum": 32,
               "maximum": 512,
-              "description": "Width of each game card in scroll mode (pixels). Default 128. Set lower on multi-panel chains to show more games simultaneously."
+              "description": "Width of each scroll card in pixels. At 128 (the default) the width is automatic: two panel-height logos plus the score gap. Any other value fixes the width. Lower values fit more games on wide chains."
             }
           }
         },
@@ -1592,7 +1600,7 @@
             "show_all_live": {
               "type": "boolean",
               "default": false,
-              "description": "Show all live NCAA Women's Hockey games, not just favorites"
+              "description": "Show every live NCAA Women's Hockey game even when 'Show favorite teams only' is on. Has no effect when that option is off, because all live games show then anyway."
             },
             "favorite_live_boost": {
               "x-advanced": true,
@@ -1853,7 +1861,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Recent mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Recent screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             },
             "upcoming_mode_duration": {
               "x-advanced": true,
@@ -1864,7 +1872,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Upcoming mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Upcoming screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             },
             "live_mode_duration": {
               "x-advanced": true,
@@ -1875,7 +1883,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Live mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Live screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             }
           }
         },
@@ -1887,7 +1895,7 @@
         "celebration_enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Show a celebratory takeover screen when a favorite team scores a goal or wins a live game"
+          "description": "Show a celebration takeover when a favorite team scores or wins a live game. With no favorites set, every goal celebrates (wins still need a favorite)."
         },
         "celebration_duration": {
           "x-advanced": true,
@@ -2103,7 +2111,8 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: Nothing reads the scroll helper's duration here; the strip scrolls through once, and the league's Dynamic Duration settings time the screen.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "x-advanced": true,
@@ -2111,7 +2120,7 @@
               "default": 128,
               "minimum": 32,
               "maximum": 512,
-              "description": "Width of each game card in scroll mode (pixels). Default 128. Set lower on multi-panel chains to show more games simultaneously."
+              "description": "Width of each scroll card in pixels. At 128 (the default) the width is automatic: two panel-height logos plus the score gap. Any other value fixes the width. Lower values fit more games on wide chains."
             }
           }
         },
@@ -2144,7 +2153,7 @@
             "show_all_live": {
               "type": "boolean",
               "default": false,
-              "description": "Show all live OHL games, not just favorites"
+              "description": "Show every live OHL game even when 'Show favorite teams only' is on. Has no effect when that option is off, because all live games show then anyway."
             },
             "favorite_live_boost": {
               "x-advanced": true,
@@ -2412,7 +2421,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Recent mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Recent screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             },
             "upcoming_mode_duration": {
               "x-advanced": true,
@@ -2423,7 +2432,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Upcoming mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Upcoming screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             },
             "live_mode_duration": {
               "x-advanced": true,
@@ -2434,7 +2443,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Live mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Live screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             }
           }
         },
@@ -2453,7 +2462,7 @@
         "celebration_enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Show a celebratory takeover screen when a favorite team scores a goal or wins a live game"
+          "description": "Show a celebration takeover when a favorite team scores or wins a live game. With no favorites set, every goal celebrates (wins still need a favorite)."
         },
         "celebration_duration": {
           "x-advanced": true,
@@ -2669,7 +2678,8 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: Nothing reads the scroll helper's duration here; the strip scrolls through once, and the league's Dynamic Duration settings time the screen.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "x-advanced": true,
@@ -2677,7 +2687,7 @@
               "default": 128,
               "minimum": 32,
               "maximum": 512,
-              "description": "Width of each game card in scroll mode (pixels). Default 128. Set lower on multi-panel chains to show more games simultaneously."
+              "description": "Width of each scroll card in pixels. At 128 (the default) the width is automatic: two panel-height logos plus the score gap. Any other value fixes the width. Lower values fit more games on wide chains."
             }
           }
         },
@@ -2743,7 +2753,7 @@
             "show_all_live": {
               "type": "boolean",
               "default": false,
-              "description": "Show all live PWHL games, not just favorites"
+              "description": "Show every live PWHL game even when 'Show favorite teams only' is on. Has no effect when that option is off, because all live games show then anyway."
             },
             "favorite_live_boost": {
               "x-advanced": true,
@@ -3011,7 +3021,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Recent mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Recent screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             },
             "upcoming_mode_duration": {
               "x-advanced": true,
@@ -3022,7 +3032,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Upcoming mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Upcoming screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             },
             "live_mode_duration": {
               "x-advanced": true,
@@ -3033,7 +3043,7 @@
               "default": null,
               "minimum": 10,
               "maximum": 600,
-              "description": "Total duration in seconds for Live mode before rotating to next mode. Default: null (uses dynamic calculation). Set to null to use dynamic calculation. When mode cycles back, continues from last game shown (no repetition)."
+              "description": "Total seconds for the Live screen before moving on. Longer than 'Display Duration' only works with this league's 'Dynamic Duration' on. Leave empty to use games × per-game duration when Dynamic Duration is on."
             }
           }
         },
@@ -3052,7 +3062,7 @@
         "celebration_enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Show a celebratory takeover screen when a favorite team scores a goal or wins a live game"
+          "description": "Show a celebration takeover when a favorite team scores or wins a live game. With no favorites set, every goal celebrates (wins still need a favorite)."
         },
         "celebration_duration": {
           "x-advanced": true,
@@ -3206,7 +3216,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the score text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the score text on the full-screen scoreboard and the scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -3259,7 +3269,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the period text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the period text on the full-screen scoreboard and the scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -3312,7 +3322,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the team name on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the team name on the full-screen scoreboard and the scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -3365,7 +3375,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the status text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the status text on the full-screen scoreboard and the scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -3418,7 +3428,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the detail text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the detail text on the full-screen scoreboard and the scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -3510,7 +3520,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the rank text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the rank text on the full-screen scoreboard and the scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",

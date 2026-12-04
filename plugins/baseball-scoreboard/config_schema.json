@@ -241,7 +241,7 @@
       "default": 15,
       "minimum": 3,
       "maximum": 60,
-      "description": "Duration in seconds to show each individual game before rotating to the next game within the same mode"
+      "description": "Fallback per-game time (seconds), used only to estimate a mode's length before any games are loaded. How long each game shows is set per league by 'Live Game Duration', 'Recent Game Duration' and 'Upcoming Game Duration'."
     },
     "timezone": {
       "x-advanced": true,
@@ -439,7 +439,7 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Size a scroll mode's on-screen time to the length of the strip, so every game scrolls past once. Needs this league's 'Dynamic Duration' turned on; otherwise the normal display duration applies."
             },
             "game_card_width": {
               "x-advanced": true,
@@ -447,7 +447,7 @@
               "default": 128,
               "minimum": 32,
               "maximum": 512,
-              "description": "Width of each game card in scroll mode (pixels). Default 128, which suits a single 128px panel. On a wider chain raise it so each card stays readable - roughly display width divided by 3 shows about three games at once. Lower it to fit more games on screen at the cost of detail."
+              "description": "Width of each game card in scroll mode (pixels). Left at 128, the card is sized automatically from the panel height so both logos fit whole. Any other value fixes the width: raise it on a wide chain, lower it to fit more games."
             }
           }
         },
@@ -553,7 +553,7 @@
           "default": 15,
           "minimum": 10,
           "maximum": 120,
-          "description": "Duration in seconds to show each recent game before rotating to the next game. If not set, uses the top-level game_display_duration setting (default: 15 seconds)."
+          "description": "How long each recent game shows before rotating to the next one (seconds). Defaults to 15."
         },
         "upcoming_game_duration": {
           "x-advanced": true,
@@ -561,7 +561,7 @@
           "default": 15,
           "minimum": 10,
           "maximum": 120,
-          "description": "Duration in seconds to show each upcoming game before rotating to the next game. If not set, uses the top-level game_display_duration setting (default: 15 seconds)."
+          "description": "How long each upcoming game shows before rotating to the next one (seconds). Defaults to 15."
         },
         "live_update_interval": {
           "x-advanced": true,
@@ -1146,7 +1146,7 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Size a scroll mode's on-screen time to the length of the strip, so every game scrolls past once. Needs this league's 'Dynamic Duration' turned on; otherwise the normal display duration applies."
             },
             "game_card_width": {
               "x-advanced": true,
@@ -1154,7 +1154,7 @@
               "default": 128,
               "minimum": 32,
               "maximum": 512,
-              "description": "Width of each game card in scroll mode (pixels). Default 128, which suits a single 128px panel. On a wider chain raise it so each card stays readable - roughly display width divided by 3 shows about three games at once. Lower it to fit more games on screen at the cost of detail."
+              "description": "Width of each game card in scroll mode (pixels). Left at 128, the card is sized automatically from the panel height so both logos fit whole. Any other value fixes the width: raise it on a wide chain, lower it to fit more games."
             }
           }
         },
@@ -1223,7 +1223,7 @@
           "default": 15,
           "minimum": 10,
           "maximum": 120,
-          "description": "Duration in seconds to show each recent game before rotating to the next game. If not set, uses the top-level game_display_duration setting (default: 15 seconds)."
+          "description": "How long each recent game shows before rotating to the next one (seconds). Defaults to 15."
         },
         "upcoming_game_duration": {
           "x-advanced": true,
@@ -1231,7 +1231,7 @@
           "default": 15,
           "minimum": 10,
           "maximum": 120,
-          "description": "Duration in seconds to show each upcoming game before rotating to the next game. If not set, uses the top-level game_display_duration setting (default: 15 seconds)."
+          "description": "How long each upcoming game shows before rotating to the next one (seconds). Defaults to 15."
         },
         "live_update_interval": {
           "x-advanced": true,
@@ -1733,7 +1733,7 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Size a scroll mode's on-screen time to the length of the strip, so every game scrolls past once. Needs this league's 'Dynamic Duration' turned on; otherwise the normal display duration applies."
             },
             "game_card_width": {
               "x-advanced": true,
@@ -1741,7 +1741,7 @@
               "default": 128,
               "minimum": 32,
               "maximum": 512,
-              "description": "Width of each game card in scroll mode (pixels). Default 128, which suits a single 128px panel. On a wider chain raise it so each card stays readable - roughly display width divided by 3 shows about three games at once. Lower it to fit more games on screen at the cost of detail."
+              "description": "Width of each game card in scroll mode (pixels). Left at 128, the card is sized automatically from the panel height so both logos fit whole. Any other value fixes the width: raise it on a wide chain, lower it to fit more games."
             }
           }
         },
@@ -1847,7 +1847,7 @@
           "default": 15,
           "minimum": 10,
           "maximum": 120,
-          "description": "Duration in seconds to show each recent game before rotating to the next game. If not set, uses the top-level game_display_duration setting (default: 15 seconds)."
+          "description": "How long each recent game shows before rotating to the next one (seconds). Defaults to 15."
         },
         "upcoming_game_duration": {
           "x-advanced": true,
@@ -1855,7 +1855,7 @@
           "default": 15,
           "minimum": 10,
           "maximum": 120,
-          "description": "Duration in seconds to show each upcoming game before rotating to the next game. If not set, uses the top-level game_display_duration setting (default: 15 seconds)."
+          "description": "How long each upcoming game shows before rotating to the next one (seconds). Defaults to 15."
         },
         "live_update_interval": {
           "x-advanced": true,
@@ -2316,7 +2316,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the score text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the score text on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -2355,7 +2355,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the status text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the status text on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -2394,7 +2394,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the detail text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the detail text on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -2681,7 +2681,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the period text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the period text on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -2720,7 +2720,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the team name on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the team name on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -2759,7 +2759,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the rank text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the rank text on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -3547,7 +3547,7 @@
       "minimum": 1,
       "maximum": 60,
       "title": "Schedule lookback (days)",
-      "description": "How far back to fetch games for the Recent screen. Raise it if finished games disappear sooner than you want.",
+      "description": "How far back to fetch games for the Recent screen (days). Raise it if finished games disappear sooner than you want. MLB and NCAA Baseball only: MiLB always looks back 7 days.",
       "x-advanced": true
     },
     "schedule_lookahead_days": {
@@ -3556,7 +3556,7 @@
       "minimum": 1,
       "maximum": 60,
       "title": "Schedule lookahead (days)",
-      "description": "How far ahead to fetch games for the Upcoming screen. Raise it for a league that plays weekly: a fixture just beyond this horizon is not fetched at all, so it never reaches the board even though the date is known.",
+      "description": "How far ahead to fetch games for the Upcoming screen (days). A game just past this horizon is not fetched at all. MLB and NCAA Baseball only: MiLB always looks ahead 7 days.",
       "x-advanced": true
     },
     "no_data_interval_seconds": {

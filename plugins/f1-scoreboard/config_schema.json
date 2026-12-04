@@ -25,19 +25,19 @@
       "default": 3600,
       "minimum": 60,
       "maximum": 86400,
-      "description": "How often to fetch new data from APIs in seconds"
+      "description": "How often to fetch new data in seconds outside race weekends. Race weekends refresh every 10 minutes, live sessions every 5."
     },
     "favorite_team": {
       "type": "string",
       "title": "Favorite Team",
       "default": "",
-      "description": "Favorite constructor/team ID (e.g., mclaren, ferrari, red_bull, mercedes, williams, aston_martin, alpine, haas, sauber, rb). This team will always be shown and highlighted in standings."
+      "description": "Favorite constructor/team ID (e.g., mclaren, ferrari, red_bull, mercedes, williams, aston_martin, alpine, haas, sauber, rb). Highlighted in standings; kept in the list outside the top N when 'Always Show Favorite' is on."
     },
     "favorite_driver": {
       "type": "string",
       "title": "Favorite Driver",
       "default": "",
-      "description": "Favorite driver code (e.g., VER, NOR, PIA, LEC, SAI, HAM, RUS, ALO, STR). This driver will always be shown and highlighted in standings and results."
+      "description": "Favorite driver code (e.g., VER, NOR, PIA, LEC, SAI, HAM, RUS, ALO, STR). Highlighted in standings and results; kept outside the top N when 'Always Show Favorite' is on."
     },
     "timezone": {
       "x-advanced": true,
@@ -678,7 +678,7 @@
               "type": "boolean",
               "title": "Enabled",
               "default": true,
-              "description": "Show the championship leaders intro card in the scroll sequence"
+              "description": "Show this card in the Vegas marquee when 'Marquee Sections' includes 'leaders'"
             }
           },
           "x-propertyOrder": [
@@ -696,7 +696,7 @@
               "type": "boolean",
               "title": "Enabled",
               "default": true,
-              "description": "Show the driver championship battle card in the scroll sequence"
+              "description": "Show this card in the Vegas marquee when 'Marquee Sections' includes 'battles'"
             }
           },
           "x-propertyOrder": [
@@ -714,7 +714,7 @@
               "type": "boolean",
               "title": "Enabled",
               "default": true,
-              "description": "Show the constructor championship battle card in the scroll sequence"
+              "description": "Show this card in the Vegas marquee when 'Marquee Sections' includes 'battles'"
             }
           },
           "x-propertyOrder": [

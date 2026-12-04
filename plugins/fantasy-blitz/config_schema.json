@@ -91,7 +91,7 @@
           "additionalProperties": false,
           "properties": {
             "enabled": {"type": "boolean", "default": true, "description": "Show player cards"},
-            "duration": {"type": "integer", "default": 0, "minimum": 0, "maximum": 300, "description": "Seconds on screen (0 = one card every few seconds until all are shown)"}
+            "duration": {"type": "integer", "default": 0, "minimum": 0, "maximum": 300, "description": "Seconds on screen (0 = one card every few seconds until all are shown, up to 60 seconds)"}
           }
         },
         "leaderboard": {

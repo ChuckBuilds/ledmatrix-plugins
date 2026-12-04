@@ -376,7 +376,7 @@
           "default": 28,
           "minimum": 8,
           "maximum": 64,
-          "description": "Logo size in pixels (height). Defaults to display height minus 4 pixels for margin.",
+          "description": "Maximum logo size in pixels (height and width). Default 28; set it to about your display height minus 4 for a margin.",
           "x-advanced": true
         }
       },

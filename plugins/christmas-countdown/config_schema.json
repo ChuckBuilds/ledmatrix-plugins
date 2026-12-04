@@ -21,7 +21,7 @@
       "default": 3600,
       "minimum": 60,
       "maximum": 86400,
-      "description": "How often to update the countdown in seconds (default: 1 hour, since countdown changes daily)",
+      "description": "How often the plugin's background update runs (seconds). The countdown on screen is recalculated every frame and is always current whatever this is set to.",
       "x-advanced": true
     },
     "text_color": {

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.66.5] - 2026-12-04
+
+### Changed
+- Settings tooltips corrected to match what each setting does; settings that
+  have no effect are hidden from the web UI (saved configs still load). No
+  behavior change.
+
 ## [1.66.4] - 2026-12-03
 
 ### Changed

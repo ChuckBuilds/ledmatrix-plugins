@@ -57,7 +57,7 @@
       "uniqueItems": true,
       "maxItems": 30,
       "default": [],
-      "description": "Teams to always hide from live rotation and recent/final scores (spoiler protection). Takes precedence over favorite_teams."
+      "description": "Teams to always hide from live, recent and upcoming matches (spoiler protection). Takes precedence over favorite_teams."
     },
     "show_favorite_teams_only": {
       "type": "boolean",
@@ -163,7 +163,7 @@
         "enabled": {
           "type": "boolean",
           "default": false,
-          "description": "Enable dynamic duration (total_matches x per_match_duration)",
+          "description": "Clamp each mode's total time (matches x per-match duration) between the minimum and maximum below",
           "x-advanced": true
         },
         "min_duration_seconds": {
@@ -391,7 +391,7 @@
         "team_name": {
           "type": "object",
           "title": "Team Names",
-          "description": "Font settings for team name abbreviations",
+          "description": "Font settings for team abbreviations on upcoming cards and crest placeholders (live-card abbreviations use Status Messages)",
           "properties": {
             "font": {
               "type": "string",

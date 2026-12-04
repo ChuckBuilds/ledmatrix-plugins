@@ -1,7 +1,7 @@
 {
   "id": "upcoming-media",
   "name": "Upcoming Episodes & Movies",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "ChuckBuilds",
   "description": "What's coming out next: upcoming TV episodes from Sonarr or Jellyfin and movie releases from Radarr, with show logo or poster, S3E4, episode name, air date, runtime and a short description",
   "category": "media",
@@ -28,6 +28,12 @@
     "pillow"
   ],
   "versions": [
+    {
+      "version": "1.0.1",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.8.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does, and settings that have no effect are hidden from the web UI (saved configs still load). No behavior change."
+    },
     {
       "released": "2026-11-16",
       "version": "1.0.0",
