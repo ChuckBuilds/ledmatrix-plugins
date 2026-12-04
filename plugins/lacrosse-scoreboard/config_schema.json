@@ -210,7 +210,7 @@
           "default": 15,
           "minimum": 5,
           "maximum": 60,
-          "description": "Default duration in seconds to display each game"
+          "description": "How long each lacrosse mode stays on screen before the display moves on (seconds). Per-game time is set in each league's Display Durations."
         },
         "game_display_duration": {
           "type": "number",
@@ -224,18 +224,21 @@
         "show_records": {
           "type": "boolean",
           "default": false,
-          "description": "Default setting to show team records (wins-losses)"
+          "description": "Default setting to show team records (wins-losses) HIDDEN: Leagues never inherit it: each league's own Display Options value always applies.",
+          "x-display": "hidden"
         },
         "show_ranking": {
           "type": "boolean",
           "default": false,
-          "description": "Default setting to show team rankings (when available)"
+          "description": "Default setting to show team rankings (when available) HIDDEN: Leagues never inherit it: each league's own Display Options value always applies.",
+          "x-display": "hidden"
         },
         "show_odds": {
           "x-advanced": true,
           "type": "boolean",
           "default": false,
-          "description": "Default setting to show betting odds for games"
+          "description": "Default setting to show betting odds for games HIDDEN: Leagues never inherit it: each league's own Display Options value always applies.",
+          "x-display": "hidden"
         },
         "update_interval_seconds": {
           "x-advanced": true,
@@ -259,7 +262,8 @@
           "x-advanced": true,
           "type": "boolean",
           "title": "Show shot totals",
-          "description": "Display shot totals when available from ESPN",
+          "description": "Display shot totals when available from ESPN HIDDEN: The manager reads defaults.display_options.show_shots, which does not exist, so this is never used; each league's own Display Options value applies.",
+          "x-display": "hidden",
           "default": false
         }
       }
@@ -362,7 +366,8 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: Nothing reads the scroll helper's duration here; the league's Dynamic Duration and mode-duration settings time the screen.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "x-advanced": true,
@@ -865,7 +870,8 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: Nothing reads the scroll helper's duration here; the league's Dynamic Duration and mode-duration settings time the screen.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "x-advanced": true,
@@ -1309,7 +1315,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the score text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the score text, on the full-screen scoreboard and on scroll and Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -1362,7 +1368,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the period text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the period text, on the full-screen scoreboard and on scroll and Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -1468,7 +1474,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the status text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the status text, on the full-screen scoreboard and on scroll and Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -1521,7 +1527,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the detail text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the detail text, on the full-screen scoreboard and on scroll and Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -1560,7 +1566,7 @@
               "x-advanced": true,
               "type": "integer",
               "default": 6,
-              "description": "Font size for odds text. Sizes snap to the font's pixel grid to stay crisp: 4x6-font.ttf snaps to 7, 14, 21; press_start to 8, 16."
+              "description": "Font size for odds text. Left at the default it snaps to the font's crisp size (4x6-font.ttf: 7; press_start: 8). A size you pick is used as entered: choose 7, 14 or 21 for 4x6, or 8 or 16 for press_start, to keep it crisp."
             },
             "text_color": {
               "type": "array",

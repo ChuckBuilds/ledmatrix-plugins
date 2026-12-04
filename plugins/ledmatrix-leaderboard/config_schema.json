@@ -32,7 +32,7 @@
           "default": 30,
           "minimum": 10,
           "maximum": 300,
-          "description": "Duration in seconds to display the leaderboard"
+          "description": "Seconds to show the leaderboard when dynamic duration is off"
         },
         "scroll_speed": {
           "x-advanced": true,
@@ -342,7 +342,7 @@
             "show_ranking": {
               "type": "boolean",
               "default": true,
-              "description": "Show NCAA Football rankings instead of standings"
+              "description": "Show each team's poll rank (#N). Off shows its win-loss record instead. The list is always the rankings poll."
             }
           },
           "additionalProperties": false
@@ -406,7 +406,7 @@
             "show_ranking": {
               "type": "boolean",
               "default": true,
-              "description": "Show NCAA Men's Hockey rankings instead of standings"
+              "description": "Show each team's poll rank (#N) instead of sequential numbering. The list is always the rankings poll."
             }
           },
           "additionalProperties": false

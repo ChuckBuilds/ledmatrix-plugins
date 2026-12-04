@@ -40,7 +40,7 @@
     "polling_interval_seconds": {
       "x-advanced": true,
       "type": "number",
-      "description": "Polling interval for Spotify in seconds",
+      "description": "How often (seconds) the active music source (Spotify or YouTube Music) is polled for the current track.",
       "minimum": 1,
       "maximum": 60,
       "default": 2

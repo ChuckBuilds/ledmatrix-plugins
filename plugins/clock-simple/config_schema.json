@@ -21,7 +21,8 @@
       "default": 1,
       "minimum": 1,
       "maximum": 60,
-      "description": "How often to update the clock display in seconds",
+      "description": "How often to update the clock display in seconds HIDDEN: No visible effect: display() re-reads the time on every frame.",
+      "x-display": "hidden",
       "x-advanced": true
     },
     "timezone": {

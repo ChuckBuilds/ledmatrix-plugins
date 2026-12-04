@@ -1,7 +1,7 @@
 {
   "id": "wow-forever",
   "name": "WoW: Forever Characters",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "ChuckBuilds",
   "description": "Your World of Warcraft: Forever characters on the matrix: animated character cards with level, XP and rested XP, class, race and faction emblems, gold and mail, a rested tracker that keeps filling while you are offline, a Field of Honor PvP tracker, reputations, professions, gear, Legacy Points, a roster leaderboard and celebrations when a character dings, ranks up or hits Exalted. Uses the Battle.net profile API and an optional companion addon.",
   "entry_point": "manager.py",
@@ -38,6 +38,12 @@
     ">=3.8.8"
   ],
   "versions": [
+    {
+      "version": "1.0.1",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.8.8",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does, and settings that have no effect are hidden from the web UI (saved configs still load). No behavior change."
+    },
     {
       "version": "1.0.0",
       "released": "2026-11-29",

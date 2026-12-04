@@ -387,14 +387,14 @@
           "type": "string",
           "x-widget": "color-picker",
           "default": "#00ff00",
-          "description": "Price color when up since market open. Only used when price_color_mode is 'change'."
+          "description": "Price color when up since the previous close. Only used when 'price_color_mode' is 'change'."
         },
         "price_down_color": {
           "x-advanced": true,
           "type": "string",
           "x-widget": "color-picker",
           "default": "#ff3b30",
-          "description": "Price color when down since market open. Only used when price_color_mode is 'change'."
+          "description": "Price color when down since the previous close. Only used when 'price_color_mode' is 'change'."
         }
       },
       "additionalProperties": false

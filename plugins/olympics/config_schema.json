@@ -65,7 +65,7 @@
         "pattern": "^[A-Z]{3}$"
       },
       "default": [],
-      "description": "Rival countries for medal race comparison"
+      "description": "Two countries (ISO alpha-3, e.g. ['USA', 'CAN']) compared in the medal race section. Only the first two are used; needs 'medal_race_enabled'."
     },
     "sport_filters": {
       "type": "array",

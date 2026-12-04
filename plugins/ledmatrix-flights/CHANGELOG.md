@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.16.3] - 2026-12-04
+
+### Changed
+- Settings tooltips corrected to match what each setting does; settings that
+  have no effect are hidden from the web UI (saved configs still load). No
+  behavior change.
+
 ## [1.16.2] - 2026-11-20
 ### Fixed
 - FR24 detail lookups (the clickhandler endpoint: airline name, airports,

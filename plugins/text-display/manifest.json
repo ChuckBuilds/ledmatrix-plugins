@@ -1,7 +1,7 @@
 {
   "id": "text-display",
   "name": "Text Display",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "author": "ChuckBuilds",
   "description": "Display custom scrolling or static text with configurable fonts, colors, and scroll speed. Perfect for announcements, messages, or custom displays.",
   "category": "display",
@@ -24,6 +24,12 @@
     }
   },
   "versions": [
+    {
+      "version": "1.3.4",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.4.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does, and settings that have no effect are hidden from the web UI (saved configs still load). No behavior change."
+    },
     {
       "version": "1.3.3",
       "released": "2026-10-02",

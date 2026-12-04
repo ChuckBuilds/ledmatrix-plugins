@@ -227,7 +227,7 @@
       "x-advanced": true,
       "default": 15,
       "minimum": 1,
-      "description": "How long to display each image before rotating to the next one (in seconds). Only applies when multiple images are configured."
+      "description": "Seconds to show each image before moving to the next. Only used with 2+ images in 'sequential' or 'random' rotation; 'time_based' uses its own interval and 'date_based' changes daily."
     }
   },
   "required": ["enabled"]

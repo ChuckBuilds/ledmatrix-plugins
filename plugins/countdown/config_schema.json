@@ -183,7 +183,7 @@
                 ],
                 "title": "Name X",
                 "default": null,
-                "description": "Name text X position (null = auto-center in text area)"
+                "description": "X pixel of the centre of the name text. Blank = placed by 'Text Alignment' within the text area."
               },
               "name_y": {
                 "x-advanced": true,
@@ -203,7 +203,7 @@
                 ],
                 "title": "Value X",
                 "default": null,
-                "description": "Countdown value text X position (null = auto-center in text area)"
+                "description": "X pixel of the centre of the value text. Blank = placed by 'Text Alignment' within the text area."
               },
               "value_y": {
                 "x-advanced": true,

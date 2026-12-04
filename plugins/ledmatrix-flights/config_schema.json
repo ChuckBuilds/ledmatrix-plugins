@@ -182,7 +182,7 @@
         "fade_intensity": {
           "x-advanced": true,
           "type": "number",
-          "description": "Fade intensity for map background (0.0-1.0)",
+          "description": "How much of the map tiles show through (0.0-1.0). 1.0 = full brightness with no fade; lower values darken the map toward black so aircraft stand out.",
           "minimum": 0.0,
           "maximum": 1.0,
           "default": 0.4
@@ -274,12 +274,14 @@
     },
     "offline_database_auto_update": {
       "type": "boolean",
-      "description": "Automatically update offline database",
+      "description": "Automatically update offline database HIDDEN: Nothing reads it; the offline aircraft database refreshes itself every 30 days.",
+      "x-display": "hidden",
       "default": true
     },
     "offline_database_update_interval_days": {
       "type": "integer",
-      "description": "Interval in days between offline database updates",
+      "description": "Interval in days between offline database updates HIDDEN: Nothing reads it; the refresh interval is fixed at 30 days (aircraft_database.py).",
+      "x-display": "hidden",
       "minimum": 1,
       "maximum": 365,
       "default": 30
@@ -638,7 +640,7 @@
       "x-advanced": true,
       "type": "integer",
       "title": "Route Cache TTL (seconds)",
-      "description": "How long to cache flight route enrichment data.",
+      "description": "How long, in seconds, to cache route lookups made for 'Tracked Flights' by the 'Route Enrichment Provider' (adsbnet). FR24 route data is not affected.",
       "minimum": 60,
       "maximum": 3600,
       "default": 300
@@ -647,7 +649,7 @@
       "x-advanced": true,
       "type": "string",
       "title": "Route Enrichment Provider",
-      "description": "Fallback source for origin/destination data not covered by FR24 enrichment. 'adsbnet': free route lookups via adsb.lol — good coverage for major airlines, no account needed (recommended). 'flightaware': paid FlightAware AeroAPI — highest coverage but requires a paid subscription configured in the FlightAware section below.",
+      "description": "Where route data comes from for 'Tracked Flights' that are not in your live ADS-B feed. 'adsbnet': free adsb.lol lookup (recommended). 'flightaware': paid AeroAPI, used only when the FlightAware section is enabled and has an API key. Map and area views are not affected.",
       "enum": [
         "adsbnet",
         "flightaware"
@@ -840,7 +842,7 @@
           "properties": {
             "enabled": {
               "type": "boolean",
-              "description": "Enable the background service for flight plan fetching",
+              "description": "Fetch FlightAware flight plans in the background. Only runs with data source 'skyaware', 'Free Route Data (FR24 Enrichment)' off, and paid FlightAware calls enabled with an API key.",
               "default": true
             },
             "fetch_interval_hours": {

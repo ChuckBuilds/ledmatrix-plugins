@@ -1,7 +1,7 @@
 {
   "id": "news",
   "name": "News Ticker",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Displays scrolling news headlines from RSS feeds including sports news from ESPN, NCAA updates, and custom RSS sources",
   "author": "ChuckBuilds",
   "category": "content",
@@ -20,6 +20,12 @@
   "branch": "main",
   "plugin_path": "plugins/news",
   "versions": [
+    {
+      "version": "1.7.1",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.4.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does. No behavior change."
+    },
     {
       "version": "1.7.0",
       "released": "2026-10-02",
