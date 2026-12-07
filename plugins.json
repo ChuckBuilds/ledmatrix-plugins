@@ -883,7 +883,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "2.51.0",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "53255de4a4320161994e4928a304826ffbfc0e51"
     },
     {
       "id": "static-image",
