@@ -535,9 +535,8 @@
       "last_updated": "2026-12-04",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.16.3",
-      "ledmatrix_min_version": "3.8.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.16.4",
+      "ledmatrix_min_version": "3.8.0"
     },
     {
       "id": "march-madness",
@@ -960,13 +959,12 @@
       "last_updated": "2026-12-04",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.11.5",
+      "latest_version": "2.11.6",
       "icon": "fas fa-chart-line",
       "ledmatrix_min_version": "3.4.0",
       "aliases": [
         "ledmatrix-stocks"
-      ],
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      ]
     },
     {
       "id": "text-display",
@@ -1149,9 +1147,8 @@
       "last_updated": "2026-12-04",
       "verified": false,
       "screenshot": "",
-      "latest_version": "1.3.3",
-      "ledmatrix_min_version": "3.4.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.3.4",
+      "ledmatrix_min_version": "3.4.0"
     },
     {
       "id": "ledmatrix-dresden-departures",
@@ -1199,10 +1196,9 @@
       "downloads": 0,
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.44.4",
+      "latest_version": "1.44.5",
       "last_updated": "2026-12-04",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "tidbyt-baseball-scoreboard",
@@ -1248,9 +1244,8 @@
       "last_updated": "2026-12-04",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.43.4",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.43.5",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "jellyfin-now-playing",
