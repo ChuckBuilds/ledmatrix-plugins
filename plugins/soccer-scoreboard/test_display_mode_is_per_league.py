@@ -22,6 +22,8 @@ from __future__ import annotations
 
 import contextlib
 import sys
+import threading
+import time
 from pathlib import Path
 
 PLUGIN_DIR = Path(__file__).resolve().parent
@@ -145,8 +147,58 @@ def test_generic_mode_keeps_the_combined_strip() -> None:
     print("  [ok] generic soccer_recent keeps the combined strip")
 
 
+def test_live_rebuild_keeps_position_only_on_its_own_strip() -> None:
+    """A live rebuild after another league replaced the strip starts at zero."""
+    eng = FakeManager("eng.1", [{"id": "ars-che"}])
+    ger = FakeManager("ger.1", [{"id": "bay-bvb"}])
+    plugin = _make_plugin({"eng.1": eng, "ger.1": ger},
+                          {"eng.1": {"live": "scroll"}, "ger.1": {"live": "scroll"}})
+    preserved = []
+
+    def preserving(mode_type, active, scroll_key=None):
+        preserved.append((scroll_key, active))
+        return contextlib.nullcontext()
+
+    plugin._preserving_scroll_position = preserving
+    plugin.display("soccer_eng.1_live")               # eng.1 builds the live strip
+    plugin.display("soccer_ger.1_live")               # ger.1 replaces it
+    plugin._live_scroll_needs_rebuild = lambda *a, **k: True  # a score changes
+    plugin.display("soccer_eng.1_live")               # eng.1 rebuilds
+    assert preserved[-1][1] is False, (
+        f"eng.1's rebuild kept ger.1's scroll position: {preserved}")
+    plugin.display("soccer_eng.1_live")               # another score change, same strip
+    assert preserved[-1][1] is True, (
+        f"a refresh of eng.1's own strip must keep its position: {preserved}")
+    print("  [ok] live rebuild keeps the position only on its own strip")
+
+
+def test_internal_cycling_moves_to_the_live_league() -> None:
+    """With no mode from the core, cycling settles on a league that is live."""
+    eng = FakeManager("eng.1", [])
+    usa = FakeManager("usa.1", [{"id": "mia-la"}])
+    plugin = _make_plugin({"eng.1": eng, "usa.1": usa},
+                          {"eng.1": {"live": "scroll"}, "usa.1": {"live": "scroll"}})
+    plugin._config_lock = threading.RLock()
+    plugin.modes = ["soccer_eng.1_live", "soccer_usa.1_live"]
+    plugin.current_mode_index = 0
+    plugin.last_mode_switch = time.time()   # no timed rotation during the test
+    plugin.display_duration = 3600
+    plugin.has_live_content = lambda: True  # MLS is live
+    plugin._live_league_keys = lambda priority_only=False: ["usa.1"]
+    shown = []
+    plugin._display_scroll_mode = (
+        lambda dm, mt, fc, league_key=None: shown.append(league_key) or True)
+    for _ in range(3):
+        plugin.display()
+    assert shown == ["usa.1"] * 3, f"internal cycling showed {shown}"
+    assert plugin.current_mode_index == 1
+    print("  [ok] internal cycling moves to the league that is live")
+
+
 def main() -> int:
     tests = [
+        test_live_rebuild_keeps_position_only_on_its_own_strip,
+        test_internal_cycling_moves_to_the_live_league,
         test_switch_league_still_shows_when_another_scrolls,
         test_scroll_league_scrolls_only_its_own_games,
         test_shared_strip_is_rebuilt_when_its_league_comes_back,

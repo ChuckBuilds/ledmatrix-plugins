@@ -1768,7 +1768,12 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         # decision below is computed from exactly this data.
         self._refresh_live_scroll_managers()
         rebuild_for_live = self._live_scroll_needs_rebuild(scroll_key, mode_type)
-        if rebuild_for_live or not self._scroll_prepared.get(scroll_key, False):
+        # The scroll manager holds one strip per game type. Only when that strip
+        # is still this league's (not replaced by another league's, and not at
+        # the end of its cycle) is a live rebuild a refresh whose position to
+        # keep; otherwise the position on the helper belongs to another strip.
+        owns_current_strip = self._scroll_prepared.get(scroll_key, False)
+        if rebuild_for_live or not owns_current_strip:
             # Update managers first to get latest game data
             # Use _get_enabled_leagues_for_mode to respect per-mode enablement
             enabled_league_keys = self._get_enabled_leagues_for_mode(mode_type)
@@ -1810,7 +1815,8 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             # What the managers hold right now -- this is what the render
             # below draws, so it is what the strip must be recorded as showing.
             pending_live_fingerprint = self._live_scroll_fingerprint(None)
-            with self._preserving_scroll_position(mode_type, rebuild_for_live, scroll_key):
+            with self._preserving_scroll_position(
+                    mode_type, rebuild_for_live and owns_current_strip, scroll_key):
                 success = self._scroll_manager.prepare_and_display(
                     games, mode_type, leagues, rankings
                 )
@@ -2191,23 +2197,24 @@ class SoccerScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             # Clamp index in case modes list shrunk during a config reload
             mode_index = mode_index % len(modes)
 
-            # Check if we should stay on live mode
+            # Stay on, or switch to, the live mode of a league that has something
+            # live. Each league's live screen shows only that league's games,
+            # so sitting on an empty league's live mode because another league
+            # is live would show nothing, call after call.
             should_stay_on_live = False
-            if self.has_live_content():
-                # Get current mode name
+            live_modes = {f"soccer_{key}_live" for key in self._live_league_keys()}
+            if live_modes:
                 current_mode = modes[mode_index]
-                # If we're on a live mode, stay there
-                if current_mode and current_mode.endswith('_live'):
+                if current_mode in live_modes:
                     should_stay_on_live = True
-                # If we're not on a live mode but have live content, switch to it
-                elif not (current_mode and current_mode.endswith('_live')):
-                    # Find the first live mode
+                else:
                     for i, mode in enumerate(modes):
-                        if mode.endswith('_live'):
+                        if mode in live_modes:
                             mode_index = i
                             self.current_mode_index = i
                             force_clear = True
                             self.last_mode_switch = current_time
+                            should_stay_on_live = True
                             self.logger.info(f"Live content detected - switching to display mode: {mode}")
                             break
 
