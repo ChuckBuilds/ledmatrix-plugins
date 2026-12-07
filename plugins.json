@@ -882,9 +882,8 @@
       "last_updated": "2026-12-04",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.50.4",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "2.51.0",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "static-image",

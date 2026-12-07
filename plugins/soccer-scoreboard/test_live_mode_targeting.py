@@ -106,8 +106,8 @@ def check(name, passed):
 
 # --- Case 1: two leagues, both with a favorite live game -------------------
 registry = {
-    "fifa.world": {"enabled": True},
-    "usa.1": {"enabled": True},
+    "fifa.world": {"enabled": True, "live_priority": True},
+    "usa.1": {"enabled": True, "live_priority": True},
 }
 managers = {
     "fifa.world": StubLiveManager([game("GER", "CUW")], ["USA", "GER"]),
@@ -146,8 +146,8 @@ check("show_all_live includes any live game", modes == ["soccer_fifa.world_live"
 
 # --- Case 5: disabled league excluded even with a live favorite ------------
 registry_disabled = {
-    "fifa.world": {"enabled": False},
-    "usa.1": {"enabled": True},
+    "fifa.world": {"enabled": False, "live_priority": True},
+    "usa.1": {"enabled": True, "live_priority": True},
 }
 managers = {
     "fifa.world": StubLiveManager([game("GER", "CUW")], ["GER"]),

@@ -100,6 +100,7 @@ def _make_plugin(managers_by_league):
     plugin.is_enabled = True
     plugin.logger = logging.getLogger("test")
     plugin._should_use_scroll_mode = lambda mode_type: False
+    plugin._display_mode_settings = {}  # every league on 'switch'
     plugin._get_enabled_leagues_for_mode = lambda mode_type: list(managers_by_league.keys())
     plugin._get_league_manager_for_mode = lambda key, mode_type: managers_by_league[key]
     plugin._record_dynamic_progress = lambda m: None
