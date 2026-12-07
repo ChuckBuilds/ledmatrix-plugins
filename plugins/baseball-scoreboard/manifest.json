@@ -1,7 +1,7 @@
 {
   "id": "baseball-scoreboard",
   "name": "Baseball Scoreboard",
-  "version": "1.66.3",
+  "version": "1.66.5",
   "update_interval": 60,
   "author": "ChuckBuilds",
   "description": "Live, recent, and upcoming baseball games across MLB, MiLB, and NCAA Baseball with real-time scores and schedules",
@@ -31,6 +31,18 @@
   "branch": "main",
   "plugin_path": "plugins/baseball-scoreboard",
   "versions": [
+    {
+      "version": "1.66.5",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does. No behavior change."
+    },
+    {
+      "version": "1.66.4",
+      "released": "2026-12-03",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Settings help text only: the recent and upcoming game counts now explain all three cases -- per favorite team with 'Show favorite teams only' on, a total shared across favorites (plus 'Other ... games to show') with it off, and a league-wide total with no favorites. The old text said 'per favorite team' whenever favorites were set. No behavior change."
+    },
     {
       "version": "1.66.3",
       "released": "2026-11-17",

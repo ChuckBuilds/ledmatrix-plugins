@@ -1,7 +1,7 @@
 {
   "id": "ledmatrix-elections",
   "name": "Election Results",
-  "version": "1.3.2",
+  "version": "1.3.4",
   "author": "rpierce99",
   "description": "Live election results: a scrolling ticker of important races plus a full-screen interrupt when a race is newly called. Auto-activates for your state's primary + general (dormant otherwise), drains stale calls from the ticker, and survives restarts. Filterable to your state. NYT baseline provider + optional California SoS county/city rollup.",
   "entry_point": "manager.py",
@@ -22,6 +22,18 @@
     "cache_manager"
   ],
   "versions": [
+    {
+      "version": "1.3.4",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.4.0",
+      "notes": "An override set by Election Date alone now ends trail_days after that date, and the plugin goes back to its calendar; it used to stay on until cleared. 'Active' still keeps it on."
+    },
+    {
+      "version": "1.3.3",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.4.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does, and settings that have no effect are hidden from the web UI (saved configs still load). No behavior change."
+    },
     {
       "version": "1.3.2",
       "released": "2026-10-02",

@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.29.2] - 2026-12-04
+
+### Changed
+- Settings tooltips corrected to match what each setting does. No behavior
+  change.
+
+## [3.29.1] - 2026-12-03
+
+### Changed
+- `recent_games_to_show` / `upcoming_games_to_show` help text now matches what the setting does: a count per favorite with the
+  favorites-only toggle on, a total shared across favorites (plus other games)
+  with it off, and a league-wide total with no favorites. No behavior change.
+
 ## [3.29.0] - 2026-11-22
 
 ### Added

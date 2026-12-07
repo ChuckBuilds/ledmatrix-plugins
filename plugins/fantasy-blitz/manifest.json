@@ -1,7 +1,7 @@
 {
   "id": "fantasy-blitz",
   "name": "Fantasy Blitz",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": "ChuckBuilds",
   "description": "An arcade-style NFL fantasy football show with no league login needed: the week's top scorers as collectible player cards with photos, a live leaderboard, big-play celebrations as they happen, dud alerts for the biggest busts, the free agents everyone is adding, injury news, the top scorer at each position, Tuesday awards and the season race. Optionally follows a watchlist and your own Sleeper or ESPN league. Points in PPR, Half-PPR or Standard from Sleeper's public feed, with ESPN for game states and headshots. No API key.",
   "entry_point": "manager.py",
@@ -39,6 +39,12 @@
     ">=3.8.8"
   ],
   "versions": [
+    {
+      "version": "1.2.1",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.8.8",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does. No behavior change."
+    },
     {
       "version": "1.2.0",
       "released": "2026-10-15",

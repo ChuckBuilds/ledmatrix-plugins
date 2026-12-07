@@ -14,7 +14,7 @@
       "default": 20,
       "minimum": 5,
       "maximum": 300,
-      "description": "Duration in seconds to display each mode before rotating"
+      "description": "Seconds to show each mode that has no duration setting of its own (modes with one under Display Modes use that instead)"
     },
     "update_interval": {
       "x-advanced": true,
@@ -38,7 +38,7 @@
       "default": 15,
       "minimum": 1,
       "maximum": 300,
-      "description": "Seconds between hole advances in course tour and hole-by-hole display modes"
+      "description": "Seconds between hole advances in course tour, hole-by-hole and featured holes display modes"
     },
     "page_display_duration": {
       "x-advanced": true,
@@ -210,7 +210,7 @@
             "enabled": {
               "type": "boolean",
               "default": true,
-              "description": "Show scoring on signature holes (12, 16)"
+              "description": "Show rotating hole cards for signature holes 12, 13, 15 and 16"
             },
             "duration": {
               "x-advanced": true,

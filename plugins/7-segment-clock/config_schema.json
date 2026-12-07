@@ -51,7 +51,7 @@
       "minimum": 0,
       "maximum": 10,
       "title": "Digit Spacing",
-      "description": "Number of pixels between digits (helps readability)"
+      "description": "Gap between digits, in unscaled digit pixels: it scales with the digits to the panel size, and a larger gap makes the digits smaller."
     },
     "color": {
       "type": "string",

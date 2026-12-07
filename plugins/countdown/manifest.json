@@ -1,7 +1,7 @@
 {
   "id": "countdown",
   "name": "Countdown Display",
-  "version": "3.3.5",
+  "version": "3.3.6",
   "author": "ChuckBuilds",
   "description": "Create and manage customizable countdowns with images. Perfect for birthdays, holidays, events, and special occasions.",
   "entry_point": "manager.py",
@@ -21,6 +21,12 @@
     ">=2.0.0"
   ],
   "versions": [
+    {
+      "version": "3.3.6",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does. No behavior change."
+    },
     {
       "version": "3.3.5",
       "released": "2026-10-02",

@@ -1,7 +1,7 @@
 {
   "id": "hockey-scoreboard",
   "name": "Hockey Scoreboard",
-  "version": "1.55.2",
+  "version": "1.55.4",
   "author": "ChuckBuilds",
   "description": "Live, recent, and upcoming hockey games across NHL, NCAA Men's, NCAA Women's, OHL and PWHL hockey with real-time scores and schedules",
   "homepage": "https://github.com/ChuckBuilds/ledmatrix-plugins/tree/main/plugins/hockey-scoreboard",
@@ -71,6 +71,18 @@
     }
   ],
   "versions": [
+    {
+      "version": "1.55.4",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does, and settings that have no effect are hidden from the web UI (saved configs still load). No behavior change."
+    },
+    {
+      "version": "1.55.3",
+      "released": "2026-12-03",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Settings help text only: the recent and upcoming game counts now explain all three cases -- per favorite team with 'Show favorite teams only' on, a total shared across favorites (plus 'Other ... games to show') with it off, and a league-wide total with no favorites. The old text said 'per favorite team' whenever favorites were set. No behavior change."
+    },
     {
       "version": "1.55.2",
       "released": "2026-11-18",

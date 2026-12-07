@@ -409,14 +409,14 @@
               "properties": {
                 "font_size": {
                   "type": "integer",
-                  "description": "Font size for symbol text",
+                  "description": "Crypto symbol font size. Applies to crypto rows only; leave it at the stock setting to match the stock rows.",
                   "minimum": 4,
                   "maximum": 16,
                   "default": 8
                 },
                 "font": {
                   "type": "string",
-                  "description": "Font file to use for symbol text",
+                  "description": "Crypto symbol font. Applies to crypto rows only; leave it at the stock setting to match the stock rows.",
                   "enum": [
                     "PressStart2P-Regular.ttf",
                     "4x6-font.ttf",
@@ -451,14 +451,14 @@
               "properties": {
                 "font_size": {
                   "type": "integer",
-                  "description": "Font size for price text",
+                  "description": "Crypto price font size. Applies to crypto rows only; leave it at the stock setting to match the stock rows.",
                   "minimum": 4,
                   "maximum": 16,
                   "default": 8
                 },
                 "font": {
                   "type": "string",
-                  "description": "Font file to use for price text",
+                  "description": "Crypto price font. Applies to crypto rows only; leave it at the stock setting to match the stock rows.",
                   "enum": [
                     "PressStart2P-Regular.ttf",
                     "4x6-font.ttf",
@@ -493,14 +493,14 @@
               "properties": {
                 "font_size": {
                   "type": "integer",
-                  "description": "Font size for price delta text",
+                  "description": "Crypto price change font size. Applies to crypto rows only; leave it at the stock setting to match the stock rows.",
                   "minimum": 4,
                   "maximum": 16,
                   "default": 8
                 },
                 "font": {
                   "type": "string",
-                  "description": "Font file to use for price delta text",
+                  "description": "Crypto price change font. Applies to crypto rows only; leave it at the stock setting to match the stock rows.",
                   "enum": [
                     "PressStart2P-Regular.ttf",
                     "4x6-font.ttf",

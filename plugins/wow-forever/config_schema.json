@@ -127,7 +127,8 @@
         "level": {
           "type": "boolean",
           "default": true,
-          "description": "Level number on the cards",
+          "description": "Level number on the cards HIDDEN: Nothing reads it; the level number is always drawn.",
+          "x-display": "hidden",
           "title": "Level"
         },
         "xp": {
@@ -139,7 +140,7 @@
         "rested": {
           "type": "boolean",
           "default": true,
-          "description": "Rested XP: the blue part of the XP bar, the rested screen and percentages. Needs the companion addon",
+          "description": "Rested XP: the blue part of the XP bar, the rested screen and percentages. Needs the companion addon and 'XP bar' turned on.",
           "title": "Rested XP"
         },
         "honor": {
@@ -250,7 +251,7 @@
               "default": 0,
               "minimum": 0,
               "maximum": 300,
-              "description": "Seconds on screen (0 = long enough to show every character)"
+              "description": "Seconds on screen (0 = long enough to show every character, up to 90 seconds)"
             }
           }
         },
@@ -270,7 +271,7 @@
               "default": 0,
               "minimum": 0,
               "maximum": 300,
-              "description": "Seconds on screen (0 = long enough to show every character)"
+              "description": "Seconds on screen (0 = long enough to show every character, up to 90 seconds)"
             }
           }
         },
@@ -290,7 +291,7 @@
               "default": 0,
               "minimum": 0,
               "maximum": 300,
-              "description": "Seconds on screen (0 = long enough to show every character)"
+              "description": "Seconds on screen (0 = long enough to show every character, up to 90 seconds)"
             },
             "season_start": {
               "type": "string",
@@ -334,7 +335,7 @@
               "default": 0,
               "minimum": 0,
               "maximum": 300,
-              "description": "Seconds on screen (0 = long enough to show every character)"
+              "description": "Seconds on screen (0 = long enough to show every character, up to 90 seconds)"
             },
             "watchlist": {
               "type": "array",
@@ -379,7 +380,7 @@
               "default": 0,
               "minimum": 0,
               "maximum": 300,
-              "description": "Seconds on screen (0 = long enough to show every character)"
+              "description": "Seconds on screen (0 = long enough to show every character, up to 90 seconds)"
             }
           }
         },
@@ -399,7 +400,7 @@
               "default": 0,
               "minimum": 0,
               "maximum": 300,
-              "description": "Seconds on screen (0 = long enough to show every character)"
+              "description": "Seconds on screen (0 = long enough to show every character, up to 90 seconds)"
             }
           }
         },
@@ -419,7 +420,7 @@
               "default": 0,
               "minimum": 0,
               "maximum": 300,
-              "description": "Seconds on screen (0 = long enough to show every character)"
+              "description": "Seconds on screen (0 = long enough to show every character, up to 90 seconds)"
             },
             "show_when_empty": {
               "type": "boolean",
@@ -445,7 +446,7 @@
               "default": 0,
               "minimum": 0,
               "maximum": 300,
-              "description": "Seconds on screen (0 = long enough to show every character)"
+              "description": "Seconds on screen (0 = long enough to show every character, up to 90 seconds)"
             },
             "sort_by": {
               "type": "string",
@@ -487,7 +488,7 @@
               "default": 0,
               "minimum": 0,
               "maximum": 300,
-              "description": "Seconds on screen (0 = long enough to show every character)"
+              "description": "Seconds on screen (0 = long enough to show every character, up to 90 seconds)"
             }
           }
         }

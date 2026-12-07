@@ -1,7 +1,7 @@
 {
   "id": "football-scoreboard",
   "name": "Football Scoreboard",
-  "version": "3.29.0",
+  "version": "3.29.2",
   "update_interval": 60,
   "author": "ChuckBuilds",
   "class_name": "FootballScoreboardPlugin",
@@ -25,6 +25,18 @@
     "ncaa_fb_live"
   ],
   "versions": [
+    {
+      "version": "3.29.2",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does. No behavior change."
+    },
+    {
+      "version": "3.29.1",
+      "released": "2026-12-03",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Settings help text only: the recent and upcoming game counts now explain all three cases -- per favorite team with 'Show favorite teams only' on, a total shared across favorites (plus 'Other ... games to show') with it off, and a league-wide total with no favorites. The old text said 'per favorite team' whenever favorites were set. No behavior change."
+    },
     {
       "version": "3.29.0",
       "released": "2026-11-22",

@@ -1,7 +1,7 @@
 {
   "id": "ledmatrix-stocks",
   "name": "Stock & Crypto Ticker",
-  "version": "2.11.4",
+  "version": "2.11.6",
   "description": "Displays stock tickers with prices, changes, and optional charts for stocks and cryptocurrencies. Supports scroll and switch display modes.",
   "author": "LEDMatrix Team",
   "homepage": "https://github.com/ChuckBuilds/ledmatrix-plugins/tree/main/plugins/ledmatrix-stocks",
@@ -38,6 +38,18 @@
     }
   ],
   "versions": [
+    {
+      "version": "2.11.6",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.4.0",
+      "notes": "Crypto rows use the crypto font settings; they were never loaded, so crypto always drew in the stock fonts."
+    },
+    {
+      "version": "2.11.5",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.4.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does, and settings that have no effect are hidden from the web UI (saved configs still load). No behavior change."
+    },
     {
       "version": "2.11.4",
       "released": "2026-11-20",

@@ -1889,7 +1889,11 @@ class FlightTrackerPlugin(BasePlugin):
         
         try:
             load_start = time.time()
-            self.aircraft_db = AircraftDatabase(self.aircraft_db_cache_dir)
+            self.aircraft_db = AircraftDatabase(
+                self.aircraft_db_cache_dir,
+                refresh_interval_days=self.offline_db_update_interval_days,
+                auto_update=self.offline_db_auto_update,
+            )
             load_time = time.time() - load_start
             stats = self.aircraft_db.get_stats()
             self.logger.info(f"[Flight Tracker] Offline aircraft database loaded: {stats['total_aircraft']} aircraft, {stats['database_size_mb']:.1f}MB in {load_time:.2f}s")

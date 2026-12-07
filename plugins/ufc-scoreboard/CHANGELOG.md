@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.27.5] - 2026-12-04
+
+### Changed
+- Settings tooltips corrected to match what each setting does; settings that
+  have no effect are hidden from the web UI (saved configs still load). No
+  behavior change.
+
+## [1.27.4] - 2026-12-03
+
+### Changed
+- Recent/upcoming fight count help text now matches what the setting does: a count per favorite with the
+  favorites-only toggle on, a total shared across favorites (plus other games)
+  with it off, and a league-wide total with no favorites. No behavior change.
+
 ## [1.27.2] - 2026-11-04
 
 ### Fixed

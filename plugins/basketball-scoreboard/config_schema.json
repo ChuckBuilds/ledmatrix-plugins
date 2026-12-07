@@ -217,7 +217,8 @@
       "default": 15,
       "minimum": 3,
       "maximum": 60,
-      "description": "Duration in seconds to show each individual game before rotating to the next game within the same mode"
+      "description": "Duration in seconds to show each individual game before rotating to the next game within the same mode HIDDEN: Per-game time comes from each league's live game duration and Display Durations; this value is always replaced.",
+      "x-display": "hidden"
     },
     "timezone": {
       "x-advanced": true,
@@ -236,7 +237,7 @@
           "default": 30,
           "minimum": 1,
           "maximum": 300,
-          "description": "Request timeout in seconds for API calls"
+          "description": "Timeout in seconds for the background NBA and WNBA schedule fetch. NCAA and live-game requests use their own fixed timeouts."
         },
         "max_retries": {
           "x-advanced": true,
@@ -244,7 +245,7 @@
           "default": 3,
           "minimum": 0,
           "maximum": 10,
-          "description": "Maximum number of retries for failed requests"
+          "description": "Retries for a failed background NBA or WNBA schedule fetch. Other requests use a fixed retry policy."
         },
         "priority": {
           "x-advanced": true,
@@ -252,7 +253,8 @@
           "default": 2,
           "minimum": 1,
           "maximum": 5,
-          "description": "Priority level for background requests (1=highest, 5=lowest)"
+          "description": "Priority level for background requests (1=highest, 5=lowest) HIDDEN: The core background service accepts a priority but runs requests in the order they arrive.",
+          "x-display": "hidden"
         }
       }
     },
@@ -444,7 +446,8 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: Nothing reads the scroll helper's duration here; the league's Dynamic Duration and mode-duration settings time the screen.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "x-advanced": true,
@@ -545,7 +548,7 @@
               "default": 1,
               "minimum": 1,
               "maximum": 25,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other recent games to show' other games. No favorites set: this many games in total, newest first."
             },
             "upcoming_games_to_show": {
               "x-advanced": true,
@@ -553,7 +556,7 @@
               "default": 1,
               "minimum": 1,
               "maximum": 25,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other upcoming games to show' other games. No favorites set: this many games in total, soonest first."
             },
             "other_upcoming_games_to_show": {
               "type": "integer",
@@ -994,7 +997,8 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: Nothing reads the scroll helper's duration here; the league's Dynamic Duration and mode-duration settings time the screen.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "x-advanced": true,
@@ -1095,7 +1099,7 @@
               "default": 1,
               "minimum": 1,
               "maximum": 25,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other recent games to show' other games. No favorites set: this many games in total, newest first."
             },
             "upcoming_games_to_show": {
               "x-advanced": true,
@@ -1103,7 +1107,7 @@
               "default": 1,
               "minimum": 1,
               "maximum": 25,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other upcoming games to show' other games. No favorites set: this many games in total, soonest first."
             },
             "other_upcoming_games_to_show": {
               "type": "integer",
@@ -1266,20 +1270,20 @@
         "dynamic_duration": {
           "type": "object",
           "title": "WNBA Dynamic Duration Settings",
-          "description": "Override global dynamic duration settings for WNBA games. If not set, uses global settings.",
+          "description": "Dynamic duration for WNBA games: keep a mode on screen long enough to show every game. Off unless turned on here or for a single mode below.",
           "properties": {
             "enabled": {
               "x-advanced": true,
               "type": "boolean",
               "default": false,
-              "description": "Enable dynamic duration for WNBA games (overrides global setting)"
+              "description": "Turn on dynamic duration for every WNBA mode (live, recent, upcoming)."
             },
             "max_duration_seconds": {
               "x-advanced": true,
               "type": "number",
               "minimum": 60,
               "maximum": 600,
-              "description": "Max duration for WNBA games (overrides global setting)"
+              "description": "Longest a WNBA mode may stay on screen with dynamic duration. The smaller of this and the global cap applies."
             },
             "modes": {
               "type": "object",
@@ -1505,7 +1509,8 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: Nothing reads the scroll helper's duration here; the league's Dynamic Duration and mode-duration settings time the screen.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "x-advanced": true,
@@ -1606,7 +1611,7 @@
               "default": 1,
               "minimum": 1,
               "maximum": 25,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other recent games to show' other games. No favorites set: this many games in total, newest first."
             },
             "upcoming_games_to_show": {
               "x-advanced": true,
@@ -1614,7 +1619,7 @@
               "default": 1,
               "minimum": 1,
               "maximum": 25,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other upcoming games to show' other games. No favorites set: this many games in total, soonest first."
             },
             "other_upcoming_games_to_show": {
               "type": "integer",
@@ -1740,7 +1745,7 @@
             "tournament_mode": {
               "x-advanced": true,
               "type": "boolean",
-              "description": "Show ALL tournament games regardless of favorite teams. If not set, automatically enabled during the tournament window (March 10 - April 10)"
+              "description": "Add non-favorite NCAA tournament games when 'Only show games from favorite teams' is on: all live tournament games, and up to 'tournament_games_limit' in Recent/Upcoming. Unset = automatic from March 10 to April 10."
             },
             "show_seeds": {
               "x-advanced": true,
@@ -1758,7 +1763,7 @@
               "x-advanced": true,
               "type": "boolean",
               "default": false,
-              "description": "Show bracket region (E, W, S, MW) alongside round info"
+              "description": "Add the bracket region (E, W, S, MW) to the round shown at the top of the full-screen Upcoming scoreboard."
             },
             "tournament_games_limit": {
               "x-advanced": true,
@@ -1766,7 +1771,7 @@
               "default": 10,
               "minimum": 1,
               "maximum": 32,
-              "description": "Maximum number of non-favorite tournament games to show in Recent/Upcoming modes"
+              "description": "Most non-favorite tournament games added to Recent/Upcoming in tournament mode. Only applies while 'Only show games from favorite teams' is on."
             }
           }
         },
@@ -1813,20 +1818,20 @@
         "dynamic_duration": {
           "type": "object",
           "title": "NCAA Men's Dynamic Duration Settings",
-          "description": "Override global dynamic duration settings for NCAA Men's games. If not set, uses global settings.",
+          "description": "Dynamic duration for NCAA Men's games: keep a mode on screen long enough to show every game. Off unless turned on here or for a single mode below.",
           "properties": {
             "enabled": {
               "x-advanced": true,
               "type": "boolean",
               "default": false,
-              "description": "Enable dynamic duration for NCAA Men's games (overrides global setting)"
+              "description": "Turn on dynamic duration for every NCAA Men's mode (live, recent, upcoming)."
             },
             "max_duration_seconds": {
               "x-advanced": true,
               "type": "number",
               "minimum": 60,
               "maximum": 600,
-              "description": "Max duration for NCAA Men's games (overrides global setting)"
+              "description": "Longest an NCAA Men's mode may stay on screen with dynamic duration. The smaller of this and the global cap applies."
             },
             "modes": {
               "type": "object",
@@ -2052,7 +2057,8 @@
               "x-advanced": true,
               "type": "boolean",
               "default": true,
-              "description": "Automatically calculate display duration based on content width"
+              "description": "Automatically calculate display duration based on content width HIDDEN: Nothing reads the scroll helper's duration here; the league's Dynamic Duration and mode-duration settings time the screen.",
+              "x-display": "hidden"
             },
             "game_card_width": {
               "x-advanced": true,
@@ -2153,7 +2159,7 @@
               "default": 1,
               "minimum": 1,
               "maximum": 25,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other recent games to show' other games. No favorites set: this many games in total, newest first."
             },
             "upcoming_games_to_show": {
               "x-advanced": true,
@@ -2161,7 +2167,7 @@
               "default": 1,
               "minimum": 1,
               "maximum": 25,
-              "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+              "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other upcoming games to show' other games. No favorites set: this many games in total, soonest first."
             },
             "other_upcoming_games_to_show": {
               "type": "integer",
@@ -2287,7 +2293,7 @@
             "tournament_mode": {
               "x-advanced": true,
               "type": "boolean",
-              "description": "Show ALL tournament games regardless of favorite teams. If not set, automatically enabled during the tournament window (March 10 - April 10)"
+              "description": "Add non-favorite NCAA tournament games when 'Only show games from favorite teams' is on: all live tournament games, and up to 'tournament_games_limit' in Recent/Upcoming. Unset = automatic from March 10 to April 10."
             },
             "show_seeds": {
               "x-advanced": true,
@@ -2305,7 +2311,7 @@
               "x-advanced": true,
               "type": "boolean",
               "default": false,
-              "description": "Show bracket region alongside round info"
+              "description": "Add the bracket region to the round shown at the top of the full-screen Upcoming scoreboard."
             },
             "tournament_games_limit": {
               "x-advanced": true,
@@ -2313,7 +2319,7 @@
               "default": 10,
               "minimum": 1,
               "maximum": 32,
-              "description": "Maximum number of non-favorite tournament games to show in Recent/Upcoming modes"
+              "description": "Most non-favorite tournament games added to Recent/Upcoming in tournament mode. Only applies while 'Only show games from favorite teams' is on."
             }
           }
         },
@@ -2360,20 +2366,20 @@
         "dynamic_duration": {
           "type": "object",
           "title": "NCAA Women's Dynamic Duration Settings",
-          "description": "Override global dynamic duration settings for NCAA Women's games. If not set, uses global settings.",
+          "description": "Dynamic duration for NCAA Women's games: keep a mode on screen long enough to show every game. Off unless turned on here or for a single mode below.",
           "properties": {
             "enabled": {
               "x-advanced": true,
               "type": "boolean",
               "default": false,
-              "description": "Enable dynamic duration for NCAA Women's games (overrides global setting)"
+              "description": "Turn on dynamic duration for every NCAA Women's mode (live, recent, upcoming)."
             },
             "max_duration_seconds": {
               "x-advanced": true,
               "type": "number",
               "minimum": 60,
               "maximum": 600,
-              "description": "Max duration for NCAA Women's games (overrides global setting)"
+              "description": "Longest an NCAA Women's mode may stay on screen with dynamic duration. The smaller of this and the global cap applies."
             },
             "modes": {
               "type": "object",
@@ -2521,7 +2527,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the score text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the score text, on the full-screen scoreboard and on scroll and Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -2576,7 +2582,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the period text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the period text, on the full-screen scoreboard and on scroll and Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -2686,7 +2692,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the status text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the status text, on the full-screen scoreboard and on scroll and Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -2741,7 +2747,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the detail text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the detail text, on the full-screen scoreboard and on scroll and Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -2780,7 +2786,7 @@
               "x-advanced": true,
               "type": "integer",
               "default": 6,
-              "description": "Font size for odds text. Sizes snap to the font's pixel grid to stay crisp: 4x6-font.ttf snaps to 7, 14, 21; press_start to 8, 16."
+              "description": "Font size for odds text. Left at the default it snaps to the font's crisp size (4x6-font.ttf: 7; press_start: 8). A size you pick is used as entered: choose 7, 14 or 21 for 4x6, or 8 or 16 for press_start, to keep it crisp."
             },
             "text_color": {
               "type": "array",
@@ -2862,7 +2868,7 @@
         "layout": {
           "type": "object",
           "title": "Layout Positioning",
-          "description": "Adjust X,Y coordinate offsets for elements. Values are relative to default positions. Use negative values to move left/up, positive to move right/down.",
+          "description": "Nudge elements from their default positions (negative = left/up, positive = right/down). Applies to Recent and Upcoming full-screen scoreboards and to scroll and Vegas cards. The full-screen live scoreboard keeps fixed positions.",
           "properties": {
             "home_logo": {
               "type": "object",

@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.16.4] - 2026-12-04
+
+### Fixed
+- Offline database settings work: `offline_database_auto_update` and
+  `offline_database_update_interval_days` were stored but never passed to the
+  aircraft database, which always re-downloaded on a fixed 30-day schedule.
+  The interval now sets the age that triggers a download, and auto-update off
+  keeps the current copy (a missing or empty database is still downloaded).
+  Both settings are visible again.
+
+## [1.16.3] - 2026-12-04
+
+### Changed
+- Settings tooltips corrected to match what each setting does; settings that
+  have no effect are hidden from the web UI (saved configs still load). No
+  behavior change.
+
 ## [1.16.2] - 2026-11-20
 ### Fixed
 - FR24 detail lookups (the clickhandler endpoint: airline name, airports,

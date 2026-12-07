@@ -34,7 +34,7 @@
     "hide_called_after_seconds": {
       "type": "integer",
       "title": "Hide Called Races After (seconds)",
-      "description": "Drop a called race from the ticker this long after it was called, even while other races are still uncalled. This drains the ticker as results settle. Default 24h.",
+      "description": "Drop a called race from the ticker this many seconds after it was called, even while other races are still uncalled, so the ticker drains as results settle. 0 = never hide. Default 24h.",
       "minimum": 0,
       "maximum": 1209600,
       "default": 86400
@@ -57,7 +57,7 @@
         "election_date": {
           "type": "string",
           "title": "Election Date (YYYY-MM-DD)",
-          "description": "The election feed to show. Defaults to today when Active is on.",
+          "description": "Election date (YYYY-MM-DD) of the feed to show. Setting it turns the override on even if 'Active' is off. Defaults to today when 'Active' is on.",
           "default": ""
         },
         "election_type": {
@@ -77,7 +77,7 @@
         },
         "trail_days": {
           "type": "integer",
-          "description": "How many days after the election day to keep showing results.",
+          "description": "When the override is set by Election Date with 'Active' off: how many days after that date it stays on before the plugin goes back to its calendar. 'Active' keeps the override on regardless.",
           "minimum": 0,
           "maximum": 60,
           "default": 14
@@ -119,7 +119,7 @@
     "local_races": {
       "type": "boolean",
       "title": "Show Local Races (where available)",
-      "description": "Where your state has an authoritative results source, use it for granular/local results on top of the national baseline. Auto-engages by state (currently California); no effect for states not yet supported.",
+      "description": "Adds your state's own results source where supported (currently California SoS). It only fetches the offices set under the CA SoS options; with those empty it adds nothing.",
       "default": true
     },
     "lower_chamber_district": {
@@ -202,13 +202,15 @@
             "election_date": {
               "type": "string",
               "title": "Election Date (YYYY-MM-DD)",
-              "description": "Drives the feed URL, e.g. results-{state}-primary.json under this date.",
+              "description": "Drives the feed URL, e.g. results-{state}-primary.json under this date. HIDDEN: Before every fetch the NYT provider's date is replaced with the active election's date.",
+              "x-display": "hidden",
               "default": "2026-06-02"
             },
             "election_type": {
               "type": "string",
               "title": "Election Type",
-              "description": "Primary feeds are per-state (results-{state}-primary.json); general feeds use results-{state}.json.",
+              "description": "Primary feeds are per-state (results-{state}-primary.json); general feeds use results-{state}.json. HIDDEN: Before every fetch the NYT provider's type is replaced with the active election's type.",
+              "x-display": "hidden",
               "enum": ["primary", "general"],
               "default": "primary"
             },

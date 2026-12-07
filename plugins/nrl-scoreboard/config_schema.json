@@ -314,7 +314,7 @@
           "default": 128,
           "minimum": 32,
           "maximum": 512,
-          "description": "Width of each game card in scroll mode (pixels). Default 128. Set lower on multi-panel chains to show more games simultaneously.",
+          "description": "Width of each game card in scroll mode (pixels). Leave at 128 for automatic sizing to the panel height (128 on a 32-pixel-tall panel, wider on taller ones); any other value fixes the width.",
           "x-advanced": true
         }
       }
@@ -329,7 +329,7 @@
       "default": 15,
       "minimum": 5,
       "maximum": 60,
-      "description": "Duration in seconds to display each game",
+      "description": "Seconds this plugin's mode stays on screen before the display rotates to the next mode or plugin. Per-game time is set by the Live, Recent and Upcoming game duration settings.",
       "x-advanced": true
     },
     "game_display_duration": {
@@ -337,7 +337,8 @@
       "default": 15,
       "minimum": 3,
       "maximum": 60,
-      "description": "Duration in seconds to show each individual game before rotating to the next game within the same mode",
+      "description": "Duration in seconds to show each individual game before rotating to the next game within the same mode HIDDEN: Nothing times games with it; each game's time comes from the live, recent and upcoming game durations.",
+      "x-display": "hidden",
       "x-advanced": true
     },
     "live_game_duration": {
@@ -374,14 +375,14 @@
       "default": 1,
       "minimum": 1,
       "maximum": 20,
-      "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+      "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other recent games to show' other games. No favorites set: this many games in total, newest first."
     },
     "upcoming_games_to_show": {
       "type": "integer",
       "default": 1,
       "minimum": 1,
       "maximum": 20,
-      "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time."
+      "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other upcoming games to show' other games. No favorites set: this many games in total, soonest first."
     },
     "game_limits": {
       "type": "object",
@@ -393,7 +394,7 @@
           "default": 1,
           "minimum": 1,
           "maximum": 20,
-          "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time.",
+          "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other recent games to show' other games. No favorites set: this many games in total, newest first.",
           "x-advanced": true
         },
         "upcoming_games_to_show": {
@@ -401,7 +402,7 @@
           "default": 1,
           "minimum": 1,
           "maximum": 20,
-          "description": "With favorites: N games per favorite team. Without favorites: N total games sorted by time.",
+          "description": "'Show favorite teams only' on: this many games per favorite team. Favorites set and 'Show favorite teams only' off: this many favorite games in total (each favorite team gets one before any gets a second), followed by up to 'Other upcoming games to show' other games. No favorites set: this many games in total, soonest first.",
           "x-advanced": true
         },
         "other_upcoming_games_to_show": {
@@ -551,7 +552,7 @@
     "celebration_enabled": {
       "type": "boolean",
       "default": true,
-      "description": "Show a celebratory takeover screen when a favorite team scores or wins a live game"
+      "description": "Show a celebratory takeover screen when a favorite team scores or wins a live game. With no favorite teams set, any score in a shown live game is celebrated (wins still need a favorite)."
     },
     "celebration_duration": {
       "type": "integer",
@@ -734,7 +735,7 @@
     "mode_durations": {
       "type": "object",
       "title": "Mode-Level Durations",
-      "description": "Control total duration for each mode type. If not set, uses dynamic calculation (total_games × per_game_duration).",
+      "description": "Fixed total time for each mode. Only applies when dynamic duration is on; if left empty, uses games x per-game duration.",
       "properties": {
         "recent_mode_duration": {
           "type": [
@@ -744,7 +745,7 @@
           "default": null,
           "minimum": 10,
           "maximum": 600,
-          "description": "Total duration in seconds for Recent mode before rotating to next mode. Default: null (uses dynamic calculation).",
+          "description": "Total seconds the Recent mode stays on screen. Only takes effect when dynamic duration is on (the dynamic duration 'enabled' switch for the plugin or this mode); otherwise the mode runs for the plugin's display duration.",
           "x-advanced": true
         },
         "upcoming_mode_duration": {
@@ -755,7 +756,7 @@
           "default": null,
           "minimum": 10,
           "maximum": 600,
-          "description": "Total duration in seconds for Upcoming mode before rotating to next mode. Default: null (uses dynamic calculation).",
+          "description": "Total seconds the Upcoming mode stays on screen. Only takes effect when dynamic duration is on (the dynamic duration 'enabled' switch for the plugin or this mode); otherwise the mode runs for the plugin's display duration.",
           "x-advanced": true
         },
         "live_mode_duration": {
@@ -766,7 +767,7 @@
           "default": null,
           "minimum": 10,
           "maximum": 600,
-          "description": "Total duration in seconds for Live mode before rotating to next mode. Default: null (uses dynamic calculation).",
+          "description": "Total seconds the Live mode stays on screen. Only takes effect when dynamic duration is on (the dynamic duration 'enabled' switch for the plugin or this mode); otherwise the mode runs for the plugin's display duration.",
           "x-advanced": true
         }
       }
@@ -777,7 +778,7 @@
         "enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Enable background service for data fetching",
+          "description": "Fetch the season schedule on the core's background service. Off fetches it on the plugin's own thread instead, which can briefly hold up the display while it downloads.",
           "x-advanced": true
         },
         "max_workers": {
@@ -809,7 +810,8 @@
           "default": 2,
           "minimum": 1,
           "maximum": 5,
-          "description": "Background service priority",
+          "description": "Background service priority HIDDEN: The core background service accepts a priority but runs requests in the order they arrive.",
+          "x-display": "hidden",
           "x-advanced": true
         }
       },
@@ -854,7 +856,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the score text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the score text, on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -907,7 +909,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the period text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the period text, on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -1013,7 +1015,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the status text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the status text, on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",
@@ -1066,7 +1068,7 @@
             "text_color": {
               "type": "array",
               "title": "Text Color",
-              "description": "Colour [R, G, B] for the detail text on scroll/Vegas cards.",
+              "description": "Colour [R, G, B] for the detail text, on the full-screen scoreboard and on scroll/Vegas cards.",
               "x-widget": "color-picker",
               "items": {
                 "type": "integer",

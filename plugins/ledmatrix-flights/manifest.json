@@ -1,7 +1,7 @@
 {
   "id": "ledmatrix-flights",
   "name": "Flight Tracker",
-  "version": "1.16.2",
+  "version": "1.16.4",
   "description": "Real-time aircraft tracking with ADS-B/FlightRadar24/OpenSky/adsb.fi/adsb.lol data, map backgrounds, area mode, flight tracking, anchor airport, flight records, and optional airport weather (METAR/TAF/PIREP/SIGMET via the free NOAA Aviation Weather Center API)",
   "author": "ChuckBuilds",
   "category": "custom",
@@ -37,6 +37,18 @@
   ],
   "min_ledmatrix_version": "3.8.0",
   "versions": [
+    {
+      "version": "1.16.4",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.8.0",
+      "notes": "The offline aircraft database honours 'Automatically update offline database' and 'Update interval': they were stored but never passed on, so it always re-downloaded every 30 days."
+    },
+    {
+      "version": "1.16.3",
+      "released": "2026-12-04",
+      "ledmatrix_min_version": "3.8.0",
+      "notes": "Settings help text only: tooltips corrected to match what each setting does, and settings that have no effect are hidden from the web UI (saved configs still load). No behavior change."
+    },
     {
       "version": "1.16.2",
       "released": "2026-11-20",
