@@ -1521,8 +1521,8 @@
     },
     {
       "id": "plex-showtime",
-      "name": "Plex Showtime",
-      "description": "Native Plex media display for LEDMatrix with reliable TV episode metadata, persistent scrolling, per-user Now Playing filtering, balanced rotation, richer TV artwork, and optional Now Playing user labels.",
+      "name": "Showtime",
+      "description": "Media display for Plex, Tofa and Silo with scrolling titles and Now Playing filters.",
       "author": "airbornetrooper82573",
       "category": "media",
       "tags": [
@@ -1531,17 +1531,19 @@
         "movies",
         "tv",
         "music",
-        "marquee"
+        "marquee",
+        "tofa",
+        "silo"
       ],
-      "repo": "https://github.com/airbornetrooper82573/LEDMatrix-Plex-Showtime",
+      "repo": "https://github.com/airbornetrooper82573/LEDMatrix-Showtime",
       "branch": "main",
       "plugin_path": "",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-10-31",
+      "last_updated": "2026-12-14",
       "verified": false,
       "screenshot": "",
-      "latest_version": "1.9.1",
+      "latest_version": "2.1.1",
       "ledmatrix_min_version": "2.0.0"
     },
     {
