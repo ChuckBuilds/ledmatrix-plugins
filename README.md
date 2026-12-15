@@ -234,7 +234,7 @@ outside this monorepo, so review their source before installing.
 | Sleeper Fantasy | [@ant456](https://github.com/ant456) | [ledmatrix-sleeper-fantasy](https://github.com/ant456/ledmatrix-sleeper-fantasy) — fantasy football matchups and scores from Sleeper |
 | NASCAR Race Leaderboard | [@crazzybrad](https://github.com/crazzybrad) | [LEDMATRIX-NASCAR-PLUGIN](https://github.com/crazzybrad/LEDMATRIX-NASCAR-PLUGIN) — live NASCAR lap status, favourite-driver position and rotating leaderboard pages |
 | Home Assistant | [@airbornetrooper82573](https://github.com/airbornetrooper82573) | [LEDMatrix-Home-Assistant](https://github.com/airbornetrooper82573/LEDMatrix-Home-Assistant) — Home Assistant entities, calendars and priority alerts, with guided setup and entity discovery |
-| Plex Showtime | [@airbornetrooper82573](https://github.com/airbornetrooper82573) | [LEDMatrix-Plex-Showtime](https://github.com/airbornetrooper82573/LEDMatrix-Plex-Showtime) — Plex Now Playing, Recently Added and Recently Played with scrolling titles and artwork |
+| Showtime | [@airbornetrooper82573](https://github.com/airbornetrooper82573) | [LEDMatrix-Showtime](https://github.com/airbornetrooper82573/LEDMatrix-Showtime) — Now Playing, Recently Added and Recently Played with artwork for Plex, Tofa and Silo |
 
 
 Want to see your plugin here? Check out [3rd Party Plugin Development](#3rd-party-plugin-development) below or submit a plugin via [Discord](https://discord.gg/RdrC37rEag).
