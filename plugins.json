@@ -82,7 +82,7 @@
       "screenshot": "",
       "latest_version": "1.66.6",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
+      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
     },
     {
       "id": "basketball-scoreboard",
@@ -108,7 +108,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.53.4",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
     },
     {
       "id": "calendar",
@@ -315,7 +316,7 @@
       "screenshot": "",
       "latest_version": "3.29.3",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
+      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
     },
     {
       "id": "geochron",
@@ -422,7 +423,7 @@
       "latest_version": "1.55.5",
       "icon": "fas fa-hockey-puck",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
+      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
     },
     {
       "id": "lacrosse-scoreboard",
@@ -448,7 +449,7 @@
       "latest_version": "1.45.6",
       "icon": "fas fa-baseball-ball",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
+      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
     },
     {
       "id": "birdnet-go",
@@ -883,7 +884,7 @@
       "screenshot": "",
       "latest_version": "2.51.1",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
+      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
     },
     {
       "id": "static-image",
@@ -1201,7 +1202,7 @@
       "latest_version": "1.44.6",
       "last_updated": "2026-12-20",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
+      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
     },
     {
       "id": "tidbyt-baseball-scoreboard",
@@ -1249,7 +1250,7 @@
       "screenshot": "",
       "latest_version": "1.43.6",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
+      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
     },
     {
       "id": "jellyfin-now-playing",
