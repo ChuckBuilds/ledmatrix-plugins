@@ -90,8 +90,10 @@ class _LogoFetcher:
     Shared by every manager in the process. Live, recent and upcoming each
     build game dicts, so without a common record they would each queue the
     same badge and each keep a private note of what failed -- three attempts
-    at a logo ESPN does not have. Keys are namespaced by sport so two leagues
-    using the same abbreviation do not shadow each other.
+    at a logo ESPN does not have. Keys are the sport and the logo file: two
+    leagues using one abbreviation, or two teams sharing one within a league
+    (NRL has two NEWs, kept under id-specific files), do not shadow each
+    other.
 
     Downloads run on a small pool rather than inline. download_missing_logo
     allows 30s per request, so a game with two missing badges could hold its
@@ -117,7 +119,7 @@ class _LogoFetcher:
     @classmethod
     def request(cls, sport_key, team_id, abbr, logo_path, logo_url, logger):
         """Queue a badge for download. Returns the Future, or None if skipped."""
-        key = (sport_key, abbr)
+        key = (sport_key, str(logo_path))
         with cls._lock:
             if key in cls._pending or key in cls._failed:
                 return None
@@ -1136,24 +1138,35 @@ class SportsCore(SportsCardOptionsMixin, SportsGameRulesMixin, SportsFetchMixin,
         The download itself is handed to _LogoFetcher rather than run here --
         see that class for why this must not block.
         """
+        # Never let a logo request cost the game: this runs inside game-detail
+        # extraction, where an exception drops the game from the board.
+        sport_key = getattr(self, "sport_key", None)
+        if not sport_key:
+            return
         for side in ("home", "away"):
             abbr = details.get("%s_abbr" % side)
             logo_path = details.get("%s_logo_path" % side)
             if not abbr or not logo_path:
                 continue
             try:
-                if Path(logo_path).exists():
+                # A placeholder is a failed download; once it is stale enough
+                # to retry, ask again -- the switch card's loader does the same,
+                # and on a board that only scrolls nothing else would.
+                if Path(logo_path).exists() and not _logo_needs_refresh(Path(logo_path)):
                     continue
             except OSError:
                 continue
-            _LogoFetcher.request(
-                self.sport_key,
-                details.get("%s_id" % side),
-                abbr,
-                logo_path,
-                details.get("%s_logo_url" % side),
-                self.logger,
-            )
+            try:
+                _LogoFetcher.request(
+                    sport_key,
+                    details.get("%s_id" % side),
+                    abbr,
+                    logo_path,
+                    details.get("%s_logo_url" % side),
+                    self.logger,
+                )
+            except Exception:  # noqa: BLE001 - see above
+                self.logger.debug("Could not queue a logo fetch for %s", abbr, exc_info=True)
 
     @abstractmethod
     def _extract_game_details(self, game_event: dict) -> dict | None:

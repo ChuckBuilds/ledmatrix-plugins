@@ -198,6 +198,7 @@ class BaseAflManager(SportsCore):
             return None
 
         try:
+            self._ensure_team_logos(details)
             period = status.get("period", 0)
             period_text = ""
             status_state = status["type"]["state"]

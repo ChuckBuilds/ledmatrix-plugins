@@ -331,6 +331,64 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
         "rank": "rank_text",
     }
 
+    def _missing_logo(self, abbr: str, max_width: Optional[int] = None,
+                      max_height: Optional[int] = None) -> Image.Image:
+        """Stand-in for a team logo that is not on disk: the abbreviation.
+
+        A missing badge used to replace the whole card with one line of text
+        ("AWAY@HOME" or "Logo Error"), hiding the score, clock and status with
+        it (LEDMatrix #808) -- and the scroll and Vegas cards never fetch a
+        logo themselves, so on a board that only scrolls, a team without a
+        shipped logo never showed a real card. The card now draws as usual
+        with the abbreviation in the logo's place. Drawn in memory only and
+        cropped to the text, so the card's own centring places it; the
+        background fetch writes the real logo (or core's placeholder) and the
+        next draw picks that up.
+
+        ``max_width`` / ``max_height`` bound it, by default the logo slot and
+        the card height.
+        """
+        text = abbr or "?"
+        # Fit the logo's slot. On a 64px panel the slot is about 8px (the
+        # centre keeps room for the score), narrower than any abbreviation on
+        # one line, and text wider than the slot runs off the edge and into
+        # the score. So: the team font if it fits, then a smaller font, then
+        # the narrowest font one letter per line, and only then fewer letters.
+        slot = max(1, int(max_width or self._logo_slot_width()) - 2)
+        tall = max(1, int(max_height or self.display_height) - 2)
+        probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+        fonts = [self.fonts[k] for k in ("team", "status", "detail") if self.fonts.get(k)]
+
+        def size(line, f):
+            box = probe.textbbox((0, 0), line, font=f)
+            return box[2] - box[0], box[3] - box[1]
+
+        lines = [text]
+        font = None
+        for candidate in fonts:
+            w, h = size(text, candidate)
+            if w <= slot and h <= tall:
+                font = candidate
+                break
+        if font is None:
+            # Stacked: the font whose widest letter is narrowest, so a
+            # custom-sized font (a 16px status font, say) is not the one
+            # stretched past an 8px slot.
+            font = min(fonts, key=lambda f: max(size(c, f)[0] for c in text))
+            line_h = max(size(c, font)[1] for c in text) + 1
+            lines = list(text[:max(1, tall // max(1, line_h))])
+        boxes = [probe.textbbox((0, 0), line, font=font) for line in lines]
+        line_h = max(b[3] - b[1] for b in boxes) + (1 if len(lines) > 1 else 0)
+        width = max(b[2] - b[0] for b in boxes)
+        # One pixel each side for the outline.
+        img = Image.new("RGBA", (max(1, width + 2), max(1, line_h * len(lines) + 2)), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(img)
+        draw.fontmode = "1"  # Pixel fonts on an LED panel: 1-bit text so every lit pixel is fully lit (no AA fringe).
+        for i, (line, (left, top, right, _)) in enumerate(zip(lines, boxes)):
+            x = 1 - left + (width - (right - left)) // 2
+            self._draw_text_with_outline(draw, line, (x, 1 - top + i * line_h), font)
+        return img
+
     def _draw_text_with_outline(
         self, 
         draw: ImageDraw.Draw, 
@@ -415,17 +473,10 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
             game.get("away_logo_url")
         )
         
-        if not home_logo or not away_logo:
-            # Draw placeholder text if logos fail
-            draw = ImageDraw.Draw(main_img)
-            draw.fontmode = "1"  # Pixel fonts on an LED panel: 1-bit text so every lit pixel is fully lit (no AA fringe).
-            self._draw_text_with_outline(
-                draw, 
-                f"{game.get('away_abbr', '?')}@{game.get('home_abbr', '?')}", 
-                (5, 5), 
-                self.fonts['status']
-            )
-            return main_img.convert('RGB')
+        if not home_logo:
+            home_logo = self._missing_logo(game.get('home_abbr', ''))
+        if not away_logo:
+            away_logo = self._missing_logo(game.get('away_abbr', ''))
         
         center_y = self.display_height // 2
 

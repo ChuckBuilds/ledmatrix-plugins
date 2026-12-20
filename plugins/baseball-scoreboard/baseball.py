@@ -293,6 +293,7 @@ class Baseball(SportsCore):
             )
             return None
         try:
+            self._ensure_team_logos(details)
             game_status = status["type"]["name"].lower()
             status_state = status["type"]["state"].lower()
             # Get team abbreviations (some NCAA teams lack 'abbreviation')

@@ -1,7 +1,7 @@
 {
   "id": "lacrosse-scoreboard",
   "name": "Lacrosse Scoreboard",
-  "version": "1.45.5",
+  "version": "1.45.6",
   "author": "ChuckBuilds",
   "description": "Live, recent, and upcoming NCAA men's and women's lacrosse games with real-time scores and schedules",
   "homepage": "https://github.com/ChuckBuilds/ledmatrix-plugins/tree/main/plugins/lacrosse-scoreboard",
@@ -50,6 +50,12 @@
     }
   ],
   "versions": [
+    {
+      "version": "1.45.6",
+      "released": "2026-12-20",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "A team with no logo file no longer replaces its scroll/Vegas card with one line of text (\"AWAY@HOME\" or \"Logo Error\"): the card draws as usual, score and clock included, with the team's abbreviation where its logo would be (LEDMatrix #808). A logo LEDMatrix does not ship is now fetched in the background as soon as the game is read, as football-scoreboard does, so a board that only scrolls gets it too; teams ESPN has no logo for get core's placeholder (LEDMatrix #809)."
+    },
     {
       "version": "1.45.5",
       "released": "2026-12-04",

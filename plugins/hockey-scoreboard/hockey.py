@@ -315,6 +315,7 @@ class Hockey(SportsCore):
         if details is None or home_team is None or away_team is None or status is None:
             return
         try:
+            self._ensure_team_logos(details)
             competition = game_event["competitions"][0]
             status = competition["status"]
             powerplay = False

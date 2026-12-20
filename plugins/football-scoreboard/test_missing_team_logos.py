@@ -97,6 +97,16 @@ class TestWhatTheGameAsksFor:
             _Manager()._ensure_team_logos({"home_abbr": None, "away_abbr": None})
         assert req.call_count == 0
 
+    def test_a_stale_placeholder_is_requested_again(self, tmp_path):
+        # A placeholder is a failed download. Once it is old enough to retry,
+        # the game asks again; a board that only scrolls has nothing else that
+        # would (the switch card's loader makes the same check).
+        (tmp_path / "FUR.png").write_bytes(b"png")
+        with patch.object(sports, "_logo_needs_refresh", return_value=True), \
+                patch.object(sports._LogoFetcher, "request") as req:
+            _Manager()._ensure_team_logos(_game(tmp_path))
+        assert req.call_count == 1, "a stale placeholder was never retried"
+
     def test_the_data_thread_is_never_the_one_downloading(self, tmp_path):
         # The whole point of the split: extraction must not wait on HTTP.
         with patch.object(sports, "download_missing_logo") as dl:
@@ -120,7 +130,7 @@ class TestTheSharedFetcher:
                 "ncaa_fb", "231", "FUR", tmp_path / "FUR.png", URL, Mock())
             assert self._wait(fut) is True
         assert dl.call_count == 1
-        assert ("ncaa_fb", "FUR") not in sports._LogoFetcher._failed
+        assert ("ncaa_fb", str(tmp_path / "FUR.png")) not in sports._LogoFetcher._failed
 
     def test_a_second_manager_does_not_queue_the_same_badge(self, tmp_path):
         # Live, recent and upcoming all build game dicts for the same game.
@@ -157,13 +167,31 @@ class TestTheSharedFetcher:
                           side_effect=written_by_someone_else):
             assert self._wait(sports._LogoFetcher.request(
                 "ncaa_fb", "231", "FUR", tmp_path / "FUR.png", URL, Mock())) is True
-        assert ("ncaa_fb", "FUR") not in sports._LogoFetcher._failed
+        assert ("ncaa_fb", str(tmp_path / "FUR.png")) not in sports._LogoFetcher._failed
 
     def test_a_raising_downloader_is_contained(self, tmp_path):
         with patch.object(sports, "download_missing_logo", side_effect=OSError("boom")):
             assert self._wait(sports._LogoFetcher.request(
                 "ncaa_fb", "231", "FUR", tmp_path / "FUR.png", URL, Mock())) is False
-        assert ("ncaa_fb", "FUR") in sports._LogoFetcher._failed
+        assert ("ncaa_fb", str(tmp_path / "FUR.png")) in sports._LogoFetcher._failed
+
+    def test_two_teams_sharing_an_abbreviation_both_get_their_file(self, tmp_path):
+        # NRL has two NEWs, kept under id-specific files. Keyed by abbreviation
+        # the second was skipped as a duplicate of the first.
+        release = __import__("threading").Event()
+
+        def slow(sport_key, team_id, abbr, path, url):
+            release.wait(5)
+            Path(path).write_bytes(b"png")
+            return True
+        with patch.object(sports, "download_missing_logo", side_effect=slow):
+            first = sports._LogoFetcher.request(
+                "nrl", "1", "NEW", tmp_path / "NEW_1.png", URL, Mock())
+            second = sports._LogoFetcher.request(
+                "nrl", "2", "NEW", tmp_path / "NEW_2.png", URL, Mock())
+            release.set()
+            assert second is not None, "the second NEW was dropped as a duplicate"
+            assert self._wait(first) and self._wait(second)
 
     def test_failures_are_namespaced_by_sport(self, tmp_path):
         # Two leagues can use the same abbreviation.

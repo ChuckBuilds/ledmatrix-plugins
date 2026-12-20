@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.45.6] - 2026-12-20
+
+### Fixed
+- A team with no logo file no longer replaces its scroll/Vegas card with one
+  line of text ("AWAY@HOME" or "Logo Error"): the card draws as usual, score
+  and clock included, with the team's abbreviation where its logo would be
+  (ChuckBuilds/LEDMatrix#808). A logo LEDMatrix does not ship is now fetched
+  in the background as soon as the game is read, as football-scoreboard
+  does, so a board that only scrolls gets it too; teams ESPN has no logo for
+  get core's placeholder (ChuckBuilds/LEDMatrix#809).
+
 ## [1.45.5] - 2026-12-04
 
 ### Changed
