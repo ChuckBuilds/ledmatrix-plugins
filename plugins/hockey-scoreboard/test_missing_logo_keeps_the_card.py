@@ -82,13 +82,30 @@ def main():
               lit(card, (slot, 0, width - slot, height)) > 0)
 
         stand_in = renderer._missing_logo("ADR")
+        alpha = stand_in.getchannel("A")
         check("the stand-in fits the card height", stand_in.height <= height, stand_in.size)
-        check("the stand-in is transparent around the text",
-              stand_in.getpixel((0, 0))[3] == 0 or stand_in.getpixel((0, 0))[:3] == (0, 0, 0))
+        check("the stand-in is transparent around its text",
+              alpha.getextrema() == (0, 255), alpha.getextrema())
+        check("the stand-in draws lit text",
+              any(px[3] == 255 and px[:3] != (0, 0, 0) for px in stand_in.getdata()))
 
         both = renderer.render_game_card(game("ADR", "XYZ"), "recent")
         check("both logos missing still draws a card", both.size == (width, height))
+        check("both logos missing: the away abbreviation is drawn",
+              lit(both, (0, 0, slot, height)) > 0)
+        check("both logos missing: the home abbreviation is drawn",
+              lit(both, (width - slot, 0, width, height)) > 0)
+        check("both logos missing: the score is drawn",
+              lit(both, (slot, 0, width - slot, height)) > 0)
 
+        # A 64px card's logo slot is about 8px: the stand-in must stay inside it
+        # (stacked letters) rather than run off the panel and into the score.
+        small = GameRenderer(64, 32, {"ncaa_mens": {"logo_dir": tmp}}, logo_cache={})
+        small_slot = small._logo_slot_width()
+        tiny = small._missing_logo("ADR")
+        check("on a 64px card the stand-in fits its slot",
+              tiny.width <= small_slot and tiny.height <= 32, (tiny.size, small_slot))
+        small.render_game_card(game("ADR", "XYZ"), "recent")
 
 if __name__ == "__main__":
     main()

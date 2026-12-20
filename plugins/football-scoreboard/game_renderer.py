@@ -15,6 +15,7 @@ import dataclasses
 import logging
 import os
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, ClassVar, Dict, Optional, Tuple, Union
 from PIL import Image, ImageDraw, ImageFont
 
@@ -693,7 +694,8 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
             self.logger.error(f"Error loading logo for {team_abbrev}: {e}")
             return None
     
-    def _missing_logo(self, abbr: str) -> Image.Image:
+    def _missing_logo(self, abbr: str, max_width: Optional[int] = None,
+                      max_height: Optional[int] = None) -> Image.Image:
         """Stand-in for a team logo that is not on disk: the abbreviation.
 
         A missing badge used to replace the whole card with one line of text
@@ -701,31 +703,43 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
         it (LEDMatrix #808) -- and the scroll and Vegas cards never fetch a
         logo themselves, so on a board that only scrolls, a team without a
         shipped logo never showed a real card. The card now draws as usual
-        with the abbreviation in the logo's place. Drawn in memory only and cropped to the text, so the
-        card's own centring places it; the background fetch writes the real
-        logo (or core's placeholder) and the next draw picks that up.
+        with the abbreviation in the logo's place. Drawn in memory only and
+        cropped to the text, so the card's own centring places it; the
+        background fetch writes the real logo (or core's placeholder) and the
+        next draw picks that up.
+
+        ``max_width`` / ``max_height`` bound it, by default the logo slot and
+        the card height.
         """
         text = abbr or "?"
         # Fit the logo's slot. On a 64px panel the slot is about 8px (the
         # centre keeps room for the score), narrower than any abbreviation on
         # one line, and text wider than the slot runs off the edge and into
         # the score. So: the team font if it fits, then a smaller font, then
-        # the smallest font one letter per line, and only then fewer letters.
-        slot = max(1, self._logo_slot_width() - 2)
+        # the narrowest font one letter per line, and only then fewer letters.
+        slot = max(1, int(max_width or self._logo_slot_width()) - 2)
+        tall = max(1, int(max_height or self.display_height) - 2)
         probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
         fonts = [self.fonts[k] for k in ("team", "status", "detail") if self.fonts.get(k)]
+
+        def size(line, f):
+            box = probe.textbbox((0, 0), line, font=f)
+            return box[2] - box[0], box[3] - box[1]
+
         lines = [text]
-        font = fonts[-1]
+        font = None
         for candidate in fonts:
-            box = probe.textbbox((0, 0), text, font=candidate)
-            if box[2] - box[0] <= slot:
+            w, h = size(text, candidate)
+            if w <= slot and h <= tall:
                 font = candidate
                 break
-        else:
-            box = probe.textbbox((0, 0), "W", font=font)
-            line_h = box[3] - box[1] + 1
-            letters = max(1, (self.display_height - 2) // max(1, line_h))
-            lines = list(text[:letters])
+        if font is None:
+            # Stacked: the font whose widest letter is narrowest, so a
+            # custom-sized font (a 16px status font, say) is not the one
+            # stretched past an 8px slot.
+            font = min(fonts, key=lambda f: max(size(c, f)[0] for c in text))
+            line_h = max(size(c, font)[1] for c in text) + 1
+            lines = list(text[:max(1, tall // max(1, line_h))])
         boxes = [probe.textbbox((0, 0), line, font=font) for line in lines]
         line_h = max(b[3] - b[1] for b in boxes) + (1 if len(lines) > 1 else 0)
         width = max(b[2] - b[0] for b in boxes)
@@ -1320,16 +1334,17 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
                  game.get("home_logo_path")),
             )
         ]
-        if fits[0] is None or fits[1] is None:
-            draw = ImageDraw.Draw(main_img)
-            draw.fontmode = "1"  # Pixel fonts on an LED panel: 1-bit text so every lit pixel is fully lit (no AA fringe).
-            self._draw_text_with_outline(
-                draw,
-                f"{game.get('away_abbr', '?')}@{game.get('home_abbr', '?')}",
-                (5, 5),
-                self.fonts['status']
-            )
-            return main_img.convert('RGB')
+        # A team with no logo file gets its abbreviation in the logo's place,
+        # as the classic card does, rather than losing the whole card.
+        for i, (slot, element, side) in enumerate((
+                (regs.away_slot, 'away_logo', 'away'),
+                (regs.home_slot, 'home_logo', 'home'))):
+            if fits[i] is None:
+                region = self._region_for(slot, element)
+                stand_in = self._missing_logo(game.get(f"{side}_abbr", ""),
+                                              max_width=region.w, max_height=region.h)
+                fits[i] = SimpleNamespace(image=stand_in, width=stand_in.width,
+                                          height=stand_in.height, is_empty=False)
 
         for ifit, slot, element in (
             (fits[0], regs.away_slot, 'away_logo'),
