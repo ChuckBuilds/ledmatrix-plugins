@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-20",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -77,12 +77,12 @@
       "plugin_path": "plugins/baseball-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-20",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.66.5",
+      "latest_version": "1.66.6",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
     },
     {
       "id": "basketball-scoreboard",
@@ -104,12 +104,12 @@
       "plugin_path": "plugins/basketball-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-20",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.53.2",
+      "latest_version": "1.53.3",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
     },
     {
       "id": "calendar",
@@ -311,12 +311,12 @@
       "plugin_path": "plugins/football-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-20",
       "verified": true,
       "screenshot": "",
-      "latest_version": "3.29.2",
+      "latest_version": "3.29.3",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
     },
     {
       "id": "geochron",
@@ -417,13 +417,13 @@
       "plugin_path": "plugins/hockey-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-20",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.55.4",
+      "latest_version": "1.55.5",
       "icon": "fas fa-hockey-puck",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
     },
     {
       "id": "lacrosse-scoreboard",
@@ -443,13 +443,13 @@
       "plugin_path": "plugins/lacrosse-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-20",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.45.5",
+      "latest_version": "1.45.6",
       "icon": "fas fa-baseball-ball",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
     },
     {
       "id": "birdnet-go",
@@ -879,12 +879,12 @@
       "plugin_path": "plugins/soccer-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-20",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.51.0",
+      "latest_version": "2.51.1",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "53255de4a4320161994e4928a304826ffbfc0e51"
+      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
     },
     {
       "id": "static-image",
@@ -1199,10 +1199,10 @@
       "downloads": 0,
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.44.5",
-      "last_updated": "2026-12-04",
+      "latest_version": "1.44.6",
+      "last_updated": "2026-12-20",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "1487e7ffb8da79840aed5b295edc2efbd9e36c43"
+      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
     },
     {
       "id": "tidbyt-baseball-scoreboard",
@@ -1245,12 +1245,12 @@
       "plugin_path": "plugins/nrl-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-20",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.43.5",
+      "latest_version": "1.43.6",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "1487e7ffb8da79840aed5b295edc2efbd9e36c43"
+      "commit": "cd2b3c64c38c3ac160f07e3877d2c57c90e6cbec"
     },
     {
       "id": "jellyfin-now-playing",
