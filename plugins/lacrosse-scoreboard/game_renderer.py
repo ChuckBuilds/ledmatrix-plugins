@@ -570,14 +570,36 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
         logo (or core's placeholder) and the next draw picks that up.
         """
         text = abbr or "?"
-        font = self.fonts["team"]
+        # Fit the logo's slot. On a 64px panel the slot is about 8px (the
+        # centre keeps room for the score), narrower than any abbreviation on
+        # one line, and text wider than the slot runs off the edge and into
+        # the score. So: the team font if it fits, then a smaller font, then
+        # the smallest font one letter per line, and only then fewer letters.
+        slot = max(1, self._logo_slot_width() - 2)
         probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-        left, top, right, bottom = probe.textbbox((0, 0), text, font=font)
+        fonts = [self.fonts[k] for k in ("team", "status", "detail") if self.fonts.get(k)]
+        lines = [text]
+        font = fonts[-1]
+        for candidate in fonts:
+            box = probe.textbbox((0, 0), text, font=candidate)
+            if box[2] - box[0] <= slot:
+                font = candidate
+                break
+        else:
+            box = probe.textbbox((0, 0), "W", font=font)
+            line_h = box[3] - box[1] + 1
+            letters = max(1, (self.display_height - 2) // max(1, line_h))
+            lines = list(text[:letters])
+        boxes = [probe.textbbox((0, 0), line, font=font) for line in lines]
+        line_h = max(b[3] - b[1] for b in boxes) + (1 if len(lines) > 1 else 0)
+        width = max(b[2] - b[0] for b in boxes)
         # One pixel each side for the outline.
-        img = Image.new("RGBA", (max(1, right - left + 2), max(1, bottom - top + 2)), (0, 0, 0, 0))
+        img = Image.new("RGBA", (max(1, width + 2), max(1, line_h * len(lines) + 2)), (0, 0, 0, 0))
         draw = ImageDraw.Draw(img)
         draw.fontmode = "1"  # Pixel fonts on an LED panel: 1-bit text so every lit pixel is fully lit (no AA fringe).
-        self._draw_text_with_outline(draw, text, (1 - left, 1 - top), font)
+        for i, (line, (left, top, right, _)) in enumerate(zip(lines, boxes)):
+            x = 1 - left + (width - (right - left)) // 2
+            self._draw_text_with_outline(draw, line, (x, 1 - top + i * line_h), font)
         return img
 
     def _render_error_card(self, message: str) -> Image.Image:
