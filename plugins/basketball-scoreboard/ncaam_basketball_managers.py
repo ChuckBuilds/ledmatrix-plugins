@@ -1,16 +1,22 @@
 import copy
 import logging
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 import pytz
+import requests
 
 from basketball import Basketball, BasketballLive
 from sports import SportsRecent, SportsUpcoming
+from src.common.espn_dates import ESPN_MAX_LIMIT, fetch_espn_scoreboard, get_espn_scoreboard
 
 # Constants
+# ESPN's group id for all of Division I. Without it the college scoreboard
+# lists only the day's featured games (5 of 37 men's games on 2026-12-20).
+_DIVISION_I_GROUP = "50"
+
 ESPN_NCAAMB_SCOREBOARD_URL = (
     "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard"
 )
@@ -146,93 +152,160 @@ class BaseNCAAMBasketballManager(Basketball):
             self.logger.error(f"Error fetching team schedule for team {team_id}: {e}")
             return None
 
-    def _fetch_ncaam_api_data(self, use_cache: bool = True) -> Optional[Dict]:
+    def _fetch_todays_games(self) -> Optional[Dict]:
+        """Today's scoreboard for the live poll; all of Division I once a favourite is set.
+
+        ESPN's default college scoreboard lists only the day's featured games,
+        so a favourite outside them was never seen live -- favourites only or
+        not. With favourites configured the poll asks for the whole of Division
+        I (``groups=50``). Without favourites the featured list is what the
+        board shows anyway, so the core's smaller shared fetch is kept.
         """
-        Fetches the full season schedule for NCAA Men's Basketball.
-        Uses team schedules for favorite teams (Recent/Upcoming modes).
-        Falls back to current date scoreboard if no favorite teams configured.
-        """
+        if not self.favorite_teams:
+            return super()._fetch_todays_games()
+        # ESPN anchors its calendar to Eastern US time.
+        now = datetime.now(pytz.timezone("America/New_York"))
+        today = now.strftime("%Y%m%d")
+        needs_previous_day = getattr(self, "_needs_previous_day", None)
+        dates = (
+            f"{(now - timedelta(days=1)).strftime('%Y%m%d')}-{today}"
+            if needs_previous_day and needs_previous_day(now) else today
+        )
+        try:
+            data = fetch_espn_scoreboard(
+                self.session,
+                ESPN_NCAAMB_SCOREBOARD_URL,
+                params={"dates": dates, "limit": ESPN_MAX_LIMIT, "groups": _DIVISION_I_GROUP},
+                headers=self.headers,
+                timeout=10,
+                logger=self.logger,
+                cache_max_age=1,
+            )
+        except requests.exceptions.RequestException as e:
+            self.logger.error(f"API error fetching today's Division I games: {e}")
+            return None
+        events = data.get("events") if isinstance(data, dict) else None
+        if not isinstance(events, list):
+            events = []  # ESPN can answer "events": null
+        self.logger.info(f"Fetched {len(events)} Division I games for {dates}")
+        return {"events": events}
+
+    def _season_year(self) -> int:
+        """ESPN names a college basketball season by the year it ENDS."""
         now = datetime.now(pytz.utc)
-        # NCAA season typically runs from November to April
-        # ESPN's season parameter uses the year the season ENDS, not starts
-        # If we're in Nov-Dec, we're in a season that ends next year
-        if now.month >= 11:
-            season_year = now.year + 1  # Season ends next year
-        else:
-            season_year = now.year  # Season ends this year
+        return now.year + 1 if now.month >= 11 else now.year
+
+    def _fetch_ncaam_api_data(self, use_cache: bool = True) -> Optional[Dict]:
+        """The NCAA Men's games Recent and Upcoming choose from.
+
+        Favourite teams' full schedules, plus -- unless the board is set to
+        favourites only -- the league scoreboard for the schedule window.
+
+        The scoreboard used to be fetched only when NO favourites were set.
+        With any favourite configured the pool was nothing but that team's
+        schedule, so every "other" game was one of its own: the ranked /
+        other-games selection had nothing to choose from, and with "Favorite
+        teams only" off the board still showed only the favourite (reported
+        2026-12-20). The team schedules stay because ESPN's default college
+        scoreboard lists only featured games, which a small-school favourite
+        may never be.
+        """
+        season_year = self._season_year()
+        favorite_data = (
+            self._fetch_favorite_schedules(season_year, use_cache)
+            if self.favorite_teams else None
+        )
+        if self.favorite_teams and self.show_favorite_teams_only:
+            # Favourites only: the league scoreboard adds nothing, because
+            # Recent and Upcoming drop every non-favourite game (tournament
+            # games come from _fetch_data's own merge). If the favourite
+            # schedules came back empty, None is the better answer: both
+            # modes keep the games they already show, where a league pool
+            # filtered down to nothing would blank the board on a blip.
+            return favorite_data
+
+        league_data = self._fetch_league_window(use_cache)
+        if not favorite_data:
+            return league_data
+        if not league_data or not league_data.get("events"):
+            return favorite_data
+
+        merged = {e.get("id"): e for e in league_data["events"] if e.get("id")}
+        # The favourite's own copy wins: it carries the injected record.
+        merged.update({e.get("id"): e for e in favorite_data["events"] if e.get("id")})
+        self.logger.info(
+            "Choosing from %d games: %d from favourite schedules, %d from the "
+            "league scoreboard", len(merged), len(favorite_data["events"]),
+            len(league_data["events"]),
+        )
+        return {"events": list(merged.values())}
+
+    def _fetch_league_window(self, use_cache: bool = True) -> Optional[Dict]:
+        """The league scoreboard for the Recent/Upcoming schedule window.
+
+        Through core's shared ESPN scoreboard cache, which splits the range
+        into requests ESPN accepts. Five minutes, as the old today-only
+        fallback was, so Recent picks up finals promptly.
+        """
+        datestring, _ = self._schedule_window()
+        try:
+            data = get_espn_scoreboard(
+                self.session, self.sport, self.league, datestring,
+                cache_manager=self.cache_manager,
+                max_age=300 if use_cache else 0,
+                headers=self.headers, timeout=30, logger=self.logger,
+            )
+        except Exception as e:
+            self.logger.error(f"Failed to fetch scoreboard for {datestring}: {e}")
+            return None
+        events = data.get("events") if isinstance(data, dict) else None
+        if not isinstance(events, list):
+            return None
+        self.logger.info(f"Fetched {len(events)} events from scoreboard {datestring}")
+        return {"events": events}
+
+    def _fetch_favorite_schedules(self, season_year: int, use_cache: bool = True) -> Optional[Dict]:
+        """Every favourite team's season schedule, deduplicated by event id."""
+        combined_cache_key = f"{self.sport_key}_favorite_teams_schedule_{season_year}"
         
-        # If favorite teams are configured, use team schedules
-        if self.favorite_teams:
-            combined_cache_key = f"{self.sport_key}_favorite_teams_schedule_{season_year}"
-            
-            # Check combined cache first
-            if use_cache:
-                cached_data = self.cache_manager.get(combined_cache_key)
-                if cached_data:
-                    if isinstance(cached_data, dict) and "events" in cached_data:
-                        self.logger.info(f"Using cached favorite teams schedule for {season_year}")
-                        return cached_data
-                    elif isinstance(cached_data, list):
-                        self.logger.info(f"Using cached favorite teams schedule (legacy format) for {season_year}")
-                        return {"events": cached_data}
-            
-            # Fetch each favorite team's schedule
-            all_events = {}
-            team_ids_found = {}
-            
-            for team_abbr in self.favorite_teams:
-                team_id = self._get_team_id(team_abbr)
-                if team_id:
-                    team_ids_found[team_abbr] = team_id
-                    team_data = self._fetch_team_schedule(team_id, season_year, use_cache=use_cache)
-                    if team_data and "events" in team_data:
-                        # Deduplicate by event ID
-                        for event in team_data["events"]:
-                            event_id = event.get("id")
-                            if event_id:
-                                all_events[event_id] = event
-            
-            if all_events:
-                combined_data = {"events": list(all_events.values())}
-                # Cache combined result
-                self.cache_manager.set(combined_cache_key, combined_data)
-                self.logger.info(
-                    f"Fetched {len(combined_data['events'])} unique events from {len(team_ids_found)} favorite teams"
-                )
-                return combined_data
-            else:
-                self.logger.warning("No events found from favorite teams' schedules")
-                # Fall through to fallback
-        
-        # Fallback: Use current date scoreboard (no dates parameter)
-        # This works when no favorite teams are configured or team schedules fail
-        cache_key = f"{self.sport_key}_scoreboard_current"
-        
+        # Check combined cache first
         if use_cache:
-            cached_data = self.cache_manager.get(cache_key, max_age=300)  # 5 minute cache for live data
+            cached_data = self.cache_manager.get(combined_cache_key)
             if cached_data:
                 if isinstance(cached_data, dict) and "events" in cached_data:
-                    self.logger.debug("Using cached current scoreboard")
+                    self.logger.info(f"Using cached favorite teams schedule for {season_year}")
                     return cached_data
+                elif isinstance(cached_data, list):
+                    self.logger.info(f"Using cached favorite teams schedule (legacy format) for {season_year}")
+                    return {"events": cached_data}
         
-        try:
-            # Use no dates parameter to get current/today's games
-            response = self.session.get(
-                ESPN_NCAAMB_SCOREBOARD_URL,
-                params={"limit": 1000},  # No dates parameter
-                headers=self.headers,
-                timeout=30,
+        # Fetch each favorite team's schedule
+        all_events = {}
+        team_ids_found = {}
+        
+        for team_abbr in self.favorite_teams:
+            team_id = self._get_team_id(team_abbr)
+            if team_id:
+                team_ids_found[team_abbr] = team_id
+                team_data = self._fetch_team_schedule(team_id, season_year, use_cache=use_cache)
+                if team_data and "events" in team_data:
+                    # Deduplicate by event ID
+                    for event in team_data["events"]:
+                        event_id = event.get("id")
+                        if event_id:
+                            all_events[event_id] = event
+        
+        if all_events:
+            combined_data = {"events": list(all_events.values())}
+            # Cache combined result
+            self.cache_manager.set(combined_cache_key, combined_data)
+            self.logger.info(
+                f"Fetched {len(combined_data['events'])} unique events from {len(team_ids_found)} favorite teams"
             )
-            response.raise_for_status()
-            data = response.json()
-            
-            # Cache with short TTL (live data changes frequently)
-            self.cache_manager.set(cache_key, data)
-            self.logger.info(f"Fetched {len(data.get('events', []))} events from current scoreboard")
-            return data
-        except Exception as e:
-            self.logger.error(f"Failed to fetch current scoreboard: {e}")
-            return None
+            return combined_data
+        else:
+            self.logger.warning("No events found from favorite teams' schedules")
+        return None
 
     def _fetch_data(self) -> Optional[Dict]:
         """Fetch data using shared data mechanism or direct fetch for live."""
