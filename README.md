@@ -235,6 +235,7 @@ outside this monorepo, so review their source before installing.
 | NASCAR Race Leaderboard | [@crazzybrad](https://github.com/crazzybrad) | [LEDMATRIX-NASCAR-PLUGIN](https://github.com/crazzybrad/LEDMATRIX-NASCAR-PLUGIN) — live NASCAR lap status, favourite-driver position and rotating leaderboard pages |
 | Home Assistant | [@airbornetrooper82573](https://github.com/airbornetrooper82573) | [LEDMatrix-Home-Assistant](https://github.com/airbornetrooper82573/LEDMatrix-Home-Assistant) — Home Assistant entities, calendars and priority alerts, with guided setup and entity discovery |
 | Plex Showtime | [@airbornetrooper82573](https://github.com/airbornetrooper82573) | [LEDMatrix-Plex-Showtime](https://github.com/airbornetrooper82573/LEDMatrix-Plex-Showtime) — Plex Now Playing, Recently Added and Recently Played with scrolling titles and artwork |
+| Glooko | [@jakejayeden](https://github.com/jakejayeden) | [ledmatrix-glooko](https://github.com/jakejayeden/ledmatrix-glooko) — latest glucose, trend, insulin on board and Omnipod 5 mode from Glooko with a glucose graph; informational only, needs a Glooko login |
 
 
 Want to see your plugin here? Check out [3rd Party Plugin Development](#3rd-party-plugin-development) below or submit a plugin via [Discord](https://discord.gg/RdrC37rEag).
