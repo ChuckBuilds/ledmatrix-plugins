@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-20",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -104,12 +104,11 @@
       "plugin_path": "plugins/basketball-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-20",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.53.2",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.53.3",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "calendar",

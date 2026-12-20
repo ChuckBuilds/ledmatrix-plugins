@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.53.3] - 2026-12-20
+
+### Fixed
+- NCAA Men's and Women's Recent/Upcoming showed only the favorite team's games
+  whenever a favorite was set, even with "Show favorite teams only" off: the
+  game pool came only from the favorites' schedules, so there were no other
+  games to fill the other-games slots. The league scoreboard for the schedule
+  window is now added, so other ranked matchups show alongside the favorite.
+  Favorites-only behavior is unchanged.
+- NCAA Men's and Women's Live mode read ESPN's default college scoreboard,
+  which lists only the day's featured games (5 of 37 men's games on
+  2026-12-20), so a favorite outside them was never shown live. With
+  favorites set, the live poll now asks for all of Division I.
+- With no favorites, NCAA Upcoming now covers the schedule window rather than
+  only today's games.
+
 ## [1.53.2] - 2026-12-04
 
 ### Changed

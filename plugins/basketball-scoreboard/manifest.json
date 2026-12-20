@@ -1,7 +1,7 @@
 {
   "id": "basketball-scoreboard",
   "name": "Basketball Scoreboard",
-  "version": "1.53.2",
+  "version": "1.53.3",
   "update_interval": 60,
   "description": "Live, recent, and upcoming basketball games across NBA, NCAA Men's, NCAA Women's, and WNBA with real-time scores, schedules, and March Madness tournament support",
   "author": "ChuckBuilds",
@@ -19,6 +19,12 @@
   "branch": "main",
   "plugin_path": "plugins/basketball-scoreboard",
   "versions": [
+    {
+      "version": "1.53.3",
+      "released": "2026-12-20",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "NCAA Men's and Women's: with a favorite team set and 'Show favorite teams only' off, Recent and Upcoming now add other (ranked) games from the league scoreboard instead of showing only the favorite's games. Live mode now sees every Division I game when favorites are set, so a favorite outside ESPN's featured games shows live."
+    },
     {
       "version": "1.53.2",
       "released": "2026-12-04",
