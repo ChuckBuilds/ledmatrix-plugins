@@ -52,7 +52,7 @@ FAV_GAME = {"id": "1", "shortName": "TTU @ DUKE"}
 RANKED_GAME = {"id": "2", "shortName": "CONN VS UVA"}
 
 
-def make_stub(module, base_name, api_name, favorites, favorites_only):
+def make_stub(module, base_name, api_name, favorites, favorites_only, fav_events=True):
     base = getattr(module, base_name)
 
     class Stub:
@@ -69,7 +69,7 @@ def make_stub(module, base_name, api_name, favorites, favorites_only):
             self.league_window_asked = 0
 
         def _fetch_favorite_schedules(self, season_year, use_cache=True):
-            return {"events": [dict(FAV_GAME)]}
+            return {"events": [dict(FAV_GAME)]} if fav_events else None
 
         def _fetch_league_window(self, use_cache=True):
             self.league_window_asked += 1
@@ -96,6 +96,19 @@ for module, base_name, api_name, label in (
     check(f"{label}: favourites-only on -> favourites' schedules alone, no league fetch",
           ids == ["1"] and stub.league_window_asked == 0,
           f"ids={ids}, league fetches={stub.league_window_asked}")
+
+    stub = make_stub(module, base_name, api_name, ["DUKE"], favorites_only=True,
+                     fav_events=False)
+    data = stub._fetch_api()
+    check(f"{label}: favourites-only, favourite schedules empty -> None, no league fetch",
+          data is None and stub.league_window_asked == 0,
+          f"data={data}, league fetches={stub.league_window_asked}")
+
+    stub = make_stub(module, base_name, api_name, ["DUKE"], favorites_only=False,
+                     fav_events=False)
+    ids = sorted(e["id"] for e in stub._fetch_api()["events"])
+    check(f"{label}: favourites-only off, favourite schedules empty -> league window",
+          ids == ["1", "2"], f"ids={ids}")
 
     stub = make_stub(module, base_name, api_name, [], favorites_only=False)
     ids = sorted(e["id"] for e in stub._fetch_api()["events"])

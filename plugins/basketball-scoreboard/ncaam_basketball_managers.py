@@ -215,7 +215,13 @@ class BaseNCAAMBasketballManager(Basketball):
             self._fetch_favorite_schedules(season_year, use_cache)
             if self.favorite_teams else None
         )
-        if favorite_data and self.show_favorite_teams_only:
+        if self.favorite_teams and self.show_favorite_teams_only:
+            # Favourites only: the league scoreboard adds nothing, because
+            # Recent and Upcoming drop every non-favourite game (tournament
+            # games come from _fetch_data's own merge). If the favourite
+            # schedules came back empty, None is the better answer: both
+            # modes keep the games they already show, where a league pool
+            # filtered down to nothing would blank the board on a blip.
             return favorite_data
 
         league_data = self._fetch_league_window(use_cache)
