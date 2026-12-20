@@ -108,7 +108,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.53.3",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "1b37f36328d2f98a401f1eb68c4d6dec496cfa60"
     },
     {
       "id": "calendar",
@@ -1565,8 +1566,7 @@
       "last_updated": "2026-10-24",
       "verified": false,
       "screenshot": "",
-      "latest_version": "0.3.5",
-      "ledmatrix_min_version": "3.8.0"
+      "latest_version": "0.3.5"
     },
     {
       "id": "moonraker-klipper",
