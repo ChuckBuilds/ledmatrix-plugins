@@ -1545,6 +1545,31 @@
       "ledmatrix_min_version": "2.0.0"
     },
     {
+      "id": "glooko",
+      "name": "Glooko",
+      "description": "Latest glucose reading, trend arrow, reading age, insulin on board and Omnipod 5 pump mode from a Glooko account, with a 3-24 hour glucose graph. Informational only: Glooko data can be delayed, so do not use it for dosing or alarms. By jakejayeden.",
+      "author": "jakejayeden",
+      "category": "health",
+      "tags": [
+        "glooko",
+        "cgm",
+        "glucose",
+        "omnipod",
+        "diabetes",
+        "health"
+      ],
+      "repo": "https://github.com/jakejayeden/ledmatrix-glooko",
+      "branch": "main",
+      "plugin_path": "",
+      "stars": 0,
+      "downloads": 0,
+      "last_updated": "2026-10-24",
+      "verified": false,
+      "screenshot": "",
+      "latest_version": "0.3.5",
+      "ledmatrix_min_version": "3.8.0"
+    },
+    {
       "id": "moonraker-klipper",
       "name": "Moonraker-Klipper",
       "description": "Cycle through Klipper printers with live Moonraker thumbnails on wide RGB LED matrices.",
