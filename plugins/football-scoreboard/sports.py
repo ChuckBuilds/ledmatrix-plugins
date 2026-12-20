@@ -1136,6 +1136,11 @@ class SportsCore(SportsCardOptionsMixin, SportsGameRulesMixin, SportsFetchMixin,
         The download itself is handed to _LogoFetcher rather than run here --
         see that class for why this must not block.
         """
+        # Never let a logo request cost the game: this runs inside game-detail
+        # extraction, where an exception drops the game from the board.
+        sport_key = getattr(self, "sport_key", None)
+        if not sport_key:
+            return
         for side in ("home", "away"):
             abbr = details.get("%s_abbr" % side)
             logo_path = details.get("%s_logo_path" % side)
@@ -1146,14 +1151,17 @@ class SportsCore(SportsCardOptionsMixin, SportsGameRulesMixin, SportsFetchMixin,
                     continue
             except OSError:
                 continue
-            _LogoFetcher.request(
-                self.sport_key,
-                details.get("%s_id" % side),
-                abbr,
-                logo_path,
-                details.get("%s_logo_url" % side),
-                self.logger,
-            )
+            try:
+                _LogoFetcher.request(
+                    sport_key,
+                    details.get("%s_id" % side),
+                    abbr,
+                    logo_path,
+                    details.get("%s_logo_url" % side),
+                    self.logger,
+                )
+            except Exception:  # noqa: BLE001 - see above
+                self.logger.debug("Could not queue a logo fetch for %s", abbr, exc_info=True)
 
     @abstractmethod
     def _extract_game_details(self, game_event: dict) -> dict | None:

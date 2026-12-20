@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.51.1] - 2026-12-20
+
+### Fixed
+- A team with no logo file no longer replaces its scroll/Vegas card with one
+  line of text ("AWAY@HOME" or "Logo Error"): the card draws as usual, score
+  and clock included, with the team's abbreviation where its logo would be
+  (ChuckBuilds/LEDMatrix#808).
+
 ## [2.51.0] - 2026-12-04
 
 ### Fixed

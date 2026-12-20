@@ -394,8 +394,10 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
             home_logo = self._load_and_resize_logo(league, game.get('home_abbr', ''))
             away_logo = self._load_and_resize_logo(league, game.get('away_abbr', ''))
 
-            if not home_logo or not away_logo:
-                return self._render_error_card("Logo Error")
+            if not home_logo:
+                home_logo = self._missing_logo(game.get('home_abbr', ''))
+            if not away_logo:
+                away_logo = self._missing_logo(game.get('away_abbr', ''))
 
             center_y = self.display_height // 2
 
@@ -565,8 +567,10 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
             home_logo = self._load_and_resize_logo(league, game.get('home_abbr', ''))
             away_logo = self._load_and_resize_logo(league, game.get('away_abbr', ''))
 
-            if not home_logo or not away_logo:
-                return self._render_error_card("Logo Error")
+            if not home_logo:
+                home_logo = self._missing_logo(game.get('home_abbr', ''))
+            if not away_logo:
+                away_logo = self._missing_logo(game.get('away_abbr', ''))
 
             center_y = self.display_height // 2
 
@@ -848,8 +852,10 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
             home_logo = self._load_and_resize_logo(league, game.get('home_abbr', ''))
             away_logo = self._load_and_resize_logo(league, game.get('away_abbr', ''))
 
-            if not home_logo or not away_logo:
-                return self._render_error_card("Logo Error")
+            if not home_logo:
+                home_logo = self._missing_logo(game.get('home_abbr', ''))
+            if not away_logo:
+                away_logo = self._missing_logo(game.get('away_abbr', ''))
 
             center_y = self.display_height // 2
 
@@ -1169,6 +1175,29 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
 
         except Exception:
             self.logger.exception("Error drawing odds")
+
+    def _missing_logo(self, abbr: str) -> Image.Image:
+        """Stand-in for a team logo that is not on disk: the abbreviation.
+
+        A missing badge used to replace the whole card with one line of text
+        ("AWAY@HOME" or "Logo Error"), hiding the score, clock and status with
+        it (LEDMatrix #808) -- and the scroll and Vegas cards never fetch a
+        logo themselves, so on a board that only scrolls, a team without a
+        shipped logo never showed a real card. The card now draws as usual
+        with the abbreviation in the logo's place. Drawn in memory only and cropped to the text, so the
+        card's own centring places it; the background fetch writes the real
+        logo (or core's placeholder) and the next draw picks that up.
+        """
+        text = abbr or "?"
+        font = self.fonts["team"]
+        probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+        left, top, right, bottom = probe.textbbox((0, 0), text, font=font)
+        # One pixel each side for the outline.
+        img = Image.new("RGBA", (max(1, right - left + 2), max(1, bottom - top + 2)), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(img)
+        draw.fontmode = "1"  # Pixel fonts on an LED panel: 1-bit text so every lit pixel is fully lit (no AA fringe).
+        self._draw_text_with_outline(draw, text, (1 - left, 1 - top), font)
+        return img
 
     def _render_error_card(self, message: str) -> Image.Image:
         """Render an error message card."""

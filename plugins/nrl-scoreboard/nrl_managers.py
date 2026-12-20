@@ -203,6 +203,7 @@ class BaseNrlManager(SportsCore):
             return None
 
         try:
+            self._ensure_team_logos(details)
             # Format period/half for NRL
             period = status.get("period", 0)
             period_text = ""

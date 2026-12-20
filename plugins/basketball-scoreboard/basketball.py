@@ -106,6 +106,7 @@ class Basketball(SportsCore):
         if details is None or home_team is None or away_team is None or status is None:
             return
         try:
+            self._ensure_team_logos(details)
             # Format period/quarter for basketball
             period = status.get("period", 0)
             period_text = ""
