@@ -1,7 +1,7 @@
 {
   "id": "football-scoreboard",
   "name": "Football Scoreboard",
-  "version": "3.29.3",
+  "version": "3.29.4",
   "update_interval": 60,
   "author": "ChuckBuilds",
   "class_name": "FootballScoreboardPlugin",
@@ -25,6 +25,12 @@
     "ncaa_fb_live"
   ],
   "versions": [
+    {
+      "version": "3.29.4",
+      "released": "2026-12-21",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "The live scorebug now honours the Down & Distance, Possession and Timeouts position offsets (customization.layout.down_distance / possession / timeouts). They were always in the settings but did nothing. Each adds to the current position, so a display with these at 0 (the default) is unchanged, and Down & Distance still moves with the status line. If you set one of these before and it seemed to do nothing, it now applies."
+    },
     {
       "version": "3.29.3",
       "released": "2026-12-20",

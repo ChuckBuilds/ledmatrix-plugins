@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.29.4] - 2026-12-21
+
+### Fixed
+- The live scorebug now honours the Down & Distance, Possession and Timeouts
+  position offsets (`customization.layout.down_distance` / `possession` /
+  `timeouts`). They were always in the settings but did nothing. Each adds to
+  the current position, so a display with these at 0 (the default) is
+  unchanged, and Down & Distance still moves with the status line.
+  If you set one of these before and it seemed to do nothing, it now applies.
+
 ## [3.29.3] - 2026-12-20
 
 ### Fixed

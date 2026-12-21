@@ -325,8 +325,14 @@ class FootballLive(Football, SportsLive):
                     self.fonts['detail'], display_width - 10)
 
                 dd_width = draw_overlay.textlength(down_distance, font=self.fonts['detail'])
-                dd_x = (display_width - dd_width) // 2 + self._get_layout_offset('status_text', 'x_offset')
-                dd_y = (display_height)- 7 + self._get_layout_offset('status_text', 'y_offset') # Top of D&D text
+                # Follows the status line's offsets, as it always has (moving
+                # the status line moves this too); its own offsets add on top.
+                dd_x = ((display_width - dd_width) // 2
+                        + self._get_layout_offset('status_text', 'x_offset')
+                        + self._get_layout_offset('down_distance', 'x_offset'))
+                dd_y = ((display_height) - 7
+                        + self._get_layout_offset('status_text', 'y_offset')
+                        + self._get_layout_offset('down_distance', 'y_offset'))  # Top of D&D text
                 down_color = (200, 200, 0) if not game.get("is_redzone", False) else (255,0,0) # Yellowish text
                 self._draw_text_with_outline(draw_overlay, down_distance, (dd_x, dd_y), self.fonts['detail'], fill=down_color)
 
@@ -337,25 +343,34 @@ class FootballLive(Football, SportsLive):
                     dd_x, dd_width, 6, dd_y, corner_left, corner_right,
                     game.get("possession_indicator"))
                 if icon_box:
+                    # Still placed beside the down & distance text; its own
+                    # offsets add on top of where that puts it.
+                    pdx = self._get_layout_offset('possession', 'x_offset')
+                    pdy = self._get_layout_offset('possession', 'y_offset')
+                    if pdx or pdy:
+                        x0, y0, x1, y1 = icon_box
+                        icon_box = (x0 + pdx, y0 + pdy, x1 + pdx, y1 + pdy)
                     draw_possession_football(draw_overlay, icon_box)
 
             # Timeouts (Bottom corners) - 3 small bars per team
             timeout_bar_width = 4
             timeout_bar_height = 2
             timeout_spacing = 1
-            timeout_y = display_height - timeout_bar_height - 1 # Bottom edge
+            timeout_y = (display_height - timeout_bar_height - 1
+                         + self._get_layout_offset('timeouts', 'y_offset'))  # Bottom edge
+            timeout_dx = self._get_layout_offset('timeouts', 'x_offset')
 
             # Away Timeouts (Bottom Left)
             away_timeouts_remaining = game.get("away_timeouts", 0)
             for i in range(3):
-                to_x = 2 + i * (timeout_bar_width + timeout_spacing)
+                to_x = 2 + i * (timeout_bar_width + timeout_spacing) + timeout_dx
                 color = (255, 255, 255) if i < away_timeouts_remaining else (80, 80, 80) # White if available, gray if used
                 draw_overlay.rectangle([to_x, timeout_y, to_x + timeout_bar_width, timeout_y + timeout_bar_height], fill=color, outline=(0,0,0))
 
              # Home Timeouts (Bottom Right)
             home_timeouts_remaining = game.get("home_timeouts", 0)
             for i in range(3):
-                to_x = display_width - 2 - timeout_bar_width - (2-i) * (timeout_bar_width + timeout_spacing)
+                to_x = display_width - 2 - timeout_bar_width - (2-i) * (timeout_bar_width + timeout_spacing) + timeout_dx
                 color = (255, 255, 255) if i < home_timeouts_remaining else (80, 80, 80) # White if available, gray if used
                 draw_overlay.rectangle([to_x, timeout_y, to_x + timeout_bar_width, timeout_y + timeout_bar_height], fill=color, outline=(0,0,0))
 
