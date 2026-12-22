@@ -805,6 +805,9 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
             centre_reserve = draw.textlength("12:00 PM", font=time_font)
             side_budget = max(0.0, (width - centre_reserve) / 2)
 
+            odds_dx = self._layout_offset('odds', 'x_offset')
+            odds_dy = self._layout_offset('odds', 'y_offset')
+
             if favored_spread is not None:
                 spread_text = str(favored_spread)
                 spread_width = int(draw.textlength(spread_text, font=font))
@@ -814,7 +817,8 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
                         spread_x = width - spread_width - 1
                     else:
                         spread_x = 0
-                    self._draw_text_with_outline(draw, spread_text, (spread_x, 0), font, fill=self._odds_color())
+                    self._draw_text_with_outline(draw, spread_text, (spread_x + odds_dx, odds_dy), font,
+                                                 fill=self._odds_color())
 
             over_under = odds.get("over_under")
             if over_under is not None and isinstance(over_under, (int, float)):
@@ -830,7 +834,8 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
                     ou_x = width - ou_width
                 else:
                     ou_x = (width - ou_width) // 2
-                self._draw_text_with_outline(draw, ou_text, (ou_x, 0), font, fill=self._odds_color())
+                self._draw_text_with_outline(draw, ou_text, (ou_x + odds_dx, odds_dy), font,
+                                             fill=self._odds_color())
 
         except Exception as e:
             self.logger.warning(f"Error drawing odds: {e} | odds={repr(odds)[:120]}")

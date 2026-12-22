@@ -966,7 +966,10 @@ class SportsCore(SportsCardOptionsMixin, SportsGameRulesMixin, SportsFetchMixin,
             if not placements:
                 return
 
-            odds_y = 0
+            # Added to the default spot, so 0 draws exactly where it always did.
+            odds_dx = self._get_layout_offset('odds', 'x_offset')
+            placements = [(text, x + odds_dx, w) for text, x, w in placements]
+            odds_y = self._get_layout_offset('odds', 'y_offset')
             if top_span and any(
                 x < top_span[1] + 1 and x + w > top_span[0] - 1
                 for _text, x, w in placements

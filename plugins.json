@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-22",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -417,13 +417,12 @@
       "plugin_path": "plugins/hockey-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.55.5",
+      "latest_version": "1.55.6",
       "icon": "fas fa-hockey-puck",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "lacrosse-scoreboard",
@@ -443,13 +442,12 @@
       "plugin_path": "plugins/lacrosse-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.45.6",
+      "latest_version": "1.45.7",
       "icon": "fas fa-baseball-ball",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "birdnet-go",
@@ -879,12 +877,11 @@
       "plugin_path": "plugins/soccer-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.51.1",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "latest_version": "2.51.2",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "static-image",
@@ -1044,7 +1041,8 @@
       "screenshot": "",
       "latest_version": "1.27.6",
       "icon": "fas fa-fist-raised",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "2af325579fdf319deb7028dd724fba2bf47ef686"
     },
     {
       "id": "weather",
@@ -1198,10 +1196,9 @@
       "downloads": 0,
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.44.6",
-      "last_updated": "2026-12-20",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "latest_version": "1.44.7",
+      "last_updated": "2026-12-22",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "tidbyt-baseball-scoreboard",
@@ -1244,12 +1241,11 @@
       "plugin_path": "plugins/nrl-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.43.6",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "latest_version": "1.43.7",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "jellyfin-now-playing",
