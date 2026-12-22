@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-22",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -1593,10 +1593,10 @@
       "plugin_path": "",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-18",
+      "last_updated": "2026-12-21",
       "verified": false,
       "screenshot": "",
-      "latest_version": "1.4.0",
+      "latest_version": "1.4.1",
       "ledmatrix_min_version": "3.8.0"
     },
     {
