@@ -806,20 +806,54 @@ class SportsCore(SportsCardOptionsMixin, SportsGameRulesMixin, SportsFetchMixin,
         Only meaningful when _draw_upcoming_center_switch returned False ("vs"
         or "none"), where it moves the time -- or the date, with
         swap_date_time -- to the top slot. Mirrors that helper's font and
-        centring (this plugin passes date_element/time_element='status') so
-        the odds collision check measures what is on the panel.
+        centring (this plugin passes date_element/time_element as the
+        upcoming_date/upcoming_time composites) so the odds collision check
+        measures what is on the panel.
         """
         date_text, time_text = self._upcoming_date_and_time_text(
             game_date, game_time, game)
-        text = date_text if self._card_option("swap_date_time", False) else time_text
+        swapped = self._card_option("swap_date_time", False)
+        text = date_text if swapped else time_text
         if not text:
             return None
         font = self._scorebug_font(draw, text, width)
         text_width = draw.textlength(text, font=font)
-        left = (width - text_width) // 2 + self._get_layout_offset("status", "x_offset")
+        element = "upcoming_date" if swapped else "upcoming_time"
+        left = (width - text_width) // 2 + self._get_layout_offset(element, "x_offset")
         return (left, left + text_width)
 
+    def _ranking_offset(self, text: str, axis: str) -> int:
+        """customization.layout.ranking.<axis> for a "#N" ranking, else 0.
+
+        Rankings share the records slot -- the scorebug draws a team's
+        ranking where its record would go, at the records offsets -- so the
+        ranking offsets the schema has always offered add on top of those
+        for ranking text only. Seeds "(3)" and records "28-4" are unaffected.
+        At 0 (the default) nothing moves.
+        """
+        if not text or not str(text).startswith("#"):
+            return 0
+        return self._get_layout_offset('ranking', axis)
+
+    #: The upcoming scorebug's date and time have always been positioned by
+    #: the status line's offsets (the shared helper takes one element name
+    #: per row, and this plugin passed 'status' for both), so the date and
+    #: time offsets the schema offers moved nothing there. Each composite is
+    #: the sum of its parts: status first, as before, plus the row's own.
+    #: In the stacked "date_time" centre the second row follows the first
+    #: (sports_shared's long-standing rule), so only its x applies there.
+    _LAYOUT_COMPOSITES: ClassVar[Dict[str, Tuple[str, ...]]] = {
+        "upcoming_date": ("status", "date"),
+        "upcoming_time": ("status", "time"),
+    }
+
     def _get_layout_offset(self, element: str, axis: str, default: int = 0) -> int:
+        parts = self._LAYOUT_COMPOSITES.get(element)
+        if parts:
+            return sum(self._get_element_layout_offset(part, axis, 0) for part in parts)
+        return self._get_element_layout_offset(element, axis, default)
+
+    def _get_element_layout_offset(self, element: str, axis: str, default: int = 0) -> int:
         """
         Get layout offset for a specific element and axis.
 
@@ -1629,7 +1663,7 @@ class SportsUpcoming(SportsUpcomingFavoritesMixin, SportsCore):
             if not self._draw_upcoming_center_switch(
                     draw_overlay, game, center_y, game_date, game_time,
                     display_width=display_width, display_height=display_height,
-                    date_element='status', time_element='status',
+                    date_element='upcoming_date', time_element='upcoming_time',
                     second_row_y_offset=False):
                 top_span = self._upcoming_top_row_span(
                     draw_overlay, game, game_date, game_time, display_width)
@@ -1687,7 +1721,8 @@ class SportsUpcoming(SportsUpcomingFavoritesMixin, SportsCore):
                     self._draw_text_with_outline(
                         draw_overlay,
                         away_text,
-                        (away_record_x, record_y),
+                        (away_record_x + self._ranking_offset(away_text, 'x_offset'),
+                         record_y + self._ranking_offset(away_text, 'y_offset')),
                         record_font,
                     )
 
@@ -1705,7 +1740,8 @@ class SportsUpcoming(SportsUpcomingFavoritesMixin, SportsCore):
                     self._draw_text_with_outline(
                         draw_overlay,
                         home_text,
-                        (home_record_x, record_y),
+                        (home_record_x + self._ranking_offset(home_text, 'x_offset'),
+                         record_y + self._ranking_offset(home_text, 'y_offset')),
                         record_font,
                     )
 
@@ -2223,7 +2259,8 @@ class SportsRecent(SportsRecentFavoritesMixin, SportsRecentSharedMixin, SportsCo
                     self._draw_text_with_outline(
                         draw_overlay,
                         away_text,
-                        (away_record_x, record_y),
+                        (away_record_x + self._ranking_offset(away_text, 'x_offset'),
+                         record_y + self._ranking_offset(away_text, 'y_offset')),
                         record_font,
                     )
 
@@ -2241,7 +2278,8 @@ class SportsRecent(SportsRecentFavoritesMixin, SportsRecentSharedMixin, SportsCo
                     self._draw_text_with_outline(
                         draw_overlay,
                         home_text,
-                        (home_record_x, record_y),
+                        (home_record_x + self._ranking_offset(home_text, 'x_offset'),
+                         record_y + self._ranking_offset(home_text, 'y_offset')),
                         record_font,
                     )
 
