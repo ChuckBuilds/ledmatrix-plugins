@@ -1,7 +1,7 @@
 {
   "id": "ufc-scoreboard",
   "name": "UFC Scoreboard",
-  "version": "1.27.5",
+  "version": "1.27.6",
   "author": "LegoGuy1000",
   "contributors": [
     {
@@ -32,6 +32,12 @@
   "default_duration": 15,
   "config_schema": "config_schema.json",
   "versions": [
+    {
+      "version": "1.27.6",
+      "released": "2026-12-21",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "The full-screen scorebug now honours the Records and Weight Class position offsets (customization.layout.records and fight_class), as the scroll card always has. Each adds to the current position, so at 0 (the default) nothing moves. If you set them before and they seemed to do nothing on the full-screen view, they now apply."
+    },
     {
       "version": "1.27.5",
       "released": "2026-12-04",

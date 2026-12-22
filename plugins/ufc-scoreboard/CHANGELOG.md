@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.27.6] - 2026-12-21
+
+### Fixed
+- The full-screen scorebug now honours the Records and Weight Class position
+  offsets (customization.layout.records and fight_class), as the scroll card
+  always has. Each adds to the current position, so at 0 (the default)
+  nothing moves. If you set them before and they seemed to do nothing on the
+  full-screen view, they now apply.
+
 ## [1.27.5] - 2026-12-04
 
 ### Changed

@@ -81,7 +81,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.66.7",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "291359682082a9f7696ea6b9de1c0662c35492ec"
     },
     {
       "id": "basketball-scoreboard",
@@ -107,7 +108,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.53.5",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "291359682082a9f7696ea6b9de1c0662c35492ec"
     },
     {
       "id": "calendar",
@@ -1037,13 +1039,12 @@
       "plugin_path": "plugins/ufc-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-21",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.27.5",
+      "latest_version": "1.27.6",
       "icon": "fas fa-fist-raised",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "weather",
