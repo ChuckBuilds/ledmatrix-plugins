@@ -189,12 +189,12 @@ class BasketballLive(Basketball, SportsLive):
             center_y = display_height // 2
 
             # Draw logos
-            home_x = display_width - home_logo.width + 10
-            home_y = center_y - (home_logo.height // 2)
+            home_x = display_width - home_logo.width + 10 + self._get_layout_offset('home_logo', 'x_offset')
+            home_y = center_y - (home_logo.height // 2) + self._get_layout_offset('home_logo', 'y_offset')
             main_img.paste(home_logo, (home_x, home_y), home_logo)
 
-            away_x = -10
-            away_y = center_y - (away_logo.height // 2)
+            away_x = -10 + self._get_layout_offset('away_logo', 'x_offset')
+            away_y = center_y - (away_logo.height // 2) + self._get_layout_offset('away_logo', 'y_offset')
             main_img.paste(away_logo, (away_x, away_y), away_logo)
 
             # Period/Quarter and Clock (Top center)
@@ -213,8 +213,8 @@ class BasketballLive(Basketball, SportsLive):
                     period_clock_text = candidate
 
             status_width = draw_overlay.textlength(period_clock_text, font=self.fonts['time'])
-            status_x = (display_width - status_width) // 2
-            status_y = 1
+            status_x = (display_width - status_width) // 2 + self._get_layout_offset('status', 'x_offset')
+            status_y = 1 + self._get_layout_offset('status', 'y_offset')
             self._draw_text_with_outline(draw_overlay, period_clock_text, (status_x, status_y), self.fonts['time'])
             top_span = (status_x, status_x + status_width)
 
@@ -281,8 +281,8 @@ class BasketballLive(Basketball, SportsLive):
             away_score = format_score(game.get("away_score", "0"))
             score_text = f"{away_score}-{home_score}"
             score_width = draw_overlay.textlength(score_text, font=self.fonts['score'])
-            score_x = (display_width - score_width) // 2
-            score_y = (display_height // 2) - 3
+            score_x = (display_width - score_width) // 2 + self._get_layout_offset('score', 'x_offset')
+            score_y = (display_height // 2) - 3 + self._get_layout_offset('score', 'y_offset')
             self._draw_text_with_outline(draw_overlay, score_text, (score_x, score_y), self.fonts['score'])
 
             # Draw odds if available
@@ -303,7 +303,7 @@ class BasketballLive(Basketball, SportsLive):
 
                 record_bbox = draw_overlay.textbbox((0, 0), "0-0", font=record_font)
                 record_height = record_bbox[3] - record_bbox[1]
-                record_y = display_height - record_height - 1
+                record_y = display_height - record_height - 1 + self._get_layout_offset('record', 'y_offset')
                 self.logger.debug(f"Record positioning: height={record_height}, record_y={record_y}, display_height={display_height}")
 
                 # Display away team info
@@ -329,9 +329,13 @@ class BasketballLive(Basketball, SportsLive):
                         away_text = ''
 
                     if away_text:
-                        away_record_x = 3
+                        away_record_x = 3 + self._get_layout_offset('record', 'away_x_offset')
                         self.logger.debug(f"Drawing away ranking '{away_text}' at ({away_record_x}, {record_y})")
-                        self._draw_text_with_outline(draw_overlay, away_text, (away_record_x, record_y), record_font)
+                        self._draw_text_with_outline(
+                            draw_overlay, away_text,
+                            (away_record_x + self._ranking_offset(away_text, 'x_offset'),
+                             record_y + self._ranking_offset(away_text, 'y_offset')),
+                            record_font)
 
                 # Display home team info
                 if home_abbr:
@@ -358,9 +362,13 @@ class BasketballLive(Basketball, SportsLive):
                     if home_text:
                         home_record_bbox = draw_overlay.textbbox((0, 0), home_text, font=record_font)
                         home_record_width = home_record_bbox[2] - home_record_bbox[0]
-                        home_record_x = display_width - home_record_width - 3
+                        home_record_x = display_width - home_record_width - 3 + self._get_layout_offset('record', 'home_x_offset')
                         self.logger.debug(f"Drawing home ranking '{home_text}' at ({home_record_x}, {record_y})")
-                        self._draw_text_with_outline(draw_overlay, home_text, (home_record_x, record_y), record_font)
+                        self._draw_text_with_outline(
+                            draw_overlay, home_text,
+                            (home_record_x + self._ranking_offset(home_text, 'x_offset'),
+                             record_y + self._ranking_offset(home_text, 'y_offset')),
+                            record_font)
 
             # Composite the text overlay onto the main image
             main_img = Image.alpha_composite(main_img, overlay)

@@ -11,6 +11,9 @@
   nothing moves, and nudging the status line still carries the date and
   time. If you set them before and they seemed to do nothing, they now
   apply.
+- The live scorebug now honours the position offsets too (logos, score,
+  status line, records and rankings); it ignored all of them before, so any
+  you set for the other screens now move the live game as well.
 
 ## [1.53.4] - 2026-12-20
 
