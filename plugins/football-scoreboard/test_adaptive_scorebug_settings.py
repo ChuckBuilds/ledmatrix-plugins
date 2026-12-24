@@ -130,6 +130,8 @@ def main():
         display_manager=_DM(), display_width=WIDTH, display_height=HEIGHT,
         logger=plugin.logger, _team_rankings_cache={},
     )
+    stub._mode_customization = types.MethodType(
+        sports.SportsCore._mode_customization, stub)
     drew = sports.SportsCore._adaptive_scorebug(stub, _game(odds=ODDS), "upcoming")
     check("the adaptive scorebug rendered", drew is True)
     renderer = getattr(stub, "_adaptive_renderer", None)

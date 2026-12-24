@@ -91,7 +91,7 @@ def main():
     fb.draw_possession_football = gr.draw_possession_football = ball
     ImageDraw.ImageDraw.rectangle = rectangle
 
-    def render(layout, mode="classic", records=False, **changes):
+    def render(layout, mode="classic", records=False, modes=None, **changes):
         drawn.clear()
         dm = Mock()
         dm.display_width, dm.display_height = W, H
@@ -106,7 +106,7 @@ def main():
         cache.get = Mock(return_value=None)
         cache.set = Mock()
         cfg = {"enabled": True, "layout_mode": mode,
-               "customization": {"layout": layout},
+               "customization": {"layout": layout, "modes": modes or {}},
                "nfl": {"enabled": True, "favorite_teams": [],
                        "display_options": {"show_records": False,
                                            "show_ranking": False,
@@ -184,8 +184,19 @@ def main():
         check(f"{mode}: the ball never lands on a timeout bar",
               not clashes and hidden and shown, f"{clashes[:3]} hidden={hidden} shown={shown}")
         record = {"records": True, "home_record": "10-2", "away_record": "9-3"}
-        check(f"{mode}: nor on a record",
-              look({"possession": off(W - 16 - bx, 0)}, mode, **record)["possession"] is None)
+        # With the bars out of the way, only the record can hide it.
+        corner = {"possession": off(W - 16 - bx, 0), "timeouts": off(0, -14)}
+        check(f"{mode}: the ball can sit in an empty corner",
+              look(corner, mode)["possession"] is not None)
+        check(f"{mode}: but not on a record",
+              look(corner, mode, **record)["possession"] is None)
+
+        check(f"{mode}: a position set for live games only is used",
+              look({}, mode, modes={"live": {"layout": {"possession": off(2, -4)}}})
+              == look({"possession": off(2, -4)}, mode))
+        now = look({"down_distance": off(-4, -2)}, mode)
+        check(f"{mode}: the ball follows down & distance",
+              now["possession"] == shift(start["possession"], -4, -2), str(now))
 
     # Down & distance: the status line's offset, plus its own.
     x, y = look({})["down_distance"]

@@ -1615,6 +1615,10 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
                 fit = self._fit_element('detail', down_distance, region,
                                         ADAPTIVE_LADDER_DETAIL)
                 fit_region = region
+            else:
+                # region carries the user's offset already; the free band is
+                # measured from the corners, so its sideways part is added here.
+                fit_region = band.offset(self._offset_of('down_distance')[0], 0)
             drawn = (*self._draw_fit_outline(draw, fit, fit_region, fill=down_color), fit)
             if drawn:
                 dd_x, dd_y, fit = drawn
@@ -1699,7 +1703,8 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
                 r = self._region_for(corner, 'records').inset(2, 0)
                 fit = self._fit_element('detail', text, r, ADAPTIVE_LADDER_TEXT)
                 x = r.x if side == 'away' else r.right - fit.width
-                boxes.append((x, r.bottom - fit.height, x + fit.width - 1, r.bottom - 1))
+                # One pixel more each way for the text's outline.
+                boxes.append((x - 1, r.bottom - fit.height - 1, x + fit.width, r.bottom))
         return boxes
 
     def _possession_icon_size(self) -> Tuple[int, int]:

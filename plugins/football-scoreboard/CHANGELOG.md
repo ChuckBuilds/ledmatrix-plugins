@@ -15,7 +15,9 @@
   `timeouts`). They were always in the settings but did nothing. Each adds to
   the current position, so a display with these at 0 (the default) is
   unchanged, and Down & Distance still moves with the status line.
-  This applies to the adaptive layout too. The ball is hidden where it would
+  This applies to the adaptive layout too, though Down & Distance does not
+  follow the status line there. Positions set for one screen only (live, recent
+  or upcoming) now work in that layout as well. The ball is hidden where it would
   land on the timeout bars or a record.
   If you set one of these before and it seemed to do nothing, it now applies.
 

@@ -409,6 +409,9 @@ class SportsCore(SportsCardOptionsMixin, SportsGameRulesMixin, SportsFetchMixin,
                 # card never drew odds, records or rankings. Put the values
                 # this manager already resolved at the root.
                 renderer_config = dict(self.config)
+                # With this card's own overrides (customization.modes.<mode>)
+                # merged in, as the classic layout reads them.
+                renderer_config["customization"] = self._mode_customization()
                 renderer_config["show_odds"] = bool(self.show_odds)
                 renderer_config["show_records"] = bool(self.show_records)
                 renderer_config["show_ranking"] = bool(self.show_ranking)

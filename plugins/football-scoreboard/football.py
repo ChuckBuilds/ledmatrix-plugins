@@ -197,7 +197,8 @@ class Football(SportsCore):
                 text = self._corner_text(game, side)
                 if text:
                     x = 3 if side == "away" else display_width - 3 - draw.textlength(text, font=font)
-                    boxes.append(draw.textbbox((x, y), text, font=font))
+                    x0, y0, x1, y1 = draw.textbbox((x, y), text, font=font)
+                    boxes.append((x0 - 1, y0 - 1, x1, y1))  # and the text's outline
         return boxes
 
     @staticmethod
