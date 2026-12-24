@@ -397,7 +397,7 @@
     {
       "id": "hockey-scoreboard",
       "name": "Hockey Scoreboard",
-      "description": "Live, recent, and upcoming hockey games across NHL, NCAA Men's, NCAA Women's, OHL and PWHL hockey with real-time scores and schedules",
+      "description": "Live, recent, and upcoming hockey games across NHL, NCAA Men's, NCAA Women's, OHL, PWHL and World Juniors hockey with real-time scores and schedules",
       "author": "ChuckBuilds",
       "category": "sports",
       "tags": [
@@ -410,20 +410,21 @@
         "ohl",
         "pwhl",
         "chl",
-        "womens-hockey"
+        "womens-hockey",
+        "world-juniors",
+        "iihf"
       ],
       "repo": "https://github.com/ChuckBuilds/ledmatrix-plugins",
       "branch": "main",
       "plugin_path": "plugins/hockey-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-22",
+      "last_updated": "2026-12-24",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.55.6",
+      "latest_version": "1.56.0",
       "icon": "fas fa-hockey-puck",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "lacrosse-scoreboard",

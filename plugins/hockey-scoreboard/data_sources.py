@@ -9,7 +9,7 @@ from abc import ABC, abstractmethod
 from typing import Dict, List, Optional, Tuple
 import requests
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 # ESPN date-range helper: core ships it from 3.5.0, the manifest's floor.
 from src.common.espn_dates import ESPN_MAX_LIMIT, fetch_espn_scoreboard
 
@@ -491,6 +491,11 @@ class HockeyTechDataSource(DataSource):
                 events.append(event)
         return events
 
+    def todays_events(self) -> List[Dict]:
+        """What the live managers poll: today, and last night for a game
+        running past midnight."""
+        return self.events_for(1, 1)
+
     def fetch_live_games(self, sport: str, league: str) -> List[Dict]:
         try:
             return [e for e in self.events_for(1, 1)
@@ -528,6 +533,264 @@ class HockeyTechDataSource(DataSource):
 
     def fetch_standings(self, sport: str, league: str) -> Dict:
         """No poll and no standings feed is used: records ride on the scorebar."""
+        return {}
+
+
+#: IIHF tournament ids of the World Juniors (WM20, Top Division), by the year
+#: the tournament ends in. The API has no public index to look them up in.
+#: ponytail: hand-kept table; add a line when the next id appears.
+WJC_TOURNAMENTS: Dict[int, int] = {2027: 781, 2028: 786}
+
+#: Countries that play, or are likely to be promoted into, the top division.
+#: Any other code is shown as the code itself.
+WJC_TEAM_NAMES: Dict[str, str] = {
+    "AUT": "Austria", "CAN": "Canada", "CZE": "Czechia", "DEN": "Denmark",
+    "FIN": "Finland", "GER": "Germany", "KAZ": "Kazakhstan", "LAT": "Latvia",
+    "NOR": "Norway", "SLO": "Slovenia", "SUI": "Switzerland", "SVK": "Slovakia",
+    "SWE": "Sweden", "USA": "United States",
+}
+
+#: The feed's period names, in ESPN's numbering (4 is overtime, 5 the
+#: shootout -- "GWS", game-winning shots), with the game minute each ends at.
+_IIHF_PERIODS = {"1": (1, 20), "2": (2, 40), "3": (3, 60), "OT": (4, None), "GWS": (5, None)}
+
+
+def _iihf_team_decided(code: str) -> bool:
+    """False for an unfilled playoff slot: "A5", "QF", "SF", "WSF", "LSF"."""
+    return len(code) == 3 and code.isalpha() and code not in ("WSF", "LSF")
+
+
+class IIHFDataSource(DataSource):
+    """The IIHF's Game Center API, reshaped into ESPN events (World Juniors).
+
+    ESPN has no World Juniors league (its scoreboard answers 400), but the
+    JSON behind iihf.com's own game pages lists the whole tournament in one
+    small request. It is undocumented, so everything read from it is optional
+    except a game's number, start and teams.
+    """
+
+    BASE_URL = "https://game-center-api.iihf.com/game-center/tournaments"
+    _LOGO_URL = "https://a.espncdn.com/i/teamlogos/countries/500/{code}.png"
+
+    def __init__(self, logger: logging.Logger):
+        super().__init__(logger)
+        self._unknown_season_logged: Optional[int] = None
+        #: The last play-by-play read for each game, kept for a failed request.
+        self._last_plays: Dict[tuple, List[Dict]] = {}
+
+    def _get(self, path: str, timeout: int = 15) -> Dict:
+        response = self.session.get(
+            f"{self.BASE_URL}/{path}", headers=self.get_headers(), timeout=timeout)
+        response.raise_for_status()
+        data = response.json()
+        return data if isinstance(data, dict) else {}
+
+    def tournament_id(self, now: Optional[datetime] = None) -> Optional[int]:
+        """This season's tournament, or None (logged once) when its id is not
+        known. A season runs July to June and is named for the year it ends."""
+        now = now or datetime.now()
+        season = now.year + (1 if now.month >= 7 else 0)
+        found = WJC_TOURNAMENTS.get(season)
+        if found is None and self._unknown_season_logged != season:
+            self._unknown_season_logged = season
+            self.logger.warning(
+                f"No IIHF tournament id known for the {season} World Juniors; "
+                "update the plugin to follow it")
+        return found
+
+    def fetch_games(self, tournament: int) -> List[Dict]:
+        """Every game of the tournament. Raises on a transport or parse failure."""
+        games = self._get(f"{tournament}/schedule").get("games") or []
+        return [g for g in games if isinstance(g, dict)]
+
+    def fetch_game_events(self, tournament: int, number: int) -> List[Dict]:
+        """One game's play-by-play. Raises like fetch_games."""
+        events = self._get(f"{tournament}/games/{number}/events").get("events") or []
+        return [e for e in events if isinstance(e, dict)]
+
+    @staticmethod
+    def period_and_clock(plays: List[Dict]) -> tuple:
+        """(period, "M:SS" left at the latest play) from a play-by-play.
+
+        The feed has no running clock, only game time elapsed at each play, so
+        this is the time at the last whistle, shot or goal. The clock is ""
+        where it would mislead: overtime, whose length depends on the round,
+        and 0:00 from the third period on, which core reads as the game being
+        over -- the feed's own status says when it is.
+        """
+        name = max((p for p in (_ht_text(e.get("period")) for e in plays)
+                    if p in _IIHF_PERIODS),
+                   key=lambda p: _IIHF_PERIODS[p][0], default=None)
+        if name is None:
+            return 0, ""
+        period, ends = _IIHF_PERIODS[name]
+        if ends is None:
+            return period, ""
+        elapsed = (ends - 20) * 60
+        for play in plays:
+            if _ht_text(play.get("period")) != name:
+                continue
+            minutes, _, seconds = _ht_text(play.get("time")).partition(":")
+            at = _ht_int(minutes) * 60 + _ht_int(seconds)
+            if at <= ends * 60:
+                elapsed = max(elapsed, at)
+        left = ends * 60 - elapsed
+        if left == 0 and period >= 3:
+            return period, ""
+        return period, f"{left // 60}:{left % 60:02d}"
+
+    @staticmethod
+    def _records(games: List[Dict]) -> Dict[str, str]:
+        """Each team's W-L-OTL in this tournament, shootout losses in OTL."""
+        tally: Dict[str, List[int]] = {}
+        for game in games:
+            if _ht_text(game.get("status")) != "completed":
+                continue
+            home, away = _ht_text(game.get("homeTeamCode")), _ht_text(game.get("guestTeamCode"))
+            margin = _ht_int(game.get("homeScore")) - _ht_int(game.get("guestScore"))
+            if not margin:
+                continue
+            winner, loser = (home, away) if margin > 0 else (away, home)
+            extra = bool(game.get("overtime") or game.get("shootout"))
+            tally.setdefault(winner, [0, 0, 0])[0] += 1
+            tally.setdefault(loser, [0, 0, 0])[2 if extra else 1] += 1
+        return {code: "-".join(map(str, wlo)) for code, wlo in tally.items()}
+
+    @staticmethod
+    def _status(game: Dict, plays: Optional[List[Dict]]) -> Dict:
+        status = _ht_text(game.get("status"))
+        text = _ht_text(game.get("statusText"))
+        clock, period = "0:00", 0
+        not_played = next(
+            (name for word, name in _HT_NOT_PLAYED if word in f"{status} {text}".lower()), None)
+        if not_played:
+            state, name, completed, detail = "post", not_played, False, text or status.title()
+        elif status == "completed":
+            state, name, completed = "post", "STATUS_FINAL", True
+            period = 5 if game.get("shootout") else 4 if game.get("overtime") else 3
+            detail = {3: "Final", 4: "Final/OT", 5: "Final/SO"}[period]
+        elif status == "inPlay":
+            state, name, completed = "in", "STATUS_IN_PROGRESS", False
+            if plays is None:
+                # Not looked up, or the lookup failed. A period break is drawn
+                # as its status text, so this reads "Live", not a wrong period.
+                name, detail = "STATUS_END_PERIOD", "Live"
+            else:
+                period, clock = IIHFDataSource.period_and_clock(plays)
+                detail = text or "In Progress"
+        else:
+            state, name, completed, detail = "pre", "STATUS_SCHEDULED", False, text or "Scheduled"
+        return {
+            "clock": 0,
+            "displayClock": clock,
+            "period": period,
+            "type": {
+                "name": name, "state": state, "completed": completed,
+                "description": detail, "detail": detail, "shortDetail": detail,
+            },
+        }
+
+    @classmethod
+    def to_espn_event(cls, tournament: int, game: Dict, records: Dict[str, str],
+                      plays: Optional[List[Dict]] = None) -> Optional[Dict]:
+        """One game as an ESPN scoreboard event, or None if it has no number,
+        no start time, or a playoff slot whose team is not decided yet."""
+        number, date = _ht_text(game.get("number")), _ht_text(game.get("dateTime"))
+        home, away = _ht_text(game.get("homeTeamCode")), _ht_text(game.get("guestTeamCode"))
+        if not (number and date and _iihf_team_decided(home) and _iihf_team_decided(away)):
+            return None
+
+        def competitor(code, side, score):
+            name = WJC_TEAM_NAMES.get(code, code)
+            return {
+                "id": code,
+                "homeAway": side,
+                "score": str(_ht_int(score)),
+                "team": {
+                    "id": code, "abbreviation": code, "displayName": name,
+                    "shortDisplayName": name, "name": name, "location": name,
+                    "logo": cls._LOGO_URL.format(code=code.lower()),
+                },
+                "records": [{"name": "overall", "type": "total",
+                             "summary": records.get(code, "0-0-0")}],
+                "statistics": [],
+            }
+
+        event_id = f"iihf-{tournament}-{number}"
+        status = cls._status(game, plays)
+        return {
+            "id": event_id,
+            "date": date,
+            "name": f"{WJC_TEAM_NAMES.get(away, away)} at {WJC_TEAM_NAMES.get(home, home)}",
+            "shortName": f"{away} @ {home}",
+            "status": status,
+            "competitions": [{
+                "id": event_id,
+                "date": date,
+                "status": status,
+                "competitors": [competitor(home, "home", game.get("homeScore")),
+                                competitor(away, "away", game.get("guestScore"))],
+                "venue": {"fullName": _ht_text(game.get("venue"))},
+            }],
+        }
+
+    def events_for(self, days_back: int, days_ahead: int,
+                   with_clock: bool = False) -> List[Dict]:
+        """ESPN-shaped events from ``days_back`` days ago to ``days_ahead``
+        ahead. ``with_clock`` also asks for the play-by-play of each game in
+        progress, one request each. Raises like fetch_games."""
+        tournament = self.tournament_id()
+        if tournament is None:
+            return []
+        games = self.fetch_games(tournament)
+        records = self._records(games)
+        now = datetime.now(timezone.utc)
+        start, end = now - timedelta(days=days_back), now + timedelta(days=days_ahead)
+        events = []
+        for game in games:
+            try:
+                when = datetime.fromisoformat(
+                    _ht_text(game.get("dateTime")).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if when.tzinfo is None or not start <= when <= end:
+                continue
+            plays = None
+            if with_clock and _ht_text(game.get("status")) == "inPlay":
+                key = (tournament, game.get("number"))
+                try:
+                    self._last_plays[key] = self.fetch_game_events(*key)
+                except Exception as e:  # the score is worth showing without it
+                    self.logger.debug(f"IIHF play-by-play fetch failed: {e}")
+                plays = self._last_plays.get(key)
+            event = self.to_espn_event(tournament, game, records, plays)
+            if event is not None:
+                events.append(event)
+        return events
+
+    def todays_events(self) -> List[Dict]:
+        return self.events_for(1, 1, with_clock=True)
+
+    def fetch_live_games(self, sport: str, league: str) -> List[Dict]:
+        try:
+            return [e for e in self.todays_events()
+                    if e["status"]["type"]["state"] == "in"]
+        except Exception as e:
+            self.logger.error(f"Error fetching live games from the IIHF: {e}")
+            return []
+
+    def fetch_schedule(self, sport: str, league: str, date_range: tuple) -> List[Dict]:
+        try:
+            start, end = date_range
+            now = datetime.now(timezone.utc)
+            return self.events_for(max(0, (now - start).days + 1),
+                                   max(0, (end - now).days + 1))
+        except Exception as e:
+            self.logger.error(f"Error fetching schedule from the IIHF: {e}")
+            return []
+
+    def fetch_standings(self, sport: str, league: str) -> Dict:
+        """Records are counted from the schedule; no standings request is made."""
         return {}
 
 

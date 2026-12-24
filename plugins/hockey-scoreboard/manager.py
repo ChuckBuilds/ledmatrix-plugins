@@ -1,9 +1,10 @@
 """
 Hockey Scoreboard Plugin for LEDMatrix - Using Existing Managers
 
-This plugin provides NHL, NCAA Men's, NCAA Women's, OHL and PWHL hockey scoreboard functionality
+This plugin provides NHL, NCAA Men's, NCAA Women's, OHL, PWHL and World Juniors hockey scoreboard functionality
 by reusing the proven, working manager classes from the LEDMatrix core project. OHL and PWHL are
-not on ESPN; their managers read HockeyTech's scorebar feed instead (hockeytech_managers.py).
+not on ESPN; their managers read HockeyTech's scorebar feed instead (hockeytech_managers.py). The IIHF World
+Juniors are not either, and come from the IIHF's own feed (wjc_managers.py).
 """
 
 import logging
@@ -44,6 +45,7 @@ from ncaaw_hockey_managers import (
 )
 from ohl_managers import OHLLiveManager, OHLRecentManager, OHLUpcomingManager
 from pwhl_managers import PWHLLiveManager, PWHLRecentManager, PWHLUpcomingManager
+from wjc_managers import WJCLiveManager, WJCRecentManager, WJCUpcomingManager
 
 from hockey_timezone import resolve_timezone_name
 from src.common.favorite_team_check import FavoriteTeamCheck
@@ -76,7 +78,7 @@ _ROOT_CONFIG_KEYS = (
 
 
 # Which ESPN endpoint backs each league, for the favorite-team diagnostic.
-# OHL and PWHL are absent on purpose: ESPN does not carry them, so the check
+# OHL, PWHL and the World Juniors are absent on purpose: ESPN does not carry them, so the check
 # could only ever report their (correct) abbreviations as unknown.
 FAVORITE_CHECK_LEAGUES = {
     'nhl': ('NHL', 'hockey/nhl'),
@@ -156,8 +158,9 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         self.ncaa_womens_enabled = config.get("ncaa_womens", {}).get("enabled", False)
         self.ohl_enabled = config.get("ohl", {}).get("enabled", False)
         self.pwhl_enabled = config.get("pwhl", {}).get("enabled", False)
+        self.wjc_enabled = config.get("wjc", {}).get("enabled", False)
 
-        self.logger.info(f"League enabled states - NHL: {self.nhl_enabled}, NCAA Men's: {self.ncaa_mens_enabled}, NCAA Women's: {self.ncaa_womens_enabled}, OHL: {self.ohl_enabled}, PWHL: {self.pwhl_enabled}")
+        self.logger.info(f"League enabled states - NHL: {self.nhl_enabled}, NCAA Men's: {self.ncaa_mens_enabled}, NCAA Women's: {self.ncaa_womens_enabled}, OHL: {self.ohl_enabled}, PWHL: {self.pwhl_enabled}, WJC: {self.wjc_enabled}")
 
         # Live priority settings
         self.nhl_live_priority = self.config.get("nhl", {}).get("live_priority", True)
@@ -169,6 +172,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         )
         self.ohl_live_priority = self.config.get("ohl", {}).get("live_priority", True)
         self.pwhl_live_priority = self.config.get("pwhl", {}).get("live_priority", True)
+        self.wjc_live_priority = self.config.get("wjc", {}).get("live_priority", True)
 
         # Global settings - read from defaults section with fallback
         defaults = config.get("defaults", {})
@@ -226,7 +230,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         self._league_registry: Dict[str, Dict[str, Any]] = {}
 
         # Track current display context for granular dynamic duration
-        self._current_display_league: Optional[str] = None  # 'nhl', 'ncaa_mens', 'ncaa_womens', 'ohl' or 'pwhl'
+        self._current_display_league: Optional[str] = None  # 'nhl', 'ncaa_mens', 'ncaa_womens', 'ohl', 'pwhl' or 'wjc'
         self._current_display_mode_type: Optional[str] = None  # 'live', 'recent', 'upcoming'
 
         # Initialize managers
@@ -322,11 +326,13 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         self.ncaa_womens_enabled = self.config.get("ncaa_womens", {}).get("enabled", False)
         self.ohl_enabled = self.config.get("ohl", {}).get("enabled", False)
         self.pwhl_enabled = self.config.get("pwhl", {}).get("enabled", False)
+        self.wjc_enabled = self.config.get("wjc", {}).get("enabled", False)
         self.nhl_live_priority = self.config.get("nhl", {}).get("live_priority", True)
         self.ncaa_mens_live_priority = self.config.get("ncaa_mens", {}).get("live_priority", True)
         self.ncaa_womens_live_priority = self.config.get("ncaa_womens", {}).get("live_priority", True)
         self.ohl_live_priority = self.config.get("ohl", {}).get("live_priority", True)
         self.pwhl_live_priority = self.config.get("pwhl", {}).get("live_priority", True)
+        self.wjc_live_priority = self.config.get("wjc", {}).get("live_priority", True)
         # Same precedence as __init__: the defaults section, then the root key.
         defaults = self.config.get("defaults", {})
         self.display_duration = float(defaults.get("display_duration", self.config.get("display_duration", 30)))
@@ -389,9 +395,9 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         self._sticky_manager_start_time = {}
 
         self.logger.info(
-            "Hockey config updated live - nhl:%s ncaa_mens:%s ncaa_womens:%s ohl:%s pwhl:%s, modes=%s",
+            "Hockey config updated live - nhl:%s ncaa_mens:%s ncaa_womens:%s ohl:%s pwhl:%s wjc:%s, modes=%s",
             self.nhl_enabled, self.ncaa_mens_enabled, self.ncaa_womens_enabled,
-            self.ohl_enabled, self.pwhl_enabled, self.modes,
+            self.ohl_enabled, self.pwhl_enabled, self.wjc_enabled, self.modes,
         )
 
         # Favorites may have changed, so let the diagnostic report on them again.
@@ -407,6 +413,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             "ncaa_womens_live", "ncaa_womens_recent", "ncaa_womens_upcoming",
             "ohl_live", "ohl_recent", "ohl_upcoming",
             "pwhl_live", "pwhl_recent", "pwhl_upcoming",
+            "wjc_live", "wjc_recent", "wjc_upcoming",
         ):
             manager = getattr(self, attr, None)
             if manager is not None and hasattr(manager, "cleanup"):
@@ -426,6 +433,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             ncaa_womens_config = self._adapt_config_for_manager("ncaa_womens")
             ohl_config = self._adapt_config_for_manager("ohl")
             pwhl_config = self._adapt_config_for_manager("pwhl")
+            wjc_config = self._adapt_config_for_manager("wjc")
 
             # Initialize NHL managers if enabled
             if self.nhl_enabled:
@@ -542,6 +550,29 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                     if not hasattr(self, "pwhl_upcoming"):
                         self.pwhl_upcoming = None
 
+            # Initialize World Juniors managers if enabled (IIHF feed, not ESPN)
+            if self.wjc_enabled:
+                try:
+                    self.wjc_live = WJCLiveManager(
+                        wjc_config, self.display_manager, self.cache_manager
+                    )
+                    self.wjc_recent = WJCRecentManager(
+                        wjc_config, self.display_manager, self.cache_manager
+                    )
+                    self.wjc_upcoming = WJCUpcomingManager(
+                        wjc_config, self.display_manager, self.cache_manager
+                    )
+                    self.logger.info("WJC managers initialized")
+                except Exception as e:
+                    self.logger.error(f"Failed to initialize WJC managers: {e}", exc_info=True)
+                    # Set to None so hasattr checks work correctly
+                    if not hasattr(self, "wjc_live"):
+                        self.wjc_live = None
+                    if not hasattr(self, "wjc_recent"):
+                        self.wjc_recent = None
+                    if not hasattr(self, "wjc_upcoming"):
+                        self.wjc_upcoming = None
+
         except Exception as e:
             self.logger.error(f"Error initializing managers: {e}", exc_info=True)
 
@@ -629,6 +660,18 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 'live': getattr(self, 'pwhl_live', None),
                 'recent': getattr(self, 'pwhl_recent', None),
                 'upcoming': getattr(self, 'pwhl_upcoming', None),
+            }
+        }
+
+        # World Juniors league entry - sixth priority (6)
+        self._league_registry['wjc'] = {
+            'enabled': self.wjc_enabled,
+            'priority': 6,  # Sixth priority - shows after PWHL
+            'live_priority': self.wjc_live_priority,
+            'managers': {
+                'live': getattr(self, 'wjc_live', None),
+                'recent': getattr(self, 'wjc_recent', None),
+                'upcoming': getattr(self, 'wjc_upcoming', None),
             }
         }
         
@@ -779,6 +822,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             'ncaa_womens': 'assets/sports/ncaa_logos',  # NCAA Women's Hockey uses ncaa_logos
             'ohl': 'assets/sports/ohl_logos',
             'pwhl': 'assets/sports/pwhl_logos',
+            'wjc': 'assets/sports/wjc_logos',
         }
         # Default to league-specific directory if not in map
         return logo_dir_map.get(league, f"assets/sports/{league}_logos")
@@ -793,7 +837,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         """
         settings = {}
         
-        for league in ['nhl', 'ncaa_mens', 'ncaa_womens', 'ohl', 'pwhl']:
+        for league in ['nhl', 'ncaa_mens', 'ncaa_womens', 'ohl', 'pwhl', 'wjc']:
             league_config = self.config.get(league, {})
             display_modes_config = league_config.get("display_modes", {})
             
@@ -812,7 +856,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         Get the display mode for a specific league and game type.
         
         Args:
-            league: 'nhl', 'ncaa_mens', 'ncaa_womens', 'ohl', or 'pwhl'
+            league: 'nhl', 'ncaa_mens', 'ncaa_womens', 'ohl', 'pwhl', or 'wjc'
             game_type: 'live', 'recent', or 'upcoming'
             
         Returns:
@@ -849,7 +893,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         3. League-specific default (15 seconds)
         
         Args:
-            league: League name ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl' or 'pwhl')
+            league: League name ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl', 'pwhl' or 'wjc')
             mode_type: Mode type ('live', 'recent', or 'upcoming')
             manager: Optional manager instance (if provided, checks manager's game_display_duration)
             
@@ -881,7 +925,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         Returns None if not configured (uses dynamic calculation).
         
         Args:
-            league: League name ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl' or 'pwhl')
+            league: League name ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl', 'pwhl' or 'wjc')
             mode_type: Mode type ('live', 'recent', or 'upcoming')
             
         Returns:
@@ -907,7 +951,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         """
         Adapt plugin config format to manager expected format.
 
-        Plugin uses: nhl: {...}, ncaa_mens: {...}, ncaa_womens: {...}, ohl: {...}, pwhl: {...}
+        Plugin uses: nhl: {...}, ncaa_mens: {...}, ncaa_womens: {...}, ohl: {...}, pwhl: {...}, wjc: {...}
         Managers expect: nhl_scoreboard: {...}, ncaa_mens_hockey_scoreboard: {...}, etc.
         
         Supports both new nested structure and old flat structure for backward compatibility.
@@ -922,6 +966,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             "ncaa_womens": "ncaaw_hockey",
             "ohl": "ohl",
             "pwhl": "pwhl",
+            "wjc": "wjc",
         }
         sport_key = sport_key_map.get(league, league)
 
@@ -1228,7 +1273,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             elif mode_type == "upcoming":
                 return self.ncaa_womens_upcoming
 
-        elif current_mode.startswith(("ohl_", "pwhl_")):
+        elif current_mode.startswith(("ohl_", "pwhl_", "wjc_")):
             league, mode_type = current_mode.split("_", 1)
             if not getattr(self, f"{league}_enabled", False):
                 return None
@@ -1321,8 +1366,8 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                     if manager:
                         manager.update()
 
-            # Update OHL and PWHL managers if enabled
-            for league in ("ohl", "pwhl"):
+            # Update OHL, PWHL and World Juniors managers if enabled
+            for league in ("ohl", "pwhl", "wjc"):
                 if not getattr(self, f"{league}_enabled", False):
                     continue
                 for mode_type in ("live", "recent", "upcoming"):
@@ -1543,7 +1588,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                         getattr(self, 'ncaa_womens_upcoming', None)):
             self._current_display_league = 'ncaa_womens'
         else:
-            for league in ('ohl', 'pwhl'):
+            for league in ('ohl', 'pwhl', 'wjc'):
                 if manager in (getattr(self, f'{league}_live', None),
                                getattr(self, f'{league}_recent', None),
                                getattr(self, f'{league}_upcoming', None)):
@@ -1596,7 +1641,8 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                             'ncaa_mens_live', 'ncaa_mens_recent', 'ncaa_mens_upcoming',
                             'ncaa_womens_live', 'ncaa_womens_recent', 'ncaa_womens_upcoming',
                             'ohl_live', 'ohl_recent', 'ohl_upcoming',
-                            'pwhl_live', 'pwhl_recent', 'pwhl_upcoming']:
+                            'pwhl_live', 'pwhl_recent', 'pwhl_upcoming',
+                            'wjc_live', 'wjc_recent', 'wjc_upcoming']:
             manager = getattr(self, manager_attr, None)
             if manager:
                 manager_rankings = getattr(manager, '_team_rankings_cache', {})
@@ -1797,7 +1843,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 return getattr(self, "ncaa_womens_recent", None)
             if suffix == "upcoming":
                 return getattr(self, "ncaa_womens_upcoming", None)
-        elif mode_name.startswith(("ohl_", "pwhl_")):
+        elif mode_name.startswith(("ohl_", "pwhl_", "wjc_")):
             league, suffix = mode_name.split("_", 1)
             if not getattr(self, f"{league}_enabled", False):
                 return None
@@ -1811,7 +1857,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         Args:
             manager_key: Unique key identifying this manager
             manager: Manager instance
-            league: League name ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl' or 'pwhl')
+            league: League name ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl', 'pwhl' or 'wjc')
             mode_type: Mode type ('live', 'recent', or 'upcoming')
         """
         current_time = time.time()
@@ -1874,7 +1920,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             elif current_mode.startswith('ncaa_womens_'):
                 league = 'ncaa_womens'
                 mode_type = current_mode.split('_', 2)[2]
-            elif current_mode.startswith(('ohl_', 'pwhl_')):
+            elif current_mode.startswith(('ohl_', 'pwhl_', 'wjc_')):
                 league, mode_type = current_mode.split('_', 1)
         
         # Log for debugging
@@ -2098,7 +2144,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                                 if manager_key in self._single_game_manager_start_times:
                                     start_time = self._single_game_manager_start_times[manager_key]
                                     # Extract league and mode_type from mode_name
-                                    league = 'nhl' if mode_name.startswith('nhl_') else ('ncaa_mens' if mode_name.startswith('ncaa_mens_') else ('ncaa_womens' if mode_name.startswith('ncaa_womens_') else (mode_name.split('_', 1)[0] if mode_name.startswith(('ohl_', 'pwhl_')) else None)))
+                                    league = 'nhl' if mode_name.startswith('nhl_') else ('ncaa_mens' if mode_name.startswith('ncaa_mens_') else ('ncaa_womens' if mode_name.startswith('ncaa_womens_') else (mode_name.split('_', 1)[0] if mode_name.startswith(('ohl_', 'pwhl_', 'wjc_')) else None)))
                                     mode_type_str = mode_name.split('_')[-1] if mode_name else None
                                     game_duration = self._get_game_duration(league, mode_type_str, manager) if league and mode_type_str else getattr(manager, 'game_display_duration', 15)
                                     current_time = time.time()
@@ -2137,7 +2183,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                         if manager and manager.__class__.__name__ == manager_class_name:
                             start_time = self._single_game_manager_start_times[manager_key]
                             # Extract league and mode_type from mode_name
-                            league = 'nhl' if mode_name.startswith('nhl_') else ('ncaa_mens' if mode_name.startswith('ncaa_mens_') else ('ncaa_womens' if mode_name.startswith('ncaa_womens_') else (mode_name.split('_', 1)[0] if mode_name.startswith(('ohl_', 'pwhl_')) else None)))
+                            league = 'nhl' if mode_name.startswith('nhl_') else ('ncaa_mens' if mode_name.startswith('ncaa_mens_') else ('ncaa_womens' if mode_name.startswith('ncaa_womens_') else (mode_name.split('_', 1)[0] if mode_name.startswith(('ohl_', 'pwhl_', 'wjc_')) else None)))
                             mode_type_str = mode_name.split('_')[-1] if mode_name else None
                             game_duration = self._get_game_duration(league, mode_type_str, manager) if league and mode_type_str else getattr(manager, 'game_display_duration', 15)
                             elapsed = time.time() - start_time
@@ -2334,6 +2380,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 self.ncaa_womens_enabled and self.ncaa_womens_live_priority,
                 self.ohl_enabled and self.ohl_live_priority,
                 self.pwhl_enabled and self.pwhl_live_priority,
+                self.wjc_enabled and self.wjc_live_priority,
             ]
         )
 
@@ -2470,11 +2517,12 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                         # No favorite teams configured, return True if any live games exist
                         ncaa_womens_live = True
 
-        # Check OHL and PWHL live content, the same way as the leagues above
+        # Check OHL, PWHL and World Juniors live content, the same way as the leagues above
         ohl_live = self._league_has_live_content("ohl")
         pwhl_live = self._league_has_live_content("pwhl")
+        wjc_live = self._league_has_live_content("wjc")
 
-        result = nhl_live or ncaa_mens_live or ncaa_womens_live or ohl_live or pwhl_live
+        result = nhl_live or ncaa_mens_live or ncaa_womens_live or ohl_live or pwhl_live or wjc_live
 
         # has_live_content() is called once per frame on the display path, so
         # anything logged unconditionally here lands at frame rate. The old
@@ -2483,7 +2531,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         # long as it ran. Log when the answer changes, and otherwise once per
         # interval so a steady state stays visible.
         current_time = time.time()
-        state = (nhl_live, ncaa_mens_live, ncaa_womens_live, ohl_live, pwhl_live)
+        state = (nhl_live, ncaa_mens_live, ncaa_womens_live, ohl_live, pwhl_live, wjc_live)
         changed = state != self._last_live_content_state
         due = current_time - self._last_live_content_log >= self._live_content_log_interval
 
@@ -2498,7 +2546,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 f"has_live_content() returning {result}: "
                 f"nhl_live={nhl_live}, ncaa_mens_live={ncaa_mens_live}, "
                 f"ncaa_womens_live={ncaa_womens_live}, ohl_live={ohl_live}, "
-                f"pwhl_live={pwhl_live}"
+                f"pwhl_live={pwhl_live}, wjc_live={wjc_live}"
             )
 
         return result
@@ -2650,8 +2698,8 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                         # No favorite teams configured, include if any live games exist
                         live_modes.append("ncaa_womens_live")
 
-        # Check OHL and PWHL live content
-        for league in ("ohl", "pwhl"):
+        # Check OHL, PWHL and World Juniors live content
+        for league in ("ohl", "pwhl", "wjc"):
             live_manager = getattr(self, f"{league}_live", None)
             if not (getattr(self, f"{league}_enabled", False)
                     and getattr(self, f"{league}_live_priority", True)
@@ -2692,7 +2740,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         Check if a specific league should use scroll mode for this game type.
         
         Args:
-            league: League ID ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl' or 'pwhl')
+            league: League ID ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl', 'pwhl' or 'wjc')
             mode_type: 'live', 'recent', or 'upcoming'
             
         Returns:
@@ -2731,7 +2779,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         
         Args:
             display_mode: External mode name (e.g., 'nhl_recent')
-            league: League ID ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl' or 'pwhl')
+            league: League ID ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl', 'pwhl' or 'wjc')
             mode_type: Game type ('live', 'recent', 'upcoming')
             force_clear: Whether to force clear display
             
@@ -2834,7 +2882,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
         rotation_order specifies granular modes like 'nhl_recent' or 'ncaa_mens_upcoming'.
         
         Args:
-            league: League ID ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl' or 'pwhl')
+            league: League ID ('nhl', 'ncaa_mens', 'ncaa_womens', 'ohl', 'pwhl' or 'wjc')
             mode_type: Mode type ('live', 'recent', or 'upcoming')
             force_clear: Whether to force clear display
             
@@ -3193,7 +3241,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
             # until a league is turned on, which is what "no leagues" should
             # look like.
             if not (self.nhl_enabled or self.ncaa_mens_enabled or self.ncaa_womens_enabled
-                    or self.ohl_enabled or self.pwhl_enabled):
+                    or self.ohl_enabled or self.pwhl_enabled or self.wjc_enabled):
                 self.logger.warning(
                     "No leagues enabled in hockey scoreboard plugin - it will load but show nothing until one is enabled")
 
@@ -3334,7 +3382,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                         ncaa_womens_manager = self._get_league_manager_for_mode('ncaa_womens', 'upcoming')
                         if ncaa_womens_manager:
                             managers_to_check.append(('ncaa_womens', ncaa_womens_manager))
-                for extra_league in ('ohl', 'pwhl'):
+                for extra_league in ('ohl', 'pwhl', 'wjc'):
                     if getattr(self, f'{extra_league}_enabled', False):
                         extra_manager = self._get_league_manager_for_mode(extra_league, mode_type)
                         if extra_manager:
@@ -3428,6 +3476,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 "ncaa_womens_enabled": self.ncaa_womens_enabled,
                 "ohl_enabled": self.ohl_enabled,
                 "pwhl_enabled": self.pwhl_enabled,
+                "wjc_enabled": self.wjc_enabled,
                 "current_mode": current_mode,
                 "available_modes": self.modes,
                 "display_duration": self.display_duration,
@@ -3449,8 +3498,11 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                     "ohl_recent": hasattr(self, "ohl_recent"),
                     "ohl_upcoming": hasattr(self, "ohl_upcoming"),
                     "pwhl_live": hasattr(self, "pwhl_live"),
+                    "wjc_live": hasattr(self, "wjc_live"),
                     "pwhl_recent": hasattr(self, "pwhl_recent"),
+                    "wjc_recent": hasattr(self, "wjc_recent"),
                     "pwhl_upcoming": hasattr(self, "pwhl_upcoming"),
+                    "wjc_upcoming": hasattr(self, "wjc_upcoming"),
                 },
                 "live_priority": {
                     "nhl": self.nhl_enabled and self.nhl_live_priority,
@@ -3460,6 +3512,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                     and self.ncaa_womens_live_priority,
                     "ohl": self.ohl_enabled and self.ohl_live_priority,
                     "pwhl": self.pwhl_enabled and self.pwhl_live_priority,
+                    "wjc": self.wjc_enabled and self.wjc_live_priority,
                 },
             }
 
@@ -3561,8 +3614,8 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 all_games.extend(league_games)
                 leagues.append('ncaaw_hockey')
 
-        # Collect from OHL and PWHL if enabled - all game types
-        for extra_league in ('ohl', 'pwhl'):
+        # Collect from OHL, PWHL and World Juniors if enabled - all game types
+        for extra_league in ('ohl', 'pwhl', 'wjc'):
             if not getattr(self, f'{extra_league}_enabled', False):
                 continue
             league_games = []
@@ -3609,7 +3662,7 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                 return self.ncaa_womens_recent
             elif mode_type == 'upcoming':
                 return self.ncaa_womens_upcoming
-        elif league in ('ohl', 'pwhl'):
+        elif league in ('ohl', 'pwhl', 'wjc'):
             if mode_type in ('live', 'recent', 'upcoming'):
                 return getattr(self, f'{league}_{mode_type}', None)
         return None
@@ -3764,7 +3817,8 @@ class HockeyScoreboardPlugin(SportsPluginHostMixin, SportsLiveScrollMixin,
                                                  ('ncaam_hockey', self.ncaa_mens_enabled),
                                                  ('ncaaw_hockey', self.ncaa_womens_enabled),
                                                  ('ohl', self.ohl_enabled),
-                                                 ('pwhl', self.pwhl_enabled))
+                                                 ('pwhl', self.pwhl_enabled),
+                                                 ('wjc', self.wjc_enabled))
                          if enabled]
         games, leagues = sports_vegas.with_finished_games(
             games, leagues, sports_vegas.finished_games(live_managers))

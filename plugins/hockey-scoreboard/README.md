@@ -13,9 +13,10 @@
 # Hockey Scoreboard
 
 Live, recent, and upcoming games across **NHL**, **NCAA Men's**, **NCAA
-Women's**, **OHL** and **PWHL** hockey on your LEDMatrix display — the first
-three from ESPN's public API, the OHL and PWHL from HockeyTech's public feed
-(ESPN does not carry them). No API key required.
+Women's**, **OHL**, **PWHL** and **World Juniors** hockey on your LEDMatrix
+display — the first three from ESPN's public API, the OHL and PWHL from
+HockeyTech's public feed and the World Juniors from the IIHF's (ESPN does not
+carry them). No API key required.
 
 ![NHL live scorebug with shots on goal](../../docs/assets/hockey-scoreboard/hero.png)
 
@@ -25,6 +26,7 @@ three from ESPN's public API, the OHL and PWHL from HockeyTech's public feed
 - [Display modes](#display-modes)
 - [The leagues](#the-leagues)
 - [OHL and PWHL](#ohl-and-pwhl)
+- [World Juniors](#world-juniors)
 - [Shots on goal](#shots-on-goal)
 - [How games are chosen](#how-games-are-chosen)
 - [Rotation, resume, and durations](#rotation-resume-and-durations)
@@ -43,7 +45,7 @@ three from ESPN's public API, the OHL and PWHL from HockeyTech's public feed
 
 1. Install **Hockey Scoreboard** from the LEDMatrix Plugin Store.
 2. Turn on `enabled`, then the leagues you want — `nhl` is on by default; both
-   NCAA leagues, the OHL and the PWHL are off.
+   NCAA leagues, the OHL, the PWHL and the World Juniors are off.
 3. Add your teams under each league's **Favorite Teams**.
 
 ```json
@@ -72,7 +74,7 @@ three from ESPN's public API, the OHL and PWHL from HockeyTech's public feed
 
 ## Display modes
 
-Fifteen modes — three per league — that the LEDMatrix host rotation cycles
+Eighteen modes — three per league — that the LEDMatrix host rotation cycles
 through independently.
 
 ![The three NHL display modes](../../docs/assets/hockey-scoreboard/display-modes.png)
@@ -86,6 +88,7 @@ through independently.
 | `ncaa_womens_live` / `_recent` / `_upcoming` | NCAA women's | As above |
 | `ohl_live` / `_recent` / `_upcoming` | Ontario Hockey League | As above |
 | `pwhl_live` / `_recent` / `_upcoming` | Professional Women's Hockey League | As above |
+| `wjc_live` / `_recent` / `_upcoming` | IIHF World Junior Championship | As above |
 
 The three period states:
 
@@ -115,7 +118,8 @@ night is a smaller, faster-moving slate than a college one:
 | `<league>.display_options.show_powerplay` | `true` | `false` |
 
 Everything else under [Per-league settings](#per-league-settings) is the same in
-all five, with the prefix `nhl.`, `ncaa_mens.`, `ncaa_womens.`, `ohl.` or `pwhl.`.
+all six, with the prefix `nhl.`, `ncaa_mens.`, `ncaa_womens.`, `ohl.`, `pwhl.` or
+`wjc.` (the World Juniors have the PWHL's defaults).
 
 ## OHL and PWHL
 
@@ -152,6 +156,30 @@ size (the PWHL feed names a 50×50 thumbnail; logos are only ever scaled down).
 Out of season the feed answers with the league's last and next games whatever
 window is asked for; only games inside the schedule window are kept, so a May
 final does not sit on the Recent screen all summer.
+
+## World Juniors
+
+The IIHF World Junior Championship (men's under-20) runs from December 26 to
+early January. ESPN does not carry it, so games come from the feed behind
+iihf.com's own game pages. Turn on `wjc.enabled` and, if you like, pick
+favorites: `CAN`, `CZE`, `FIN`, `GER`, `LAT`, `NOR`, `SUI`, `SVK`, `SWE`, `USA`.
+The rest of the year its screens have nothing to show and are skipped.
+
+- **Clock.** The feed has no running clock, only the time of each play, so a live
+  game shows its period and the time left at the latest shot, whistle or goal.
+  It moves in jumps, and there is none in overtime. If the play-by-play cannot
+  be read the top line says `Live`.
+- **Scores** can trail the arena by about a minute: the feed is cached for
+  around 30 seconds, on top of the live update interval.
+- **Playoff games** appear once the IIHF has filled in both teams.
+- **Records** are `W-L-OTL` in this tournament, overtime and shootout losses
+  together.
+- **Not available**: odds, rankings, shots on goal, power plays, the goal
+  scorer card and game activity.
+
+The feed is undocumented and the IIHF could change it. Each year's tournament
+has its own id, listed in `WJC_TOURNAMENTS` in `data_sources.py` (2027 and 2028
+so far); a later year needs a plugin update.
 
 `<league>.hockeytech_key` (**Advanced**, string, default empty) overrides the
 public feed key; leave it blank unless the league rotates its key.
@@ -273,10 +301,10 @@ both lists.
 
 ## Rotation, resume, and durations
 
-The plugin registers its fifteen modes in `manifest.json`, and the display
+The plugin registers its eighteen modes in `manifest.json`, and the display
 controller rotates through them in the order they appear:
 `nhl_recent`, `nhl_upcoming`, `nhl_live`, then the same three for
-`ncaa_mens`, then `ncaa_womens`, `ohl` and `pwhl`. Reorder them in
+`ncaa_mens`, then `ncaa_womens`, `ohl`, `pwhl` and `wjc`. Reorder them in
 `manifest.json` to change the sequence.
 
 A league or mode disabled in the config makes the plugin return `False` for that
@@ -354,8 +382,8 @@ Fallbacks used when the corresponding per-league setting is absent.
 
 ## Per-league settings
 
-Every table below exists five times — under `nhl`, `ncaa_mens`,
-`ncaa_womens`, `ohl` and `pwhl` — with the same keys (the OHL and PWHL defaults
+Every table below exists six times — under `nhl`, `ncaa_mens`,
+`ncaa_womens`, `ohl`, `pwhl` and `wjc` — with the same keys (the last three's defaults
 are the NCAA ones). `<league>` stands for any of them; where the
 NHL default differs, both are given as *NHL / NCAA*.
 
@@ -811,12 +839,16 @@ most once every five minutes and shared by Recent and Upcoming; the live mode
 asks for today's games at the live update interval. If the feed is unreachable
 the last copy is kept on screen.
 
+The World Juniors come from the IIHF,
+`https://game-center-api.iihf.com/game-center/tournaments/<id>/schedule`, on the
+same schedule, plus one play-by-play request per live game at each live poll.
+
 Crests are downloaded on first sight and cached under
 `assets/sports/nhl_logos/`, `assets/sports/ncaa_mens_logos/`, and
 `assets/sports/ncaa_womens_logos/`; OHL crests come from the feed's own logo
 URLs into `assets/sports/ohl_logos/`. PWHL crests ship with the plugin in
-`assets/pwhl_logos/`, and a club missing there is downloaded into the same
-folder. If a download fails, a placeholder is generated from the team
+`assets/pwhl_logos/`, and World Juniors flags in `assets/wjc_logos/`; one missing
+there is downloaded into the same folder. If a download fails, a placeholder is generated from the team
 abbreviation.
 
 ## Example configurations
@@ -902,8 +934,8 @@ durations.
 ## Troubleshooting
 
 **Nothing appears.** Check that `enabled` is on, and that the league's own
-`enabled` is on — both NCAA leagues, the OHL and the PWHL are off by
-default. The PWHL season runs roughly November to May, so out of season its
+`enabled` is on — both NCAA leagues, the OHL, the PWHL and the World
+Juniors are off by default. The PWHL season runs roughly November to May, so out of season its
 Recent screen is empty.
 
 **Shots on goal never show.** Confirm

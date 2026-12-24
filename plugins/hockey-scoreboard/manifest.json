@@ -1,9 +1,9 @@
 {
   "id": "hockey-scoreboard",
   "name": "Hockey Scoreboard",
-  "version": "1.55.6",
+  "version": "1.56.0",
   "author": "ChuckBuilds",
-  "description": "Live, recent, and upcoming hockey games across NHL, NCAA Men's, NCAA Women's, OHL and PWHL hockey with real-time scores and schedules",
+  "description": "Live, recent, and upcoming hockey games across NHL, NCAA Men's, NCAA Women's, OHL, PWHL and World Juniors hockey with real-time scores and schedules",
   "homepage": "https://github.com/ChuckBuilds/ledmatrix-plugins/tree/main/plugins/hockey-scoreboard",
   "entry_point": "manager.py",
   "class_name": "HockeyScoreboardPlugin",
@@ -18,7 +18,9 @@
     "ohl",
     "pwhl",
     "chl",
-    "womens-hockey"
+    "womens-hockey",
+    "world-juniors",
+    "iihf"
   ],
   "icon": "fas fa-hockey-puck",
   "compatible_versions": [
@@ -33,7 +35,7 @@
   },
   "config_schema": "config_schema.json",
   "assets": {
-    "logos": "Uses shared LEDMatrix assets/sports/nhl_logos and assets/sports/ncaa_logos directories; OHL logos are downloaded from the HockeyTech feed into assets/sports/ohl_logos; PWHL logos ship in assets/pwhl_logos"
+    "logos": "Uses shared LEDMatrix assets/sports/nhl_logos and assets/sports/ncaa_logos directories; OHL logos are downloaded from the HockeyTech feed into assets/sports/ohl_logos; PWHL logos ship in assets/pwhl_logos; World Juniors country flags ship in assets/wjc_logos"
   },
   "update_interval": 60,
   "default_duration": 15,
@@ -52,7 +54,10 @@
     "ohl_live",
     "pwhl_recent",
     "pwhl_upcoming",
-    "pwhl_live"
+    "pwhl_live",
+    "wjc_recent",
+    "wjc_upcoming",
+    "wjc_live"
   ],
   "api_requirements": [
     {
@@ -68,9 +73,22 @@
       "description": "Scores and schedules for the OHL and PWHL, which ESPN does not carry. Uses the public scorebar feed and keys each league's own website uses; only contacted when OHL or PWHL is enabled",
       "url": "https://lscluster.hockeytech.com/feed/index.php",
       "rate_limit": "No published rate limit; schedules are cached for 5 minutes and live games are polled at the league's live update interval"
+    },
+    {
+      "name": "IIHF Game Center API",
+      "required": false,
+      "description": "Scores, schedule and play-by-play for the World Juniors, which ESPN does not carry. The undocumented JSON feed behind iihf.com's game pages, no key; only contacted when the World Juniors are enabled",
+      "url": "https://game-center-api.iihf.com/game-center/tournaments",
+      "rate_limit": "No published rate limit; the schedule is cached for 5 minutes and live games are polled at the league's live update interval"
     }
   ],
   "versions": [
+    {
+      "version": "1.56.0",
+      "released": "2026-12-24",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Adds the IIHF World Junior Championship (wjc_recent, wjc_upcoming, wjc_live), off by default, with country flags, a favorite-countries picker, live priority and goal and win celebrations. ESPN does not carry the tournament, so games come from the IIHF's own feed. That feed has no running clock: a live game shows the period and the time left at the latest play. Playoff games appear once both teams are known. No odds, shots on goal, power plays or goal scorer card."
+    },
     {
       "version": "1.55.6",
       "released": "2026-12-22",
