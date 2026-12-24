@@ -172,7 +172,9 @@ def possession_ball_box(text_x, text_width, text_height, text_y,
                         left_limit: int, right_limit: int,
                         possession: Optional[str],
                         icon_size: Tuple[int, int] = POSSESSION_BALL_SIZE,
-                        gap: int = 3):
+                        gap: int = 3,
+                        offset: Tuple[int, int] = (0, 0),
+                        taken=None):
     """Where the possession ball goes beside an already-placed down & distance
     string, or None when there is no room for it clear of the corners.
 
@@ -182,7 +184,11 @@ def possession_ball_box(text_x, text_width, text_height, text_y,
     dropped rather than the wording shortened or the timeout bars overdrawn.
 
     *left_limit* / *right_limit* bound the space the timeout bars and the
-    record text leave free.
+    record text leave free. They describe the corners in their usual places, so
+    once the ball or the bars have been moved by the user's layout offsets, pass
+    *taken* instead: the boxes (x0, y0, x1, y1, inclusive) those are really
+    drawn in. The ball, moved by *offset*, is then dropped only if it would
+    land on one of them.
     """
     if not possession:
         return None
@@ -197,11 +203,16 @@ def possession_ball_box(text_x, text_width, text_height, text_y,
         x = int(text_x + text_width) + gap
     else:
         return None
-    if x < left_limit or x + icon_w > right_limit:
+    if taken is None and (x < left_limit or x + icon_w > right_limit):
         return None
     # Centred on the text exactly as the old fixed-offset arithmetic did
     y = int(text_y) + int(text_height) // 2 - icon_h // 2
-    return (x, y, x + icon_w - 1, y + icon_h - 1)
+    x, y = x + offset[0], y + offset[1]
+    box = (x, y, x + icon_w - 1, y + icon_h - 1)
+    if any(box[0] <= x1 and x0 <= box[2] and box[1] <= y1 and y0 <= box[3]
+           for x0, y0, x1, y1 in taken or ()):
+        return None
+    return box
 
 
 def _bdf_pixel_size(path):
@@ -1611,7 +1622,9 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
                     dd_x, fit.width, fit.height, dd_y, left, right,
                     game.get("possession_indicator"),
                     icon_size=self._possession_icon_size(),
-                    gap=self._ctx.px(3, minimum=2))
+                    gap=self._ctx.px(3, minimum=2),
+                    offset=self._offset_of('possession'),
+                    taken=self._corner_boxes_adaptive(draw, game, regs))
                 if icon_box:
                     draw_possession_football(draw, icon_box)
 
@@ -1661,36 +1674,59 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
                     right = min(right, r.right - fit.width)
         return int(left), int(right)
 
+    def _offset_of(self, element: str) -> Tuple[int, int]:
+        """The user's x/y offset for an element, as _region_for applies it."""
+        moved = self._region_for(Region(0, 0, 1, 1), element)
+        return moved.x, moved.y
+
+    def _corner_boxes_adaptive(self, draw: ImageDraw.Draw, game: Dict, regs):
+        """Boxes the timeout bars and records are drawn in, or None while the
+        ball and the bars are where the layout puts them (the free band above
+        already describes that)."""
+        if self._offset_of('possession') == (0, 0) == self._offset_of('timeouts'):
+            return None
+        boxes = [box for _side, _i, box in self._timeout_boxes_adaptive(regs)]
+        league = game.get("league", "nfl")
+        show_records = self._get_display_option(league, "show_records")
+        show_ranking = self._get_display_option(league, "show_ranking")
+        if show_records or show_ranking:
+            for side, corner in (('away', regs.bottom_left), ('home', regs.bottom_right)):
+                text = self._get_team_display_text(
+                    game.get(f'{side}_abbr', ''), game.get(f'{side}_record', ''),
+                    show_records, show_ranking)
+                if not text:
+                    continue
+                r = self._region_for(corner, 'records').inset(2, 0)
+                fit = self._fit_element('detail', text, r, ADAPTIVE_LADDER_TEXT)
+                x = r.x if side == 'away' else r.right - fit.width
+                boxes.append((x, r.bottom - fit.height, x + fit.width - 1, r.bottom - 1))
+        return boxes
+
     def _possession_icon_size(self) -> Tuple[int, int]:
         """Ball size for the adaptive card: the px()-scaled radii it always
         used, unchanged. Only where the ball is placed has changed."""
         return (2 * self._ctx.px(3, minimum=2) + 1,
                 2 * self._ctx.px(2, minimum=1) + 1)
 
-    def _draw_timeouts_adaptive(self, draw: ImageDraw.Draw, game: Dict,
-                                regs) -> None:
-        """Timeout bars in the bottom corners, sized with the card."""
+    def _timeout_boxes_adaptive(self, regs):
+        """(side, index, box) of each timeout bar, sized with the card."""
         bar_w = self._ctx.px(4, minimum=3)
         bar_h = self._ctx.px(2, minimum=2)
-        spacing = self._ctx.px(1, minimum=1)
+        step = bar_w + self._ctx.px(1, minimum=1)
         margin = self._ctx.px(2, minimum=2)
-        timeout_y = self.display_height - bar_h - 1
+        y = self.display_height - bar_h - 1 + self._offset_of('timeouts')[1]
+        left = self._region_for(regs.bottom_left, 'timeouts').x + margin
+        right = self._region_for(regs.bottom_right, 'timeouts').right - margin - bar_w
+        return [(side, i, (x, y, x + bar_w, y + bar_h))
+                for side, first in (('away', left), ('home', right - 2 * step))
+                for i in range(3) for x in (first + i * step,)]
 
-        left = self._region_for(regs.bottom_left, 'timeouts')
-        away_timeouts = game.get("away_timeouts", 0)
-        for i in range(3):
-            to_x = left.x + margin + i * (bar_w + spacing)
-            color = (255, 255, 255) if i < away_timeouts else (80, 80, 80)
-            draw.rectangle([to_x, timeout_y, to_x + bar_w, timeout_y + bar_h],
-                           fill=color, outline=(0, 0, 0))
-
-        right = self._region_for(regs.bottom_right, 'timeouts')
-        home_timeouts = game.get("home_timeouts", 0)
-        for i in range(3):
-            to_x = right.right - margin - bar_w - (2 - i) * (bar_w + spacing)
-            color = (255, 255, 255) if i < home_timeouts else (80, 80, 80)
-            draw.rectangle([to_x, timeout_y, to_x + bar_w, timeout_y + bar_h],
-                           fill=color, outline=(0, 0, 0))
+    def _draw_timeouts_adaptive(self, draw: ImageDraw.Draw, game: Dict,
+                                regs) -> None:
+        """Timeout bars in the bottom corners."""
+        for side, i, box in self._timeout_boxes_adaptive(regs):
+            color = (255, 255, 255) if i < game.get(f"{side}_timeouts", 0) else (80, 80, 80)
+            draw.rectangle(box, fill=color, outline=(0, 0, 0))
 
     def _draw_records_adaptive(self, draw: ImageDraw.Draw, game: Dict, regs,
                                show_records: bool, show_ranking: bool) -> None:

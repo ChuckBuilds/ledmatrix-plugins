@@ -167,6 +167,45 @@ class Football(SportsCore):
                 right = min(right, display_width - 3 - draw.textlength(home_text, font=font))
         return int(left), int(right)
 
+    def _offset_of(self, element: str):
+        """The user's x/y offset for an element."""
+        return (self._get_layout_offset(element, 'x_offset'),
+                self._get_layout_offset(element, 'y_offset'))
+
+    def _timeout_boxes(self, display_width: int, display_height: int):
+        """(side, index, box) of each timeout bar, where it is drawn."""
+        bar_w, bar_h, spacing = 4, 2, 1
+        dx, dy = self._offset_of('timeouts')
+        step = bar_w + spacing
+        y = display_height - bar_h - 1 + dy  # Bottom edge
+        firsts = (('away', 2), ('home', display_width - 2 - bar_w - 2 * step))
+        return [(side, i, (x, y, x + bar_w, y + bar_h))
+                for side, first in firsts
+                for i in range(3) for x in (first + i * step + dx,)]
+
+    def _corner_boxes(self, draw, game: Dict, display_width: int, display_height: int):
+        """Boxes the timeout bars and records are drawn in, or None while the
+        ball and the bars are in their usual places, which _bottom_free_band
+        already describes."""
+        if self._offset_of('possession') == (0, 0) == self._offset_of('timeouts'):
+            return None
+        boxes = [box for _side, _i, box in self._timeout_boxes(display_width, display_height)]
+        if self.show_records or self.show_ranking:
+            font = self._record_font()
+            y = self._record_y(draw, font, display_height)
+            for side in ("away", "home"):
+                text = self._corner_text(game, side)
+                if text:
+                    x = 3 if side == "away" else display_width - 3 - draw.textlength(text, font=font)
+                    boxes.append(draw.textbbox((x, y), text, font=font))
+        return boxes
+
+    @staticmethod
+    def _record_y(draw, font, display_height: int) -> int:
+        """Top of the bottom-corner record/ranking text."""
+        bbox = draw.textbbox((0, 0), "0-0", font=font)
+        return display_height - (bbox[3] - bbox[1]) - 4
+
 
 class FootballLive(Football, SportsLive):
     def __init__(self, config: Dict[str, Any], display_manager, cache_manager, logger: logging.Logger, sport_key: str):
@@ -341,38 +380,17 @@ class FootballLive(Football, SportsLive):
                 corner_left, corner_right = self._bottom_free_band(draw_overlay, game)
                 icon_box = possession_ball_box(
                     dd_x, dd_width, 6, dd_y, corner_left, corner_right,
-                    game.get("possession_indicator"))
+                    game.get("possession_indicator"),
+                    offset=self._offset_of('possession'),
+                    taken=self._corner_boxes(draw_overlay, game, display_width, display_height))
                 if icon_box:
-                    # Still placed beside the down & distance text; its own
-                    # offsets add on top of where that puts it.
-                    pdx = self._get_layout_offset('possession', 'x_offset')
-                    pdy = self._get_layout_offset('possession', 'y_offset')
-                    if pdx or pdy:
-                        x0, y0, x1, y1 = icon_box
-                        icon_box = (x0 + pdx, y0 + pdy, x1 + pdx, y1 + pdy)
                     draw_possession_football(draw_overlay, icon_box)
 
             # Timeouts (Bottom corners) - 3 small bars per team
-            timeout_bar_width = 4
-            timeout_bar_height = 2
-            timeout_spacing = 1
-            timeout_y = (display_height - timeout_bar_height - 1
-                         + self._get_layout_offset('timeouts', 'y_offset'))  # Bottom edge
-            timeout_dx = self._get_layout_offset('timeouts', 'x_offset')
-
-            # Away Timeouts (Bottom Left)
-            away_timeouts_remaining = game.get("away_timeouts", 0)
-            for i in range(3):
-                to_x = 2 + i * (timeout_bar_width + timeout_spacing) + timeout_dx
-                color = (255, 255, 255) if i < away_timeouts_remaining else (80, 80, 80) # White if available, gray if used
-                draw_overlay.rectangle([to_x, timeout_y, to_x + timeout_bar_width, timeout_y + timeout_bar_height], fill=color, outline=(0,0,0))
-
-             # Home Timeouts (Bottom Right)
-            home_timeouts_remaining = game.get("home_timeouts", 0)
-            for i in range(3):
-                to_x = display_width - 2 - timeout_bar_width - (2-i) * (timeout_bar_width + timeout_spacing) + timeout_dx
-                color = (255, 255, 255) if i < home_timeouts_remaining else (80, 80, 80) # White if available, gray if used
-                draw_overlay.rectangle([to_x, timeout_y, to_x + timeout_bar_width, timeout_y + timeout_bar_height], fill=color, outline=(0,0,0))
+            for side, i, box in self._timeout_boxes(display_width, display_height):
+                # White if available, gray if used
+                color = (255, 255, 255) if i < game.get(f"{side}_timeouts", 0) else (80, 80, 80)
+                draw_overlay.rectangle(box, fill=color, outline=(0,0,0))
 
             # Draw odds if available
             if 'odds' in game and game['odds']:
@@ -382,9 +400,7 @@ class FootballLive(Football, SportsLive):
             # Draw records or rankings if enabled
             if self.show_records or self.show_ranking:
                 record_font = self._record_font()
-                record_bbox = draw_overlay.textbbox((0,0), "0-0", font=record_font)
-                record_height = record_bbox[3] - record_bbox[1]
-                record_y = display_height - record_height - 4
+                record_y = self._record_y(draw_overlay, record_font, display_height)
 
                 # Same strings _bottom_free_band reserved space for, so the
                 # possession ball can never be drawn on top of them.

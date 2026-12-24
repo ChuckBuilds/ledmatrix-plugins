@@ -598,6 +598,19 @@ class SportsCore(SportsCardOptionsMixin, SportsGameRulesMixin, SportsFetchMixin,
         "records": ("record",),
     }
 
+    def _ranking_offset(self, text: str, axis: str) -> int:
+        """customization.layout.ranking.<axis> for a "#N" ranking, else 0.
+
+        Rankings share the records slot -- the scorebug draws a team's
+        ranking where its record would go, at the records offsets -- so the
+        ranking offsets the schema has always offered add on top of those
+        for ranking text only. Seeds "(3)" and records "28-4" are unaffected.
+        At 0 (the default) nothing moves.
+        """
+        if not text or not str(text).startswith("#"):
+            return 0
+        return self._get_layout_offset('ranking', axis)
+
     def _get_layout_offset(self, element: str, axis: str, default: int = 0) -> int:
         """
         Get layout offset for a specific element and axis.
@@ -1609,7 +1622,8 @@ class SportsUpcoming(SportsUpcomingFavoritesMixin, SportsCore):
                         self._draw_text_with_outline(
                             draw_overlay,
                             away_text,
-                            (away_record_x, record_y),
+                            (away_record_x + self._ranking_offset(away_text, 'x_offset'),
+                             record_y + self._ranking_offset(away_text, 'y_offset')),
                             record_font,
                         )
 
@@ -1648,7 +1662,8 @@ class SportsUpcoming(SportsUpcomingFavoritesMixin, SportsCore):
                         self._draw_text_with_outline(
                             draw_overlay,
                             home_text,
-                            (home_record_x, record_y),
+                            (home_record_x + self._ranking_offset(home_text, 'x_offset'),
+                             record_y + self._ranking_offset(home_text, 'y_offset')),
                             record_font,
                         )
 
@@ -2146,7 +2161,8 @@ class SportsRecent(SportsRecentFavoritesMixin, SportsRecentSharedMixin, SportsCo
                         self._draw_text_with_outline(
                             draw_overlay,
                             away_text,
-                            (away_record_x, record_y),
+                            (away_record_x + self._ranking_offset(away_text, 'x_offset'),
+                             record_y + self._ranking_offset(away_text, 'y_offset')),
                             record_font,
                         )
 
@@ -2185,7 +2201,8 @@ class SportsRecent(SportsRecentFavoritesMixin, SportsRecentSharedMixin, SportsCo
                         self._draw_text_with_outline(
                             draw_overlay,
                             home_text,
-                            (home_record_x, record_y),
+                            (home_record_x + self._ranking_offset(home_text, 'x_offset'),
+                             record_y + self._ranking_offset(home_text, 'y_offset')),
                             record_font,
                         )
 

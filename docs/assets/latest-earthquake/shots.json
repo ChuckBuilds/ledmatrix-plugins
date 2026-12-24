@@ -1,0 +1,25 @@
+{
+  "plugin": "latest-earthquake",
+  "defaults": {
+    "width": 128,
+    "height": 32,
+    "scale": 6,
+    "freeze_time": "2026-12-18T15:25:00+00:00",
+    "mock_data": {
+      "latest-earthquake_6.0": {
+        "magnitude": 7.1,
+        "region": "Japan",
+        "near": "E of Hokkaido",
+        "time": 1797598485.853
+      }
+    }
+  },
+  "shots": [
+    {
+      "name": "hero",
+      "config": {
+        "enabled": true
+      }
+    }
+  ]
+}

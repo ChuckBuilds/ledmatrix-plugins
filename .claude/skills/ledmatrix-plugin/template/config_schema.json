@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "__PLUGIN_NAME__",
+  "description": "__DESCRIPTION__",
+  "x-propertyOrder": ["enabled", "repo", "display_duration", "update_interval", "customization"],
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "title": "Enabled",
+      "description": "Show this plugin in the rotation"
+    },
+    "repo": {
+      "type": "string",
+      "default": "ChuckBuilds/LEDMatrix",
+      "minLength": 3,
+      "maxLength": 140,
+      "title": "Repository",
+      "description": "GitHub repository to show, as owner/name"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 300,
+      "title": "Display Duration",
+      "description": "Seconds to show this screen each time it comes round"
+    },
+    "update_interval": {
+      "type": "integer",
+      "default": 1800,
+      "minimum": 300,
+      "maximum": 86400,
+      "title": "Update Interval",
+      "description": "Seconds between data refreshes",
+      "x-advanced": true
+    },
+    "customization": {
+      "type": "object",
+      "title": "Display Customization",
+      "description": "Text is sized to fit the panel until you change its font or size.",
+      "x-style-elements": {
+        "title_text": {
+          "title": "Title",
+          "font": {"default": "4x6-font.ttf"},
+          "size": {"default": 6, "min": 4, "max": 32},
+          "color": {"default": [150, 150, 150]},
+          "offsets": true,
+          "visible": true,
+          "align": true
+        },
+        "value_text": {
+          "title": "Value",
+          "font": {"default": "PressStart2P-Regular.ttf"},
+          "size": {"default": 8, "min": 4, "max": 32},
+          "color": {"default": [255, 200, 0]},
+          "offsets": true,
+          "visible": true,
+          "align": true
+        },
+        "detail_text": {
+          "title": "Detail",
+          "font": {"default": "4x6-font.ttf"},
+          "size": {"default": 6, "min": 4, "max": 32},
+          "color": {"default": [0, 180, 255]},
+          "offsets": true,
+          "visible": true,
+          "align": true
+        }
+      }
+    }
+  }
+}

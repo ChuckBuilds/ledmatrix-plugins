@@ -1,7 +1,7 @@
 {
   "id": "baseball-scoreboard",
   "name": "Baseball Scoreboard",
-  "version": "1.66.6",
+  "version": "1.66.7",
   "update_interval": 60,
   "author": "ChuckBuilds",
   "description": "Live, recent, and upcoming baseball games across MLB, MiLB, and NCAA Baseball with real-time scores and schedules",
@@ -31,6 +31,12 @@
   "branch": "main",
   "plugin_path": "plugins/baseball-scoreboard",
   "versions": [
+    {
+      "version": "1.66.7",
+      "released": "2026-12-21",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "The scorebug now honours the Team Rankings position offsets (customization.layout.ranking). A team's \"#N\" ranking is drawn in the records slot, and the ranking offsets now add to the records offsets for rankings only, so with them at 0 (the default) nothing moves and records are unaffected. If you set them before and they seemed to do nothing, they now apply. The live scorebug now honours the Game Score and Game Status/Inning position offsets, which it ignored before: the score offsets move the Team:Runs row and the status offsets move the inning (bases and outs keep their own offsets). Any you set for the other screens now move the live game as well."
+    },
     {
       "version": "1.66.6",
       "released": "2026-12-20",

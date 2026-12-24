@@ -1,0 +1,27 @@
+{
+  "id": "__PLUGIN_ID__",
+  "name": "__PLUGIN_NAME__",
+  "version": "1.0.0",
+  "author": "__AUTHOR__",
+  "description": "__DESCRIPTION__",
+  "entry_point": "manager.py",
+  "class_name": "__CLASS_NAME__",
+  "category": "__CATEGORY__",
+  "tags": [],
+  "display_modes": ["__MODE__"],
+  "display": {
+    "design_size": {"width": 128, "height": 32}
+  },
+  "vegas_participation": "scroll",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [">=3.8.0"],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "__TODAY__",
+      "ledmatrix_min_version": "3.8.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "__TODAY__"
+}

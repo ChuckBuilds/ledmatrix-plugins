@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.53.5] - 2026-12-21
+
+### Fixed
+- The scorebug now honours the Team Rankings, Date and Time position
+  offsets. The "#N" ranking adds customization.layout.ranking to the records
+  offsets (records and seeds are unaffected), and the upcoming scorebug's
+  date and time rows add customization.layout.date / time to the status line
+  offsets that have always placed them. With these at 0 (the default)
+  nothing moves, and nudging the status line still carries the date and
+  time. If you set them before and they seemed to do nothing, they now
+  apply.
+- The live scorebug now honours the position offsets too (logos, score,
+  status line, records and rankings); it ignored all of them before, so any
+  you set for the other screens now move the live game as well.
+
 ## [1.53.4] - 2026-12-20
 
 ### Fixed

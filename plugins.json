@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22",
+  "last_updated": "2026-12-24",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -77,12 +77,12 @@
       "plugin_path": "plugins/baseball-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-21",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.66.6",
+      "latest_version": "1.66.7",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "basketball-scoreboard",
@@ -104,12 +104,12 @@
       "plugin_path": "plugins/basketball-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-21",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.53.4",
+      "latest_version": "1.53.5",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "calendar",
@@ -315,7 +315,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "3.29.5",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "715a2ea76497985b159b736f98da25b140513737"
     },
     {
       "id": "geochron",
@@ -416,13 +417,13 @@
       "plugin_path": "plugins/hockey-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.55.5",
+      "latest_version": "1.55.6",
       "icon": "fas fa-hockey-puck",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "lacrosse-scoreboard",
@@ -442,13 +443,13 @@
       "plugin_path": "plugins/lacrosse-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.45.6",
+      "latest_version": "1.45.7",
       "icon": "fas fa-baseball-ball",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "birdnet-go",
@@ -878,12 +879,12 @@
       "plugin_path": "plugins/soccer-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.51.1",
+      "latest_version": "2.51.2",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "static-image",
@@ -1038,13 +1039,13 @@
       "plugin_path": "plugins/ufc-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-21",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.27.5",
+      "latest_version": "1.27.6",
       "icon": "fas fa-fist-raised",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "weather",
@@ -1198,10 +1199,10 @@
       "downloads": 0,
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.44.6",
-      "last_updated": "2026-12-20",
+      "latest_version": "1.44.7",
+      "last_updated": "2026-12-22",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "tidbyt-baseball-scoreboard",
@@ -1244,12 +1245,12 @@
       "plugin_path": "plugins/nrl-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.43.6",
+      "latest_version": "1.43.7",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "jellyfin-now-playing",
@@ -1592,10 +1593,10 @@
       "plugin_path": "",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-18",
+      "last_updated": "2026-12-21",
       "verified": false,
       "screenshot": "",
-      "latest_version": "1.4.0",
+      "latest_version": "1.4.1",
       "ledmatrix_min_version": "3.8.0"
     },
     {
@@ -1703,6 +1704,31 @@
       "latest_version": "1.0.1",
       "ledmatrix_min_version": "3.8.8",
       "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+    },
+    {
+      "id": "latest-earthquake",
+      "name": "Latest Earthquake",
+      "description": "Shows the latest big earthquake with its magnitude, place and how long ago it was",
+      "author": "ChuckBuilds",
+      "category": "weather",
+      "tags": [
+        "earthquake",
+        "seismic",
+        "usgs",
+        "science"
+      ],
+      "repo": "https://github.com/ChuckBuilds/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/latest-earthquake",
+      "stars": 0,
+      "downloads": 0,
+      "last_updated": "2026-12-23",
+      "verified": true,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "icon": "fas fa-house-crack",
+      "ledmatrix_min_version": "3.8.0",
+      "commit": "6cbd68d86fdb769e39bc15eb7ee3cf8608dd99b4"
     }
   ]
 }

@@ -162,6 +162,9 @@ class _OddsProbe:
         self.logger = logging.getLogger("odds_probe")
         self._drawn = drawn
 
+    def _get_layout_offset(self, element, axis, default=0):
+        return default  # no layout offsets configured
+
     def _odds_color(self):
         return (0, 255, 0)
 

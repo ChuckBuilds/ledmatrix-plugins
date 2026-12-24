@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.43.7] - 2026-12-22
+
+### Fixed
+- The Betting Odds x/y offsets (Customization > Layout) now move the odds on
+  the full-screen scorebug. Only the scroll cards read them before. The
+  default position is unchanged.
+
 ## [1.43.6] - 2026-12-20
 
 ### Fixed

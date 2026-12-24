@@ -1,7 +1,7 @@
 {
   "id": "soccer-scoreboard",
   "name": "Soccer Scoreboard",
-  "version": "2.51.1",
+  "version": "2.51.2",
   "author": "ChuckBuilds",
   "description": "Live, recent, and upcoming soccer games across multiple leagues including Premier League, La Liga, Bundesliga, Serie A, Ligue 1, MLS, Liga Portugal, Champions League, Europa League, and FIFA World Cup",
   "category": "sports",
@@ -53,6 +53,12 @@
     "soccer_usa.1_upcoming"
   ],
   "versions": [
+    {
+      "version": "2.51.2",
+      "released": "2026-12-22",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "The Betting Odds x/y offsets (Customization > Layout) now move the odds on the full-screen scorebug. Only the scroll cards read them before. The default position is unchanged."
+    },
     {
       "version": "2.51.1",
       "released": "2026-12-20",

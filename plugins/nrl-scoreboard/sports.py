@@ -1119,7 +1119,10 @@ class SportsCore(SportsCardOptionsMixin, SportsGameRulesMixin, SportsFetchMixin,
             if not placements:
                 return
 
-            odds_y = 0
+            # Added to the default spot, so 0 draws exactly where it always did.
+            odds_dx = self._get_layout_offset('odds', 'x_offset')
+            placements = [(text, x + odds_dx, w) for text, x, w in placements]
+            odds_y = self._get_layout_offset('odds', 'y_offset')
             if self._odds_would_hit_top_row(top_span, placements):
                 # Step down one text row rather than overprint. Measured, not
                 # keyed to panel size: wide panels never reach the centre.

@@ -99,12 +99,19 @@ flow. See LEDMatrix's
 See [SUBMISSION.md](SUBMISSION.md) for the full submission flow. The
 short version:
 
-1. Copy the
-   [`plugins/hello-world/`](plugins/hello-world/) directory as a
-   starting template — it's intentionally tiny and well-commented.
-2. Rename the directory to your plugin id (lowercase, hyphens, e.g.
-   `my-cool-plugin`).
-3. Update `manifest.json`:
+1. Create it from the starter template. The id is lowercase with hyphens:
+
+   ```bash
+   python .claude/skills/ledmatrix-plugin/scripts/new_plugin.py my-cool-plugin \
+     --name "My Cool Plugin" --author "Your Name" \
+     --description "What it shows" --dest plugins
+   ```
+
+   It works as created and passes the safety harness.
+2. With [Claude Code](https://claude.com/claude-code), open this repo and
+   describe the plugin you want: the `ledmatrix-plugin` skill in `.claude/skills/`
+   knows the template, the checks and the conventions.
+3. Check `manifest.json`:
    - `id` must match the directory name
    - `class_name` must match the actual class name in `manager.py`
      **exactly** (case-sensitive, no spaces — see

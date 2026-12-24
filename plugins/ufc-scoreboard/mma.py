@@ -121,19 +121,26 @@ class MMA(SportsCore):
 
         record_bbox = draw_overlay.textbbox((0, 0), "0-0-0", font=record_font)
         record_height = record_bbox[3] - record_bbox[1]
-        record_y = self.display_height - record_height - bottom_offset
+        # customization.layout.records, as the scroll card reads it: the
+        # schema has always offered it, but the full-screen scorebug drew
+        # records at fixed positions. Added on top, so 0 changes nothing.
+        record_y = (self.display_height - record_height - bottom_offset
+                    + self._get_layout_offset("records", "y_offset"))
 
         # Fighter 2 record (left side)
         if fighter2_record:
             self._draw_text_with_outline(
-                draw_overlay, fighter2_record, (left_x, record_y), record_font
+                draw_overlay, fighter2_record,
+                (left_x + self._get_layout_offset("records", "fighter2_x_offset"), record_y),
+                record_font
             )
 
         # Fighter 1 record (right side)
         if fighter1_record:
             f1_bbox = draw_overlay.textbbox((0, 0), fighter1_record, font=record_font)
             f1_width = f1_bbox[2] - f1_bbox[0]
-            f1_x = self.display_width - f1_width - right_margin
+            f1_x = (self.display_width - f1_width - right_margin
+                    + self._get_layout_offset("records", "fighter1_x_offset"))
             self._draw_text_with_outline(
                 draw_overlay, fighter1_record, (f1_x, record_y), record_font
             )
@@ -825,10 +832,17 @@ class MMAUpcoming(MMA, SportsUpcoming):
 
             # Fight class / status text (top center)
             status_text = game.get("fight_class", game.get("status_text", ""))
+            # The weight class is positioned by customization.layout.fight_class,
+            # as on the scroll card; this screen drew it at a fixed spot.
+            # Added on top, so 0 changes nothing.
+            fc_dx = fc_dy = 0
+            if status_text and game.get("fight_class"):
+                fc_dx = self._get_layout_offset("fight_class", "x_offset")
+                fc_dy = self._get_layout_offset("fight_class", "y_offset")
             if status_text:
                 status_width = draw_overlay.textlength(status_text, font=self.fonts["time"])
-                status_center_x = (self.display_width - status_width) // 2
-                status_center_y = 1
+                status_center_x = (self.display_width - status_width) // 2 + fc_dx
+                status_center_y = 1 + fc_dy
                 self._draw_text_with_outline(
                     draw_overlay, status_text, (status_center_x, status_center_y), self.fonts["time"]
                 )
@@ -837,7 +851,8 @@ class MMAUpcoming(MMA, SportsUpcoming):
                 self._draw_dynamic_odds(
                     draw_overlay, game["odds"], self.display_width, self.display_height,
                     top_span=self._top_row_span(
-                        draw_overlay, status_text, self.fonts["time"]),
+                        draw_overlay, status_text, self.fonts["time"], fc_dx),
+                    top_dy=fc_dy,
                 )
 
             # Draw records if enabled
