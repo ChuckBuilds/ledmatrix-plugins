@@ -82,7 +82,7 @@
       "screenshot": "",
       "latest_version": "1.66.7",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "291359682082a9f7696ea6b9de1c0662c35492ec"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "basketball-scoreboard",
@@ -109,7 +109,7 @@
       "screenshot": "",
       "latest_version": "1.53.5",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "291359682082a9f7696ea6b9de1c0662c35492ec"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "calendar",
@@ -423,7 +423,7 @@
       "latest_version": "1.55.6",
       "icon": "fas fa-hockey-puck",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "lacrosse-scoreboard",
@@ -449,7 +449,7 @@
       "latest_version": "1.45.7",
       "icon": "fas fa-baseball-ball",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "birdnet-go",
@@ -884,7 +884,7 @@
       "screenshot": "",
       "latest_version": "2.51.2",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "static-image",
@@ -1045,7 +1045,7 @@
       "latest_version": "1.27.6",
       "icon": "fas fa-fist-raised",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "2af325579fdf319deb7028dd724fba2bf47ef686"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "weather",
@@ -1202,7 +1202,7 @@
       "latest_version": "1.44.7",
       "last_updated": "2026-12-22",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "tidbyt-baseball-scoreboard",
@@ -1250,7 +1250,7 @@
       "screenshot": "",
       "latest_version": "1.43.7",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
+      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
     },
     {
       "id": "jellyfin-now-playing",
