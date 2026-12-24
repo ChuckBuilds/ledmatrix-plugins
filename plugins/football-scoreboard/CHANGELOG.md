@@ -1,5 +1,26 @@
 # Changelog
 
+## [3.29.5] - 2026-12-22
+
+### Fixed
+- The Betting Odds x/y offsets (Customization > Layout) now move the odds on
+  the full-screen scorebug. Only the scroll cards read them before. The
+  default position is unchanged.
+
+## [3.29.4] - 2026-12-21
+
+### Fixed
+- The live scorebug now honours the Down & Distance, Possession and Timeouts
+  position offsets (`customization.layout.down_distance` / `possession` /
+  `timeouts`). They were always in the settings but did nothing. Each adds to
+  the current position, so a display with these at 0 (the default) is
+  unchanged, and Down & Distance still moves with the status line.
+  This applies to the adaptive layout too, though Down & Distance does not
+  follow the status line there. Positions set for one screen only (live, recent
+  or upcoming) now work in that layout as well. The ball is hidden where it would
+  land on the timeout bars or a record.
+  If you set one of these before and it seemed to do nothing, it now applies.
+
 ## [3.29.3] - 2026-12-20
 
 ### Fixed

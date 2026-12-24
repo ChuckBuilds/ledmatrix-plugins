@@ -311,12 +311,12 @@
       "plugin_path": "plugins/football-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "3.29.3",
+      "latest_version": "3.29.5",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "715a2ea76497985b159b736f98da25b140513737"
     },
     {
       "id": "geochron",
