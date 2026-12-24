@@ -154,7 +154,7 @@ ENDPOINTS = {
 # --------------------------------------------------------------------------
 # Family methods league managers define outside sports.py and core.
 EXPECTED_OVERRIDES = {
-    'league managers': 'none | milb_managers.py:BaseMiLBManager._fetch_todays_games | none | none | hockeytech_managers.py:BaseHockeyTechManager._fetch_todays_games | none | none | none | mma.py:MMALive._fetch_todays_games',
+    'league managers': 'none | milb_managers.py:BaseMiLBManager._fetch_todays_games | ncaam_basketball_managers.py:BaseNCAAMBasketballManager._fetch_todays_games,ncaaw_basketball_managers.py:BaseNCAAWBasketballManager._fetch_todays_games | none | hockeytech_managers.py:BaseHockeyTechManager._fetch_todays_games | none | none | none | mma.py:MMALive._fetch_todays_games',
 }
 
 # (league, Eastern time): requests ; cache read ; cache written -> event ids.
