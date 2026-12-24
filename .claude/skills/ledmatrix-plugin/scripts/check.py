@@ -12,7 +12,7 @@ Exits with check_plugin.py's status.
 import argparse
 import json
 import os
-import subprocess
+import subprocess  # nosec B404
 import sys
 import tempfile
 from pathlib import Path
@@ -77,7 +77,7 @@ def main() -> int:
         args.out.mkdir(parents=True, exist_ok=True)
     out = Path(tempfile.mkdtemp(prefix=f"{plugin_id}-", dir=args.out)).resolve()
 
-    status = subprocess.run(
+    status = subprocess.run(  # nosec B603 - no shell invoked (list-form argv)  # nosemgrep
         [sys.executable, str(core / "scripts" / "check_plugin.py"), "--plugin", plugin_id,
          "--plugin-dir", str(plugin.parent), "--out-dir", str(out), *extra],
         cwd=core).returncode

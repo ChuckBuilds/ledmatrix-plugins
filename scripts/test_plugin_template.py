@@ -12,7 +12,7 @@ Exit 0 pass, 1 fail, 2 skip (no core checkout).
 
 import json
 import os
-import subprocess
+import subprocess  # nosec B404
 import sys
 import tempfile
 from pathlib import Path
@@ -33,8 +33,9 @@ def main() -> int:
 
     def run(label, *command, cwd=REPO_ROOT):
         env = {**os.environ, "PYTHONPATH": str(core), "PYTHONDONTWRITEBYTECODE": "1"}
-        result = subprocess.run([sys.executable, *map(str, command)], cwd=cwd, env=env,
-                                capture_output=True, text=True)
+        result = subprocess.run(  # nosec B603 - no shell invoked (list-form argv)  # nosemgrep
+            [sys.executable, *map(str, command)], cwd=cwd, env=env,
+            capture_output=True, text=True)
         print(f"{'PASS' if result.returncode == 0 else 'FAIL'}: {label}")
         if result.returncode != 0:
             failures.append(label)
