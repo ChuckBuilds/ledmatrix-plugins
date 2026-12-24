@@ -1704,6 +1704,30 @@
       "latest_version": "1.0.1",
       "ledmatrix_min_version": "3.8.8",
       "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+    },
+    {
+      "id": "latest-earthquake",
+      "name": "Latest Earthquake",
+      "description": "Shows the latest big earthquake with its magnitude, place and how long ago it was",
+      "author": "ChuckBuilds",
+      "category": "weather",
+      "tags": [
+        "earthquake",
+        "seismic",
+        "usgs",
+        "science"
+      ],
+      "repo": "https://github.com/ChuckBuilds/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/latest-earthquake",
+      "stars": 0,
+      "downloads": 0,
+      "last_updated": "2026-12-23",
+      "verified": true,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "icon": "fas fa-house-crack",
+      "ledmatrix_min_version": "3.8.0"
     }
   ]
 }

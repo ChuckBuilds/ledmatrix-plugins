@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "Latest Earthquake",
+  "description": "Shows the latest big earthquake with its magnitude, place and how long ago it was",
+  "x-propertyOrder": [
+    "enabled",
+    "min_magnitude",
+    "display_duration",
+    "update_interval",
+    "customization"
+  ],
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "title": "Enabled",
+      "description": "Show this plugin in the rotation"
+    },
+    "min_magnitude": {
+      "type": "number",
+      "default": 6.0,
+      "minimum": 4.5,
+      "maximum": 8.0,
+      "multipleOf": 0.1,
+      "title": "Smallest Magnitude",
+      "description": "Only show earthquakes at least this strong. Worldwide, 6 happens a few times a week and 7 about once a month"
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 300,
+      "title": "Display Duration",
+      "description": "Seconds to show this screen each time it comes round"
+    },
+    "update_interval": {
+      "type": "integer",
+      "default": 300,
+      "minimum": 60,
+      "maximum": 86400,
+      "title": "Update Interval",
+      "description": "Seconds between checks for a new earthquake",
+      "x-advanced": true
+    },
+    "customization": {
+      "type": "object",
+      "title": "Display Customization",
+      "description": "Text is sized to fit the panel until you change its font or size.",
+      "x-style-elements": {
+        "magnitude_text": {
+          "title": "Magnitude",
+          "font": {
+            "default": "PressStart2P-Regular.ttf"
+          },
+          "size": {
+            "default": 16,
+            "min": 4,
+            "max": 32
+          },
+          "color": {
+            "default": [
+              255,
+              90,
+              0
+            ]
+          },
+          "offsets": true,
+          "visible": true,
+          "align": true
+        },
+        "label_text": {
+          "title": "Magnitude Label",
+          "font": {
+            "default": "4x6-font.ttf"
+          },
+          "size": {
+            "default": 6,
+            "min": 4,
+            "max": 32
+          },
+          "color": {
+            "default": [
+              170,
+              170,
+              170
+            ]
+          },
+          "offsets": true,
+          "visible": true,
+          "align": true
+        },
+        "place_text": {
+          "title": "Country or Region",
+          "font": {
+            "default": "4x6-font.ttf"
+          },
+          "size": {
+            "default": 6,
+            "min": 4,
+            "max": 32
+          },
+          "color": {
+            "default": [
+              255,
+              255,
+              255
+            ]
+          },
+          "offsets": true,
+          "visible": true,
+          "align": true
+        },
+        "near_text": {
+          "title": "Nearest Town",
+          "font": {
+            "default": "4x6-font.ttf"
+          },
+          "size": {
+            "default": 6,
+            "min": 4,
+            "max": 32
+          },
+          "color": {
+            "default": [
+              0,
+              190,
+              255
+            ]
+          },
+          "offsets": true,
+          "visible": true,
+          "align": true
+        },
+        "age_text": {
+          "title": "How Long Ago",
+          "font": {
+            "default": "4x6-font.ttf"
+          },
+          "size": {
+            "default": 6,
+            "min": 4,
+            "max": 32
+          },
+          "color": {
+            "default": [
+              255,
+              210,
+              0
+            ]
+          },
+          "offsets": true,
+          "visible": true,
+          "align": true
+        }
+      }
+    }
+  }
+}

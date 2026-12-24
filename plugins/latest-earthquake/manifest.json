@@ -1,0 +1,40 @@
+{
+  "id": "latest-earthquake",
+  "name": "Latest Earthquake",
+  "version": "1.0.0",
+  "author": "ChuckBuilds",
+  "description": "Shows the latest big earthquake with its magnitude, place and how long ago it was",
+  "entry_point": "manager.py",
+  "class_name": "LatestEarthquakePlugin",
+  "category": "weather",
+  "tags": [
+    "earthquake",
+    "seismic",
+    "usgs",
+    "science"
+  ],
+  "display_modes": [
+    "latest_earthquake"
+  ],
+  "display": {
+    "design_size": {
+      "width": 128,
+      "height": 32
+    }
+  },
+  "vegas_participation": "scroll",
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=3.8.0"
+  ],
+  "versions": [
+    {
+      "version": "1.0.0",
+      "released": "2026-12-23",
+      "ledmatrix_min_version": "3.8.0",
+      "notes": "First release."
+    }
+  ],
+  "last_updated": "2026-12-23",
+  "icon": "fas fa-house-crack"
+}

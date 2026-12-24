@@ -121,11 +121,12 @@ curl -X POST http://your-pi-ip:5000/api/v3/plugins/install \
 | [Geochron World Clock](./plugins/geochron/) | World map with the real-time day/night terminator | <a href="./plugins/geochron/"><img src="./docs/assets/geochron/hero.png" width="240" alt="geochron on an LED panel"></a> |
 | [ChromaClock Wide](./plugins/chromaclock-wide/) | Native-width animated clock with 28 styles for wide panels (designed on 320x32) | <a href="./plugins/chromaclock-wide/"><img src="./docs/assets/chromaclock-wide/hero.png" width="240" alt="chromaclock-wide on an LED panel"></a> |
 
-### Weather (2)
+### Weather (3)
 
 | Plugin | Description | Preview |
 |--------|-------------|---------|
 | [Weather Display](./plugins/ledmatrix-weather/) | Current conditions, hourly & daily forecasts (Open-Meteo) | <a href="./plugins/ledmatrix-weather/"><img src="./docs/assets/ledmatrix-weather/hero.png" width="240" alt="ledmatrix-weather on an LED panel"></a> |
+| [Latest Earthquake](./plugins/latest-earthquake/) | Most recent big earthquake worldwide: magnitude, place and how long ago (USGS) | <a href="./plugins/latest-earthquake/"><img src="./docs/assets/latest-earthquake/hero.png" width="240" alt="latest-earthquake on an LED panel"></a> |
 | [Tide Display](./plugins/tide-display/) | Coastal tides with animated wave level, schedule & 24-hour chart (NOAA) | <a href="./plugins/tide-display/"><img src="./docs/assets/tide-display/hero.png" width="240" alt="tide-display on an LED panel"></a> |
 
 ### Media (4)
