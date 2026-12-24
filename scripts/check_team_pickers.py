@@ -52,6 +52,8 @@ LEAGUE_PATHS = {
     # Not on ESPN: read from HockeyTech, the stats provider behind the league's
     # own site (see fetch_hockeytech_teams).
     "pwhl": "hockeytech/pwhl",
+    # Not on ESPN either: the IIHF's feed (see fetch_iihf_teams).
+    "wjc": "iihf/wjc",
 }
 
 # HockeyTech's modulekit feed, with the public key each league's own site sends
@@ -59,6 +61,9 @@ LEAGUE_PATHS = {
 HOCKEYTECH_KEYS = {"pwhl": "446521baf8c38984", "ohl": "f1aa699db3d81487"}
 HOCKEYTECH_URL = ("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit"
                   "&key={key}&client_code={client}&fmt=json&lang=en")
+
+IIHF_WJC_TOURNAMENTS = (781, 786)
+IIHF_URL = "https://game-center-api.iihf.com/game-center/tournaments/{}"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -91,11 +96,23 @@ def fetch_hockeytech_teams(client):
             for t in teams["SiteKit"]["Teamsbyseason"] if t.get("code")}
 
 
+def fetch_iihf_teams():
+    """The newest World Juniors whose field is set, as {code: country}. The ids
+    are hockey-scoreboard's data_sources.WJC_TOURNAMENTS, newest last."""
+    for tournament in reversed(IIHF_WJC_TOURNAMENTS):
+        teams = get_json(IIHF_URL.format(tournament)).get("teams")
+        if teams:
+            return {t["code"]: t["name"] for t in teams}
+    raise ValueError("no World Juniors tournament lists its teams")
+
+
 def fetch_teams(path):
     """ESPN's {abbreviation: display name}. ``limit=1000`` is not optional here:
     the default page size truncates the NCAA rosters to about half."""
     if path.startswith("hockeytech/"):
         return fetch_hockeytech_teams(path.split("/", 1)[1])
+    if path == "iihf/wjc":
+        return fetch_iihf_teams()
     payload = get_json(TEAMS_URL.format(path=path))
     entries = payload["sports"][0]["leagues"][0]["teams"]
     return {

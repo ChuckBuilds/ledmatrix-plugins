@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.56.0] - 2026-12-24
+
+### Added
+- IIHF World Junior Championship: Recent, Upcoming and Live modes
+  (`wjc_recent`, `wjc_upcoming`, `wjc_live`), off by default, with country
+  flags, a favorite-countries picker, live priority and goal and win
+  celebrations. ESPN does not carry the tournament, so games come from the
+  IIHF's own feed. It has no running clock: a live game shows the period and
+  the time left at the latest play. Playoff games appear once both teams are
+  known.
+
 ## [1.55.6] - 2026-12-22
 
 ### Fixed

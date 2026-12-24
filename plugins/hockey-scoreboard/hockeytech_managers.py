@@ -27,7 +27,11 @@ _SCHEDULE_CACHE_SECONDS = 300
 
 
 class BaseHockeyTechManager(Hockey):
-    """Hockey manager whose games come from a HockeyTech scorebar."""
+    """Hockey manager whose games come from a HockeyTech scorebar, or from
+    another non-ESPN feed that a subclass names (wjc_managers)."""
+
+    #: Names the feed in logs and in the schedule's cache key.
+    FEED_NAME = "HockeyTech"
 
     def __init__(
         self,
@@ -45,9 +49,7 @@ class BaseHockeyTechManager(Hockey):
             sport_key=sport_key,
         )
         self.league = sport_key
-        self.data_source = HockeyTechDataSource(
-            logger, sport_key, key_override=self.mode_config.get("hockeytech_key")
-        )
+        self.data_source = self._make_data_source(logger)
         # No ESPN event ids to price, and no shot totals on the scorebar.
         self.show_odds = False
         self.show_shots_on_goal = False
@@ -61,6 +63,11 @@ class BaseHockeyTechManager(Hockey):
         self.upcoming_enabled = display_modes.get("hockey_upcoming", False)
         self.live_enabled = display_modes.get("hockey_live", False)
 
+    def _make_data_source(self, logger: logging.Logger):
+        return HockeyTechDataSource(
+            logger, self.sport_key, key_override=self.mode_config.get("hockeytech_key")
+        )
+
     @staticmethod
     def _alias(code):
         if not isinstance(code, str):
@@ -69,7 +76,7 @@ class BaseHockeyTechManager(Hockey):
 
     def _schedule_cache_key_hockeytech(self) -> str:
         _, window = self._schedule_window()
-        return f"{self.sport_key}_hockeytech_schedule_{window}"
+        return f"{self.sport_key}_{self.FEED_NAME.lower()}_schedule_{window}"
 
     def _fetch_hockeytech_schedule(self) -> Optional[Dict]:
         """The Recent/Upcoming window, cached for a few minutes so both
@@ -92,7 +99,7 @@ class BaseHockeyTechManager(Hockey):
                 self.schedule_lookback_days + 1, self.schedule_lookahead_days + 1
             )
         except Exception as e:
-            self.logger.error(f"HockeyTech schedule fetch failed for {self.league}: {e}")
+            self.logger.error(f"{self.FEED_NAME} schedule fetch failed for {self.league}: {e}")
             stale = self.cache_manager.get(cache_key, max_age=None)
             return stale if isinstance(stale, dict) and "events" in stale else None
 
@@ -110,7 +117,7 @@ class BaseHockeyTechManager(Hockey):
         data = {"events": kept}
         self.cache_manager.set(cache_key, data, ttl=_SCHEDULE_CACHE_SECONDS)
         self.logger.info(
-            f"Fetched {self.league} schedule from HockeyTech: {len(kept)} events"
+            f"Fetched {self.league} schedule from {self.FEED_NAME}: {len(kept)} events"
         )
         return data
 
@@ -118,9 +125,9 @@ class BaseHockeyTechManager(Hockey):
         """Today's games (and last night's, for a game running past midnight),
         always fresh: the live poll's interval decides how often this runs."""
         try:
-            return {"events": self.data_source.events_for(1, 1)}
+            return {"events": self.data_source.todays_events()}
         except Exception as e:
-            self.logger.error(f"HockeyTech live fetch failed for {self.league}: {e}")
+            self.logger.error(f"{self.FEED_NAME} live fetch failed for {self.league}: {e}")
             return None
 
     def _fetch_data(self) -> Optional[Dict]:
