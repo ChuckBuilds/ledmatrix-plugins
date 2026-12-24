@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22",
+  "last_updated": "2026-12-24",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -1727,7 +1727,8 @@
       "screenshot": "",
       "latest_version": "1.0.0",
       "icon": "fas fa-house-crack",
-      "ledmatrix_min_version": "3.8.0"
+      "ledmatrix_min_version": "3.8.0",
+      "commit": "6cbd68d86fdb769e39bc15eb7ee3cf8608dd99b4"
     }
   ]
 }
