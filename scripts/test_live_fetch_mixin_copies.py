@@ -12,7 +12,9 @@ anyone noticing. So, for every scoreboard:
 1. No runtime file (tests excluded) defines one of the three methods, on any
    class or at module level -- except the league overrides of
    ``_fetch_todays_games`` in ``OVERRIDES`` (MiLB's and HockeyTech's own
-   feeds, and UFC's live manager, which splits core's answer into bouts).
+   feeds, the NCAA basketball managers, which ask for all of Division I once a
+   favourite is set, and UFC's live manager, which splits core's answer into
+   bouts).
 2. Every import from ``src.common.sports_live_fetch`` is plain -- not aliased,
    and not inside a ``try`` that catches ImportError, which can only hide which
    module was missing.
@@ -51,6 +53,8 @@ METHODS = {"_fetch_todays_games", "_fetch_odds", "_drain_odds_queue"}
 
 #: League managers that keep their own _fetch_todays_games: (plugin, file, class).
 OVERRIDES = {("baseball", "milb_managers.py", "BaseMiLBManager"),
+             ("basketball", "ncaam_basketball_managers.py", "BaseNCAAMBasketballManager"),
+             ("basketball", "ncaaw_basketball_managers.py", "BaseNCAAWBasketballManager"),
              ("hockey", "hockeytech_managers.py", "BaseHockeyTechManager"),
              ("ufc", "mma.py", "MMALive")}
 
