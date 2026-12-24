@@ -1,0 +1,7 @@
+{
+  "_comment": "Renders offline: the fixture fills the cache under the key update() reads.",
+  "config": {"repo": "ChuckBuilds/LEDMatrix"},
+  "mock_data": "test/fixtures/mock.json",
+  "fill_check": "strict",
+  "empty_check": "strict"
+}

@@ -347,6 +347,21 @@ python update_registry.py --dry-run # Preview changes
 
 ## 3rd Party Plugin Development
 
+### Start with Claude Code
+
+Describe the plugin you want and let [Claude Code](https://claude.com/claude-code)
+build it from our tested starter template. Install the skill once:
+
+```text
+/plugin install ledmatrix-plugin-dev --marketplace ChuckBuilds/ledmatrix-plugins
+```
+
+Then ask, for example, "make a LEDMatrix plugin that shows the tide at my beach".
+It is already active if you open Claude Code inside a clone of this repository.
+
+Prefer to write it yourself? Create a working plugin from the same template with
+the command in [CONTRIBUTING.md](./CONTRIBUTING.md#adding-a-new-plugin).
+
 ### Required Files
 
 Your plugin repository must contain:

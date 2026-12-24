@@ -1,0 +1,15 @@
+{
+  "name": "ledmatrix",
+  "owner": {"name": "ChuckBuilds"},
+  "metadata": {"description": "Claude Code tools for the LEDMatrix project"},
+  "plugins": [
+    {
+      "name": "ledmatrix-plugin-dev",
+      "source": "./.claude",
+      "description": "Create, check and publish LEDMatrix plugins from a tested starter template",
+      "homepage": "https://github.com/ChuckBuilds/ledmatrix-plugins",
+      "license": "GPL-3.0",
+      "strict": false
+    }
+  ]
+}
