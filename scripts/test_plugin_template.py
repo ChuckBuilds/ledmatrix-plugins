@@ -34,7 +34,7 @@ def main() -> int:
     def run(label, *command, cwd=REPO_ROOT):
         env = {**os.environ, "PYTHONPATH": str(core), "PYTHONDONTWRITEBYTECODE": "1"}
         result = subprocess.run(  # nosec B603 - no shell invoked (list-form argv)  # nosemgrep
-            [sys.executable, *map(str, command)], cwd=cwd, env=env,
+            [sys.executable, *map(str, command)], cwd=cwd, env=env,  # nosemgrep
             capture_output=True, text=True)
         print(f"{'PASS' if result.returncode == 0 else 'FAIL'}: {label}")
         if result.returncode != 0:

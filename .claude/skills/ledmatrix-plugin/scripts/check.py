@@ -78,7 +78,7 @@ def main() -> int:
     out = Path(tempfile.mkdtemp(prefix=f"{plugin_id}-", dir=args.out)).resolve()
 
     status = subprocess.run(  # nosec B603 - no shell invoked (list-form argv)  # nosemgrep
-        [sys.executable, str(core / "scripts" / "check_plugin.py"), "--plugin", plugin_id,
+        [sys.executable, str(core / "scripts" / "check_plugin.py"), "--plugin", plugin_id,  # nosemgrep
          "--plugin-dir", str(plugin.parent), "--out-dir", str(out), *extra],
         cwd=core).returncode
 
