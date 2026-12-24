@@ -68,6 +68,17 @@ If you prefer to maintain your own repo:
 3. **After Review**
    We'll add a registry entry in `plugins.json` pointing to your repo.
 
+### Option C: Made in the Plugin Composer
+
+Click **Submit** in the Composer. It downloads a ZIP and opens a filled-in issue
+here; attach the ZIP and post it. After review, a maintainer adds the plugin to
+this repository.
+
+Maintainers: unpack the ZIP into `plugins/`, add a `LICENSE` and the
+`plugins.json` entry, and open a pull request, so CI runs as in Option A. The
+ZIP is someone else's code: read `manager.py`, or open the ZIP in the Composer
+and submit it again to get code generated on your own device.
+
 ## Review Process
 
 For monorepo submissions (Option A), CI runs automatically on your PR:
