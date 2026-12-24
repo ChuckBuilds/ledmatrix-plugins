@@ -531,13 +531,14 @@ class SportsCore(SportsGameRulesMixin, SportsFetchMixin, SportsFavoritesMixin,
 
     def _draw_dynamic_odds(
         self, draw: ImageDraw.Draw, odds: Dict[str, Any], width: int, height: int,
-        top_span=None,
+        top_span=None, top_dy: int = 0,
     ) -> None:
         """Draw odds with dynamic positioning - only show negative spread and position O/U based on favored team.
 
         `top_span` is the (left, right) the card's own centred top-row text
         occupies (round clock, result, fight class). When the odds would touch
         it they step down one text row instead of printing through it.
+        `top_dy` is how far the user moved that text from its usual row.
         """
         try:
             # Skip odds rendering in test mode or if odds data is invalid
@@ -645,7 +646,20 @@ class SportsCore(SportsGameRulesMixin, SportsFetchMixin, SportsFavoritesMixin,
             if self._odds_would_hit_top_row(top_span, placements):
                 # Step down one text row, measured from the font rather than
                 # keyed to a panel size: wide panels never reach the centre.
-                odds_y += draw.textbbox((0, 0), "A", font=font)[3] + 2
+                odds_height = draw.textbbox((0, 0), "A", font=font)[3]
+                step = odds_y + odds_height + 2
+                if top_dy:
+                    # The text is not on its usual row: take the first row that
+                    # clears it and is on the panel -- the two odds rows, then
+                    # just below the text, then just above it.
+                    text_top = 1 + top_dy
+                    text_bottom = text_top + draw.textbbox((0, 0), "A", font=self.fonts["time"])[3]
+                    odds_y = next(
+                        (y for y in (odds_y, step, text_bottom + 1, text_top - odds_height - 1)
+                         if (y + odds_height < text_top or y > text_bottom)
+                         and 0 <= y and y + odds_height <= height), step)
+                else:
+                    odds_y = step
 
             for text, x, _w in placements:
                 self._draw_text_with_outline(

@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.66.7] - 2026-12-21
+
+### Fixed
+- The scorebug now honours the Team Rankings position offsets
+  (customization.layout.ranking). A team's "#N" ranking is drawn in the
+  records slot, and the ranking offsets now add to the records offsets for
+  rankings only, so with them at 0 (the default) nothing moves and records
+  are unaffected. If you set them before and they seemed to do nothing, they
+  now apply.
+- The live scorebug now honours the Game Score and Game Status/Inning
+  position offsets, which it ignored before: the score offsets move the
+  Team:Runs row and the status offsets move the inning (bases and outs keep
+  their own offsets). Any you set for the other screens now move the live
+  game as well.
+
 ## [1.66.6] - 2026-12-20
 
 ### Fixed

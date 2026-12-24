@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.45.7] - 2026-12-22
+
+### Fixed
+- Betting odds can now be moved: new Betting Odds x/y offsets under
+  Customization > Layout, applied on the full-screen scorebug and the scroll
+  cards. The default position is unchanged.
+
 ## [1.45.6] - 2026-12-20
 
 ### Fixed

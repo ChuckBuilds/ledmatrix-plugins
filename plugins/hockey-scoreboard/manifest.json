@@ -1,7 +1,7 @@
 {
   "id": "hockey-scoreboard",
   "name": "Hockey Scoreboard",
-  "version": "1.55.5",
+  "version": "1.55.6",
   "author": "ChuckBuilds",
   "description": "Live, recent, and upcoming hockey games across NHL, NCAA Men's, NCAA Women's, OHL and PWHL hockey with real-time scores and schedules",
   "homepage": "https://github.com/ChuckBuilds/ledmatrix-plugins/tree/main/plugins/hockey-scoreboard",
@@ -71,6 +71,12 @@
     }
   ],
   "versions": [
+    {
+      "version": "1.55.6",
+      "released": "2026-12-22",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Betting odds can now be moved: new Betting Odds x/y offsets under Customization > Layout, applied on the full-screen scorebug. The default position is unchanged."
+    },
     {
       "version": "1.55.5",
       "released": "2026-12-20",

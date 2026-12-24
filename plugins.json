@@ -77,12 +77,12 @@
       "plugin_path": "plugins/baseball-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-21",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.66.6",
+      "latest_version": "1.66.7",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "291359682082a9f7696ea6b9de1c0662c35492ec"
     },
     {
       "id": "basketball-scoreboard",
@@ -104,12 +104,12 @@
       "plugin_path": "plugins/basketball-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-21",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.53.4",
+      "latest_version": "1.53.5",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "291359682082a9f7696ea6b9de1c0662c35492ec"
     },
     {
       "id": "calendar",
@@ -417,13 +417,13 @@
       "plugin_path": "plugins/hockey-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.55.5",
+      "latest_version": "1.55.6",
       "icon": "fas fa-hockey-puck",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
     },
     {
       "id": "lacrosse-scoreboard",
@@ -443,13 +443,13 @@
       "plugin_path": "plugins/lacrosse-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.45.6",
+      "latest_version": "1.45.7",
       "icon": "fas fa-baseball-ball",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
     },
     {
       "id": "birdnet-go",
@@ -879,12 +879,12 @@
       "plugin_path": "plugins/soccer-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.51.1",
+      "latest_version": "2.51.2",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
     },
     {
       "id": "static-image",
@@ -1039,13 +1039,13 @@
       "plugin_path": "plugins/ufc-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-21",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.27.5",
+      "latest_version": "1.27.6",
       "icon": "fas fa-fist-raised",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "commit": "2af325579fdf319deb7028dd724fba2bf47ef686"
     },
     {
       "id": "weather",
@@ -1199,10 +1199,10 @@
       "downloads": 0,
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.44.6",
-      "last_updated": "2026-12-20",
+      "latest_version": "1.44.7",
+      "last_updated": "2026-12-22",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
     },
     {
       "id": "tidbyt-baseball-scoreboard",
@@ -1245,12 +1245,12 @@
       "plugin_path": "plugins/nrl-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-20",
+      "last_updated": "2026-12-22",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.43.6",
+      "latest_version": "1.43.7",
       "ledmatrix_min_version": "3.9.0",
-      "commit": "536462314195d8570aad3b68f5fb27b1592ba477"
+      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
     },
     {
       "id": "jellyfin-now-playing",

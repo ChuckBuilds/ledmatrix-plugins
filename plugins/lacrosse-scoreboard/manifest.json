@@ -1,7 +1,7 @@
 {
   "id": "lacrosse-scoreboard",
   "name": "Lacrosse Scoreboard",
-  "version": "1.45.6",
+  "version": "1.45.7",
   "author": "ChuckBuilds",
   "description": "Live, recent, and upcoming NCAA men's and women's lacrosse games with real-time scores and schedules",
   "homepage": "https://github.com/ChuckBuilds/ledmatrix-plugins/tree/main/plugins/lacrosse-scoreboard",
@@ -50,6 +50,12 @@
     }
   ],
   "versions": [
+    {
+      "version": "1.45.7",
+      "released": "2026-12-22",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Betting odds can now be moved: new Betting Odds x/y offsets under Customization > Layout, applied on the full-screen scorebug and the scroll cards. The default position is unchanged."
+    },
     {
       "version": "1.45.6",
       "released": "2026-12-20",

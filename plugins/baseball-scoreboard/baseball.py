@@ -2494,6 +2494,10 @@ class BaseballLive(BaseballActivityMixin, BaseballScorerCardMixin, BaseballCeleb
             inning_width = inning_bbox[2] - inning_bbox[0]
             inning_x = (self.display_width - inning_width) // 2
             inning_y = 1  # Position near top center
+            # The status offsets move the inning's text only: the bases and outs
+            # are placed from inning_bbox and have offsets of their own.
+            inning_x += self._get_layout_offset('status', 'x_offset')
+            inning_y += self._get_layout_offset('status', 'y_offset')
             # display_options.show_innings hides the ▲/▼ inning; "FINAL" is
             # the game's status, not the inning, and stays. The bbox above is
             # still measured so the bases sit where they always have.
@@ -2756,7 +2760,10 @@ class BaseballLive(BaseballActivityMixin, BaseballScorerCardMixin, BaseballCeleb
             # pushed down by the difference rather than drawn at the same y --
             # otherwise the abbreviation floats above the number it labels.
             row_height = max(label_height, score_height)
-            row_y = self.display_height - row_height - 2  # 2px padding, bottom
+            # The score offsets move the whole row: both teams' labels and runs.
+            row_y = (self.display_height - row_height - 2  # 2px padding, bottom
+                     + self._get_layout_offset('score', 'y_offset'))
+            score_dx = self._get_layout_offset('score', 'x_offset')
             label_y = row_y + (row_height - label_height)
             score_y = row_y + (row_height - score_height)
 
@@ -2765,7 +2772,7 @@ class BaseballLive(BaseballActivityMixin, BaseballScorerCardMixin, BaseballCeleb
                 return box[2] - box[0]
 
             # Away Team:Score (Bottom Left)
-            away_x = 2  # 2 pixels padding from left
+            away_x = 2 + score_dx  # 2 pixels padding from left
             draw_bottom_outlined_text(away_x, label_y, away_label, label_font)
             draw_bottom_outlined_text(
                 away_x + text_width(away_label, label_font), score_y,
@@ -2775,7 +2782,7 @@ class BaseballLive(BaseballActivityMixin, BaseballScorerCardMixin, BaseballCeleb
             home_width = (text_width(home_label, label_font)
                           + text_width(home_score_str, score_font))
             home_x = (
-                self.display_width - home_width - 2
+                self.display_width - home_width - 2 + score_dx
             )  # 2 pixels padding from right
             draw_bottom_outlined_text(home_x, label_y, home_label, label_font)
             draw_bottom_outlined_text(
