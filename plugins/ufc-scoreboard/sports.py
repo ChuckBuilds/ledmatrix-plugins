@@ -649,12 +649,15 @@ class SportsCore(SportsGameRulesMixin, SportsFetchMixin, SportsFavoritesMixin,
                 odds_height = draw.textbbox((0, 0), "A", font=font)[3]
                 step = odds_y + odds_height + 2
                 if top_dy:
-                    # The text is not on its usual row: take the first of the
-                    # two odds rows that clears it, or the one just below it.
+                    # The text is not on its usual row: take the first row that
+                    # clears it and is on the panel -- the two odds rows, then
+                    # just below the text, then just above it.
                     text_top = 1 + top_dy
                     text_bottom = text_top + draw.textbbox((0, 0), "A", font=self.fonts["time"])[3]
-                    odds_y = next(y for y in (odds_y, step, text_bottom + 1)
-                                  if y + odds_height < text_top or y > text_bottom)
+                    odds_y = next(
+                        (y for y in (odds_y, step, text_bottom + 1, text_top - odds_height - 1)
+                         if (y + odds_height < text_top or y > text_bottom)
+                         and 0 <= y and y + odds_height <= height), step)
                 else:
                     odds_y = step
 

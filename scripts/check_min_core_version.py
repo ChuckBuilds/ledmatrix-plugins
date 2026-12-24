@@ -187,6 +187,8 @@ MODULE_FIRST_VERSION = {
     # release is tagged, set each None entry here to that tag -- the test's
     # tag-verification section insists on it once the tag is in its list.
     "src.plugin_schedule": None,  # core #799 (per-plugin schedules)
+    "src.common.plugin_data": None,  # core #814 (Plugin Composer live data)
+    "src.plugin_system.composer_designs": None,  # core #814
     "src.plugin_system.auto_elements": None,  # core #413 (Layout Editor and Plugin Composer)
     "src.plugin_system.layout_preview": None,  # core #413
     "src.plugin_system.layouts": None,  # core #413

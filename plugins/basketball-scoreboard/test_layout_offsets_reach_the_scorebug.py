@@ -143,11 +143,12 @@ def main():
     up = game(is_final=False, is_upcoming=True, status_text="", period_text="")
     ub, _ = draw(upcoming, {}, up, records=False)
     check("upcoming draws the date and time", "7:30PM" in ub, str(sorted(ub)))
+    rows = {"time": "7:30PM", "date": "Jan 14"}
     for element, dx in (("time", 4), ("date", -3)):
         um, _ = draw(upcoming, {element: {"x_offset": dx}}, up, records=False)
         changed = {t: (um[t][0][0] - p[0][0]) for t, p in ub.items() if t in um and um[t] != p}
         check(f"upcoming {element}.x_offset moves exactly one row by {dx}",
-              list(changed.values()) == [dx], str(changed))
+              changed == {rows[element]: dx}, str(changed))
     us, _ = draw(upcoming, {"status": {"x_offset": 2}}, up, records=False)
     shifted = {t for t, p in ub.items() if t in us and us[t][0][0] - p[0][0] == 2}
     check("a status x nudge still carries the date and time rows", len(shifted) >= 2, str(shifted))
