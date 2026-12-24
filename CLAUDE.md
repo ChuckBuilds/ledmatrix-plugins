@@ -88,7 +88,10 @@ These are not general Python advice — they exist because of how *this* stack w
    OAuth artifacts (`credentials.json`, `token.pickle`) are gitignored at the
    repo root.
 
-Starter template: `plugins/hello-world/`. Best feature references: sports
+Starter template: `.claude/skills/ledmatrix-plugin/template/`, created with that
+skill's `scripts/new_plugin.py`; the `ledmatrix-plugin` skill covers the whole
+workflow. `scripts/test_plugin_template.py` keeps it passing our checks: when a
+convention changes, change the template too. Best feature references: sports
 scoreboards (`hockey-scoreboard`, `football-scoreboard`, …).
 
 ---
@@ -228,7 +231,8 @@ topic 08 first.
 ## Standing decisions (so we don’t re-argue)
 
 - Prefer editing an existing plugin’s patterns over inventing new architecture.
-- New plugins start from `hello-world`, not by copying a full scoreboard.
+- New plugins start from the `ledmatrix-plugin` skill's template, not by copying
+  a full scoreboard. `hello-world` stays as the smallest working plugin.
 - Mark fine-tuning config keys `x-advanced: true`.
 - `layout_mode` (not `layout_engine`) for adaptive opt-in; default `classic`.
 - When both a fix and an exploratory rewrite are possible, ship the smallest

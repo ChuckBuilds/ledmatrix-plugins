@@ -852,6 +852,7 @@ class MMAUpcoming(MMA, SportsUpcoming):
                     draw_overlay, game["odds"], self.display_width, self.display_height,
                     top_span=self._top_row_span(
                         draw_overlay, status_text, self.fonts["time"], fc_dx),
+                    top_dy=fc_dy,
                 )
 
             # Draw records if enabled

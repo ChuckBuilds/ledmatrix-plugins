@@ -196,9 +196,10 @@ the core actually ships:
 - **Converged at 3.8.6 (sports family 9, live fetch and odds):**
   `src.common.sports_live_fetch`. `SportsCore` (all nine) inherits
   `SportsLiveFetchMixin` (`_fetch_todays_games`, `_fetch_odds` and the odds
-  worker `_drain_odds_queue`), listed after `SportsRankingsMixin`. Three
+  worker `_drain_odds_queue`), listed after `SportsRankingsMixin`. Five
   league managers keep their own `_fetch_todays_games`: MiLB and HockeyTech
-  (other feeds) and ufc's `MMALive` (splits core's answer into bouts).
+  (other feeds), both NCAA basketball managers (all of Division I once a
+  favourite is set) and ufc's `MMALive` (splits core's answer into bouts).
   `scripts/test_live_fetch_mixin_copies.py`
   fails if a copy, a guarded or aliased import, or a missing base comes back;
   `scripts/test_live_fetch_odds.py` pins the answers.

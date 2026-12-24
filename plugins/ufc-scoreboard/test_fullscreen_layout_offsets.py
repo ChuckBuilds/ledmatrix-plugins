@@ -77,6 +77,7 @@ check("both records are drawn", set(base) == {"27-1-0", "19-3-0"}, str(base))
 check("zero offsets draw at the old positions",
       records_drawn({"records": {"y_offset": 0, "fighter1_x_offset": 0, "fighter2_x_offset": 0}}) == base)
 moved = records_drawn({"records": {"y_offset": -2, "fighter1_x_offset": -3, "fighter2_x_offset": 4}})
+check("moved records are still drawn", set(moved) == set(base), str(moved))
 if set(moved) == set(base):
     d1 = (moved["27-1-0"][0] - base["27-1-0"][0], moved["27-1-0"][1] - base["27-1-0"][1])
     d2 = (moved["19-3-0"][0] - base["19-3-0"][0], moved["19-3-0"][1] - base["19-3-0"][1])
@@ -128,6 +129,7 @@ try:
     up = top_text_of_upcoming({}, dict(GAME))
     upm = top_text_of_upcoming({"fight_class": {"x_offset": 5, "y_offset": 1}}, dict(GAME))
     check("the upcoming scorebug draws the weight class", "HW" in up, str(up))
+    check("a moved weight class is still drawn", "HW" in upm, str(upm))
     if "HW" in up and "HW" in upm:
         d = (upm["HW"][0] - up["HW"][0], upm["HW"][1] - up["HW"][1])
         check("the weight class moves by layout.fight_class", d == (5, 1), str(d))

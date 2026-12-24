@@ -12,9 +12,12 @@ that the in-app plugin store reads.
 
 ## Start here
 
-New to plugins? Copy [`plugins/hello-world/`](../../plugins/hello-world/) and read
-it top to bottom — it's the minimal working reference every section below points
-back to. Then work through these topics in order:
+New to plugins? Create one from the
+[starter template](../../.claude/skills/ledmatrix-plugin/template/) with
+[`new_plugin.py`](../../.claude/skills/ledmatrix-plugin/scripts/new_plugin.py) (the command
+is in [CONTRIBUTING](../../CONTRIBUTING.md#adding-a-new-plugin)) and read its
+`manager.py` top to bottom. [`plugins/hello-world/`](../../plugins/hello-world/) is
+the minimal reference the sections below point back to. Then work through these topics in order:
 
 | # | Topic | What it covers |
 |---|-------|----------------|

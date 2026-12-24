@@ -121,11 +121,12 @@ curl -X POST http://your-pi-ip:5000/api/v3/plugins/install \
 | [Geochron World Clock](./plugins/geochron/) | World map with the real-time day/night terminator | <a href="./plugins/geochron/"><img src="./docs/assets/geochron/hero.png" width="240" alt="geochron on an LED panel"></a> |
 | [ChromaClock Wide](./plugins/chromaclock-wide/) | Native-width animated clock with 28 styles for wide panels (designed on 320x32) | <a href="./plugins/chromaclock-wide/"><img src="./docs/assets/chromaclock-wide/hero.png" width="240" alt="chromaclock-wide on an LED panel"></a> |
 
-### Weather (2)
+### Weather (3)
 
 | Plugin | Description | Preview |
 |--------|-------------|---------|
 | [Weather Display](./plugins/ledmatrix-weather/) | Current conditions, hourly & daily forecasts (Open-Meteo) | <a href="./plugins/ledmatrix-weather/"><img src="./docs/assets/ledmatrix-weather/hero.png" width="240" alt="ledmatrix-weather on an LED panel"></a> |
+| [Latest Earthquake](./plugins/latest-earthquake/) | Most recent big earthquake worldwide: magnitude, place and how long ago (USGS) | <a href="./plugins/latest-earthquake/"><img src="./docs/assets/latest-earthquake/hero.png" width="240" alt="latest-earthquake on an LED panel"></a> |
 | [Tide Display](./plugins/tide-display/) | Coastal tides with animated wave level, schedule & 24-hour chart (NOAA) | <a href="./plugins/tide-display/"><img src="./docs/assets/tide-display/hero.png" width="240" alt="tide-display on an LED panel"></a> |
 
 ### Media (4)
@@ -346,6 +347,21 @@ python update_registry.py --dry-run # Preview changes
 ---
 
 ## 3rd Party Plugin Development
+
+### Start with Claude Code
+
+Describe the plugin you want and let [Claude Code](https://claude.com/claude-code)
+build it from our tested starter template. Install the skill once:
+
+```text
+/plugin install ledmatrix-plugin-dev --marketplace ChuckBuilds/ledmatrix-plugins
+```
+
+Then ask, for example, "make a LEDMatrix plugin that shows the tide at my beach".
+It is already active if you open Claude Code inside a clone of this repository.
+
+Prefer to write it yourself? Create a working plugin from the same template with
+the command in [CONTRIBUTING.md](./CONTRIBUTING.md#adding-a-new-plugin).
 
 ### Required Files
 

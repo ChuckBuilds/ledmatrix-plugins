@@ -114,6 +114,8 @@ def main():
     check("ranking offsets of 0 draw the untouched frame",
           ImageChops.difference(base_img, zero_img).getbbox() is None)
     moved, _ = draw(recent, {"ranking": {"x_offset": 3, "y_offset": -2}}, game(), ranking=True)
+    # A drawing error is caught by the renderer: the text is then just missing.
+    check("moved rankings are still drawn", {"#5", "#12"} <= set(moved), str(sorted(moved)))
     for text in ("#5", "#12"):
         if text in base and text in moved:
             (bx, by), (mx, my) = base[text][0], moved[text][0]
@@ -121,6 +123,7 @@ def main():
                   f"moved by {(mx - bx, my - by)}")
     both, _ = draw(recent, {"ranking": {"x_offset": 3}, "records": {"away_x_offset": 2}},
                    game(), ranking=True)
+    check("a ranking with both offsets is still drawn", "#12" in both, str(sorted(both)))
     if "#12" in base and "#12" in both:
         check("the ranking offset adds to the records offset",
               both["#12"][0][0] - base["#12"][0][0] == 5)

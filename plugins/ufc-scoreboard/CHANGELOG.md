@@ -7,7 +7,8 @@
   offsets (customization.layout.records and fight_class), as the scroll card
   always has. Each adds to the current position, so at 0 (the default)
   nothing moves. If you set them before and they seemed to do nothing on the
-  full-screen view, they now apply.
+  full-screen view, they now apply. The odds keep clear of a moved weight
+  class.
 
 ## [1.27.5] - 2026-12-04
 

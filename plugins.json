@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-22",
+  "last_updated": "2026-12-24",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -422,7 +422,8 @@
       "screenshot": "",
       "latest_version": "1.55.6",
       "icon": "fas fa-hockey-puck",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
     },
     {
       "id": "lacrosse-scoreboard",
@@ -447,7 +448,8 @@
       "screenshot": "",
       "latest_version": "1.45.7",
       "icon": "fas fa-baseball-ball",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
     },
     {
       "id": "birdnet-go",
@@ -881,7 +883,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "2.51.2",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
     },
     {
       "id": "static-image",
@@ -1198,7 +1201,8 @@
       "screenshot": "",
       "latest_version": "1.44.7",
       "last_updated": "2026-12-22",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
     },
     {
       "id": "tidbyt-baseball-scoreboard",
@@ -1245,7 +1249,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.43.7",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "add1707acd60b3c8987ebf883e761cfd9a01cb7f"
     },
     {
       "id": "jellyfin-now-playing",
@@ -1588,10 +1593,10 @@
       "plugin_path": "",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-18",
+      "last_updated": "2026-12-21",
       "verified": false,
       "screenshot": "",
-      "latest_version": "1.4.0",
+      "latest_version": "1.4.1",
       "ledmatrix_min_version": "3.8.0"
     },
     {
@@ -1699,6 +1704,31 @@
       "latest_version": "1.0.1",
       "ledmatrix_min_version": "3.8.8",
       "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+    },
+    {
+      "id": "latest-earthquake",
+      "name": "Latest Earthquake",
+      "description": "Shows the latest big earthquake with its magnitude, place and how long ago it was",
+      "author": "ChuckBuilds",
+      "category": "weather",
+      "tags": [
+        "earthquake",
+        "seismic",
+        "usgs",
+        "science"
+      ],
+      "repo": "https://github.com/ChuckBuilds/ledmatrix-plugins",
+      "branch": "main",
+      "plugin_path": "plugins/latest-earthquake",
+      "stars": 0,
+      "downloads": 0,
+      "last_updated": "2026-12-23",
+      "verified": true,
+      "screenshot": "",
+      "latest_version": "1.0.0",
+      "icon": "fas fa-house-crack",
+      "ledmatrix_min_version": "3.8.0",
+      "commit": "6cbd68d86fdb769e39bc15eb7ee3cf8608dd99b4"
     }
   ]
 }

@@ -16,6 +16,8 @@ on:
       # editing only it (or plugins.json) had no check at all.
       - 'update_registry.py'
       - 'plugins.json'
+      # The starter template: scripts/test_plugin_template.py runs it.
+      - '.claude/skills/**'
       # test_readme_lists_every_plugin.py guards the Available Plugins tables;
       # a README-only PR that drops a row or miscounts a heading must run it.
       - 'README.md'
