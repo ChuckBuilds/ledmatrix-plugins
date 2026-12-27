@@ -142,10 +142,13 @@ def test_a_limit_is_waited_out_without_blocking(spotify, body, words):
     assert spotify.calls == ["api"]
     assert 3590 < c._next_call_at - time.monotonic() <= 3600
     assert not c.login_required
+    assert 3590 < c.limited_for() <= 3600
     assert len(_warnings(c)) == 1 and words in _warnings(c)[0]
 
     spotify.api, c._next_call_at = (200, {}, PLAYING), 0
+    assert c.limited_for() == 1  # still limited until a request works
     assert c.get_current_track() and c._failures == 0
+    assert c.limited_for() is None
 
 
 def test_a_token_refused_early_is_renewed(spotify):
@@ -175,6 +178,7 @@ def test_other_token_errors_do_not_ask_for_a_new_login(spotify, token, words):
     c = spotify.client()
     c.get_current_track()
     assert not c.login_required and c._failures == 1
+    assert c.limited_for() is None
     assert words in _warnings(c)[0]
 
 
@@ -214,13 +218,13 @@ def test_a_refused_account_is_explained(spotify):
     assert not c.login_required and "Premium" in _warnings(c)[0]
 
 
-def test_the_panel_says_to_sign_in_and_then_stops_saying_it():
-    """Redrawn on the change, not only when the idle screen first appears."""
+def _panel(width):
+    """A plugin with nothing playing, and a function returning the lines it draws."""
     manager = pytest.importorskip("manager", reason="needs the LEDMatrix core")
     p = manager.MusicPlugin.__new__(manager.MusicPlugin)
     p.logger, p.enabled, p.config = mock.Mock(), True, {}
     p.preferred_source, p.ytm = "spotify", None
-    p.spotify = SimpleNamespace(login_required=True)
+    p.spotify = SimpleNamespace(login_required=False, limited_for=lambda: None)
     p.track_info_lock, p._album_art_lock = threading.Lock(), threading.Lock()
     p.current_track_info = None
     p.is_music_display_active, p._needs_immediate_full_refresh = True, False
@@ -230,7 +234,7 @@ def test_the_panel_says_to_sign_in_and_then_stops_saying_it():
     p.last_periodic_refresh_time = time.time()
     p.ytm_event_data_queue = manager.queue.Queue(maxsize=1)
     dm = p.display_manager = mock.Mock()
-    dm.matrix = SimpleNamespace(width=64, height=32)
+    dm.matrix = SimpleNamespace(width=width, height=32)
     dm.get_text_width.side_effect = lambda text, font: 8 * len(text)
 
     def drawn():
@@ -238,7 +242,30 @@ def test_the_panel_says_to_sign_in_and_then_stops_saying_it():
         p.display()
         return [c.args[0] for c in dm.draw_text.call_args_list]
 
+    return p, drawn
+
+
+def test_the_panel_says_to_sign_in_and_then_stops_saying_it():
+    """Redrawn on the change, not only when the idle screen first appears."""
+    p, drawn = _panel(64)
+    p.spotify.login_required = True
     assert drawn() == ["Spotify", "Sign in"]
     assert drawn() == []
     p.spotify.login_required = False
+    assert "".join(drawn()).startswith("Noth")
+
+
+@pytest.mark.parametrize("width, wait, lines", [
+    (128, 5, ["Spotify limit", "Retry in 1m"]),
+    (128, 45 * 60, ["Spotify limit", "Retry in 45m"]),
+    (128, 59.5 * 60, ["Spotify limit", "Retry in 1h"]),
+    (128, 11.2 * 3600, ["Spotify limit", "Retry in 12h"]),
+    (64, 45 * 60, ["Spotify", "Limited"]),
+])
+def test_the_panel_says_when_spotify_is_limiting_requests(width, wait, lines):
+    p, drawn = _panel(width)
+    p.spotify.limited_for = lambda: wait
+    assert drawn() == lines
+    assert drawn() == []  # not redrawn until the text changes
+    p.spotify.limited_for = lambda: None
     assert "".join(drawn()).startswith("Noth")

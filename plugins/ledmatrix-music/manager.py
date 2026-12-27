@@ -8,6 +8,7 @@ with flattened configuration structure for plugin compatibility.
 
 import base64
 import hashlib
+import math
 import time
 import threading
 from enum import Enum, auto
@@ -1197,6 +1198,23 @@ class MusicPlugin(BasePlugin):
         clipped = self._clip_text_to_width(text, font, max_width - ellipsis_width)
         return clipped + ellipsis
 
+    def _idle_message(self) -> tuple:
+        """The lines to show when there is no track, and why if we know."""
+        # Two short lines each, so that they fit a 64-pixel panel whole.
+        if self.spotify and self.spotify.login_required:
+            return ("Spotify", "Sign in")
+        wait = self.spotify.limited_for() if self.spotify else None
+        if wait is None:
+            return ("Nothing Playing",)
+        minutes = math.ceil(wait / 60)
+        retry = f"{minutes}m" if minutes < 60 else f"{math.ceil(wait / 3600)}h"
+        lines = ("Spotify limit", f"Retry in {retry}")
+        font = self.display_manager.regular_font
+        if all(self.display_manager.get_text_width(line, font) <= self.display_manager.matrix.width
+               for line in lines):
+            return lines
+        return ("Spotify", "Limited")
+
     def display(self, force_clear: bool = False) -> None:
         """Display music information - called by plugin system."""
         perform_full_refresh_this_cycle = force_clear
@@ -1286,10 +1304,7 @@ class MusicPlugin(BasePlugin):
             if self._nothing_playing_since_ts is None:
                 self._nothing_playing_since_ts = now_ts
 
-            idle_message = ("Nothing Playing",)
-            if self.spotify and self.spotify.login_required:
-                # Two lines, so that it fits a 64-pixel panel whole.
-                idle_message = ("Spotify", "Sign in")
+            idle_message = self._idle_message()
             if idle_message != self._idle_message_shown:
                 self._idle_message_shown = idle_message
                 self.is_currently_showing_nothing_playing = False

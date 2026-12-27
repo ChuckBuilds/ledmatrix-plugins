@@ -305,7 +305,8 @@ along with the artwork instead of staying at a fixed size.
 3. Check Spotify app is playing music
 4. Verify internet connection
 5. Check the log. If Spotify limits requests or your developer account's quota runs
-   out, the plugin waits as long as Spotify asks and says so. A longer
+   out, the display shows **Spotify limit** and when it will try again
+   (**Spotify / Limited** on narrow panels). A longer
    `polling_interval_seconds` uses less of the quota
 
 ### YouTube Music Issues

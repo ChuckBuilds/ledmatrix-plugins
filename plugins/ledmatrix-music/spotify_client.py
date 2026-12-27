@@ -66,6 +66,7 @@ class SpotifyClient:
         self._failures = 0
         self._next_call_at = 0.0
         self._problem = None
+        self._limited = False
         self._stamp = self._files_stamp()
         self.client_id = None
         self.client_secret = None
@@ -209,22 +210,33 @@ class SpotifyClient:
         self._stamp = stamp
         self._log.info("Spotify login or credentials changed; trying again.")
         self.sp = None
-        self.login_required = False
+        self.login_required = self._limited = False
         self._failures, self._next_call_at, self._problem = 0, 0.0, None
         self.load_credentials()
         if self.client_id and self.client_secret and self.redirect_uri:
             self._authenticate()
 
+    def limited_for(self):
+        """Seconds until the next try if Spotify is limiting requests, else None.
+
+        Never less than 1: the limit is over once a request works, not before.
+        """
+        if not self._limited:
+            return None
+        return max(1.0, self._next_call_at - time.monotonic())
+
     def _need_login(self, why):
         self.login_required = True
+        self._limited = False
         self._stamp = self._files_stamp()
         self._log.warning(
             "%s Run Spotify Authentication from the plugin's settings to sign "
             "in. Spotify is off until then.", why)
 
-    def _back_off(self, problem, detail, delay=None):
+    def _back_off(self, problem, detail, delay=None, limited=False):
         """Leave Spotify alone for a while, and say why once per problem."""
         self._failures += 1
+        self._limited = limited
         self._stamp = self._files_stamp()
         wait = min(self._BACKOFF_BASE * 2 ** min(self._failures - 1, 16), self._BACKOFF_MAX)
         wait = max(wait, delay or 0)
@@ -263,7 +275,7 @@ class SpotifyClient:
 
         if self._failures:
             self._log.info("Spotify is working again.")
-            self._failures, self._problem = 0, None
+            self._failures, self._problem, self._limited = 0, None, False
         return track_info if track_info and track_info.get('item') else None
 
     def _playback(self):
@@ -286,10 +298,11 @@ class SpotifyClient:
             except (TypeError, ValueError):
                 delay = 60
             if e.reason == "QUOTA_EXCEEDED":
-                self._back_off("Your Spotify developer account has used up its quota.", e, delay)
+                self._back_off("Your Spotify developer account has used up its quota.", e, delay,
+                               limited=True)
             else:
                 self._back_off("Spotify is limiting requests; a longer polling interval "
-                               "helps.", e, delay)
+                               "helps.", e, delay, limited=True)
         elif e.http_status == 403:
             self._back_off("Spotify refused access. The app's owner needs Spotify Premium, and "
                            "your account must be on the app's user list in the Spotify "
