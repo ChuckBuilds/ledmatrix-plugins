@@ -29,7 +29,7 @@ if PLUGIN_DIR not in sys.path:
 
 from manager import HockeyScoreboardPlugin  # noqa: E402
 
-LEAGUES = ("nhl", "ncaa_mens", "ncaa_womens", "ohl", "pwhl")
+LEAGUES = ("nhl", "ncaa_mens", "ncaa_womens", "ohl", "pwhl", "wjc")
 
 
 class _QuietLogger:

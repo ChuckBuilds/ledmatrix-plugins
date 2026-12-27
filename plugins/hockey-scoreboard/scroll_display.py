@@ -52,7 +52,7 @@ class ScrollDisplay(_ScrollDisplayBase):
 
     # The ladder the legacy _get_scroll_settings walked, same order.
     SCROLL_LEAGUE_KEYS = ("nhl", "ncaa_mens", "ncaam_hockey", "ncaa_womens", "ncaaw_hockey",
-                          "ohl", "pwhl")
+                          "ohl", "pwhl", "wjc")
 
     # Paths to league separator icons. These must live on THIS class, not
     # only on the legacy one: _load_separator_icons below was lifted verbatim

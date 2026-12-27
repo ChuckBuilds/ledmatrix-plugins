@@ -465,5 +465,270 @@
         ]
       }
     ]
+  },
+  "wjc_iihf_schedule_window_14_7": {
+    "events": [
+      {
+        "id": "iihf-781-1",
+        "date": "2026-01-13T17:00:00-06:00",
+        "name": "Switzerland at Canada",
+        "shortName": "SUI @ CAN",
+        "status": {
+          "clock": 0,
+          "displayClock": "0:00",
+          "period": 3,
+          "type": {
+            "name": "STATUS_FINAL",
+            "state": "post",
+            "completed": true,
+            "description": "Final",
+            "detail": "Final",
+            "shortDetail": "Final"
+          }
+        },
+        "competitions": [
+          {
+            "id": "iihf-781-1",
+            "date": "2026-01-13T17:00:00-06:00",
+            "status": {
+              "clock": 0,
+              "displayClock": "0:00",
+              "period": 3,
+              "type": {
+                "name": "STATUS_FINAL",
+                "state": "post",
+                "completed": true,
+                "description": "Final",
+                "detail": "Final",
+                "shortDetail": "Final"
+              }
+            },
+            "competitors": [
+              {
+                "id": "CAN",
+                "homeAway": "home",
+                "score": "5",
+                "team": {
+                  "id": "CAN",
+                  "abbreviation": "CAN",
+                  "displayName": "Canada",
+                  "shortDisplayName": "Canada",
+                  "name": "Canada",
+                  "location": "Canada",
+                  "logo": "https://a.espncdn.com/i/teamlogos/countries/500/can.png"
+                },
+                "records": [
+                  {
+                    "name": "overall",
+                    "type": "total",
+                    "summary": "1-0-0"
+                  }
+                ],
+                "statistics": []
+              },
+              {
+                "id": "SUI",
+                "homeAway": "away",
+                "score": "2",
+                "team": {
+                  "id": "SUI",
+                  "abbreviation": "SUI",
+                  "displayName": "Switzerland",
+                  "shortDisplayName": "Switzerland",
+                  "name": "Switzerland",
+                  "location": "Switzerland",
+                  "logo": "https://a.espncdn.com/i/teamlogos/countries/500/sui.png"
+                },
+                "records": [
+                  {
+                    "name": "overall",
+                    "type": "total",
+                    "summary": "0-1-0"
+                  }
+                ],
+                "statistics": []
+              }
+            ],
+            "venue": {
+              "fullName": "Edmonton / Rogers Place"
+            }
+          }
+        ]
+      },
+      {
+        "id": "iihf-781-2",
+        "date": "2026-01-14T17:00:00-06:00",
+        "name": "Finland at Sweden",
+        "shortName": "FIN @ SWE",
+        "status": {
+          "clock": 0,
+          "displayClock": "0:00",
+          "period": 5,
+          "type": {
+            "name": "STATUS_FINAL",
+            "state": "post",
+            "completed": true,
+            "description": "Final/SO",
+            "detail": "Final/SO",
+            "shortDetail": "Final/SO"
+          }
+        },
+        "competitions": [
+          {
+            "id": "iihf-781-2",
+            "date": "2026-01-14T17:00:00-06:00",
+            "status": {
+              "clock": 0,
+              "displayClock": "0:00",
+              "period": 5,
+              "type": {
+                "name": "STATUS_FINAL",
+                "state": "post",
+                "completed": true,
+                "description": "Final/SO",
+                "detail": "Final/SO",
+                "shortDetail": "Final/SO"
+              }
+            },
+            "competitors": [
+              {
+                "id": "SWE",
+                "homeAway": "home",
+                "score": "3",
+                "team": {
+                  "id": "SWE",
+                  "abbreviation": "SWE",
+                  "displayName": "Sweden",
+                  "shortDisplayName": "Sweden",
+                  "name": "Sweden",
+                  "location": "Sweden",
+                  "logo": "https://a.espncdn.com/i/teamlogos/countries/500/swe.png"
+                },
+                "records": [
+                  {
+                    "name": "overall",
+                    "type": "total",
+                    "summary": "0-0-1"
+                  }
+                ],
+                "statistics": []
+              },
+              {
+                "id": "FIN",
+                "homeAway": "away",
+                "score": "4",
+                "team": {
+                  "id": "FIN",
+                  "abbreviation": "FIN",
+                  "displayName": "Finland",
+                  "shortDisplayName": "Finland",
+                  "name": "Finland",
+                  "location": "Finland",
+                  "logo": "https://a.espncdn.com/i/teamlogos/countries/500/fin.png"
+                },
+                "records": [
+                  {
+                    "name": "overall",
+                    "type": "total",
+                    "summary": "1-0-0"
+                  }
+                ],
+                "statistics": []
+              }
+            ],
+            "venue": {
+              "fullName": "Edmonton / Rogers Place"
+            }
+          }
+        ]
+      },
+      {
+        "id": "iihf-781-3",
+        "date": "2026-01-16T19:30:00-06:00",
+        "name": "Germany at United States",
+        "shortName": "GER @ USA",
+        "status": {
+          "clock": 0,
+          "displayClock": "0:00",
+          "period": 0,
+          "type": {
+            "name": "STATUS_SCHEDULED",
+            "state": "pre",
+            "completed": false,
+            "description": "Scheduled",
+            "detail": "Scheduled",
+            "shortDetail": "Scheduled"
+          }
+        },
+        "competitions": [
+          {
+            "id": "iihf-781-3",
+            "date": "2026-01-16T19:30:00-06:00",
+            "status": {
+              "clock": 0,
+              "displayClock": "0:00",
+              "period": 0,
+              "type": {
+                "name": "STATUS_SCHEDULED",
+                "state": "pre",
+                "completed": false,
+                "description": "Scheduled",
+                "detail": "Scheduled",
+                "shortDetail": "Scheduled"
+              }
+            },
+            "competitors": [
+              {
+                "id": "USA",
+                "homeAway": "home",
+                "score": "0",
+                "team": {
+                  "id": "USA",
+                  "abbreviation": "USA",
+                  "displayName": "United States",
+                  "shortDisplayName": "United States",
+                  "name": "United States",
+                  "location": "United States",
+                  "logo": "https://a.espncdn.com/i/teamlogos/countries/500/usa.png"
+                },
+                "records": [
+                  {
+                    "name": "overall",
+                    "type": "total",
+                    "summary": "0-0-0"
+                  }
+                ],
+                "statistics": []
+              },
+              {
+                "id": "GER",
+                "homeAway": "away",
+                "score": "0",
+                "team": {
+                  "id": "GER",
+                  "abbreviation": "GER",
+                  "displayName": "Germany",
+                  "shortDisplayName": "Germany",
+                  "name": "Germany",
+                  "location": "Germany",
+                  "logo": "https://a.espncdn.com/i/teamlogos/countries/500/ger.png"
+                },
+                "records": [
+                  {
+                    "name": "overall",
+                    "type": "total",
+                    "summary": "0-0-0"
+                  }
+                ],
+                "statistics": []
+              }
+            ],
+            "venue": {
+              "fullName": "Edmonton / Rogers Place"
+            }
+          }
+        ]
+      }
+    ]
   }
 }
