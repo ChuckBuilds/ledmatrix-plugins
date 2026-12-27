@@ -6,6 +6,8 @@ scrolling text, and progress bars. Migrated from src/old_managers/music_manager.
 with flattened configuration structure for plugin compatibility.
 """
 
+import base64
+import hashlib
 import time
 import threading
 from enum import Enum, auto
@@ -56,6 +58,9 @@ except ImportError:
 # Configure logging
 logger = logging.getLogger(__name__)
 
+# Stands in for the URL of a cover that arrived as data (see _inline_art_key).
+INLINE_ART_PREFIX = "inline-art:"
+
 class MusicSource(Enum):
     NONE = auto()
     SPOTIFY = auto()
@@ -69,6 +74,11 @@ class MusicPlugin(BasePlugin):
     with album art, scrolling text, and progress bars. Supports both sources
     with automatic switching and seamless display updates.
     """
+
+    # The latest inline cover as (key, bytes), and the data URL it came from
+    # with its key, so a repeat of the same state is not decoded again.
+    _inline_art = (None, None)
+    _inline_art_source = (None, None)
 
     # Floor for the content-matched progress bar, so a very short title still
     # leaves something recognisable as a progress indicator.
@@ -565,7 +575,7 @@ class MusicPlugin(BasePlugin):
         if not ytm_data:
             simplified_info = self.get_simplified_track_info(None, MusicSource.NONE)
         else:
-            ytm_player_info = ytm_data.get('player', {})
+            ytm_player_info = ytm_data.get('player') or {}
             is_actually_playing_ytm = (ytm_player_info.get('trackState') == 1) and not ytm_player_info.get('adPlaying', False)
             simplified_info = self.get_simplified_track_info(ytm_data if is_actually_playing_ytm else None,
                                                            MusicSource.YTM if is_actually_playing_ytm else MusicSource.NONE)
@@ -704,7 +714,7 @@ class MusicPlugin(BasePlugin):
 
     def _handle_ytm_direct_update(self, ytm_data):
         """Handle a direct state update from YTMClient."""
-        raw_title_from_event = ytm_data.get('video', {}).get('title', 'No Title') if isinstance(ytm_data, dict) else 'Data not a dict'
+        raw_title_from_event = (ytm_data.get('video') or {}).get('title', 'No Title') if isinstance(ytm_data, dict) else 'Data not a dict'
         self.logger.debug(f"MusicPlugin._handle_ytm_direct_update: RAW EVENT DATA - Title: '{raw_title_from_event}'")
 
         if not self.enabled or not self.is_music_display_active:
@@ -775,6 +785,9 @@ class MusicPlugin(BasePlugin):
         """
         if not url:
             return None
+        if url.startswith(INLINE_ART_PREFIX):
+            key, raw = self._inline_art
+            return raw if key == url else None
         try:
             response = requests.get(url, timeout=5)
             response.raise_for_status()
@@ -782,6 +795,29 @@ class MusicPlugin(BasePlugin):
         except requests.exceptions.RequestException as e:
             self.logger.error(f"Error fetching image from {url}: {e}")
             return None
+
+    def _inline_art_key(self, data_url: str) -> Union[str, None]:
+        """Keep a base64 cover aside and return a short key to use as its URL.
+
+        YTM Desktop 2.1.0+ sends the cover itself, as a data: URL, when the
+        computer is offline. Tens of kilobytes of base64 do not belong in the
+        track info, which is compared, copied and logged on every update.
+        """
+        source, key = self._inline_art_source
+        if source == data_url:
+            return key
+        try:
+            header, payload = data_url.split(",", 1)
+            if not header.endswith(";base64"):
+                raise ValueError("not base64")
+            raw = base64.b64decode(payload, validate=True)
+            key = INLINE_ART_PREFIX + hashlib.sha256(raw).hexdigest()[:16]
+            self._inline_art = (key, raw)
+        except ValueError as e:
+            self.logger.warning("Ignoring unreadable inline album art: %s", e)
+            key = None
+        self._inline_art_source = (data_url, key)
+        return key
 
     def _render_album_art(self, raw: bytes, target_size: tuple) -> Union[Image.Image, None]:
         """Decode and fit already-downloaded bytes to target_size. No network."""
@@ -965,13 +1001,16 @@ class MusicPlugin(BasePlugin):
                 'is_playing': is_playing_spotify,
             }
         elif source == MusicSource.YTM and track_data:
-            video_info = track_data.get('video', {})
-            player_info = track_data.get('player', {})
+            # "video" is null, not absent, when nothing is loaded.
+            video_info = track_data.get('video') or {}
+            player_info = track_data.get('player') or {}
 
             title = video_info.get('title')
             artist = video_info.get('author')
             thumbnails = video_info.get('thumbnails', [])
             album_art_url = thumbnails[0].get('url') if thumbnails else None
+            if album_art_url and album_art_url.startswith("data:"):
+                album_art_url = self._inline_art_key(album_art_url)
 
             # Primary conditions for "Nothing Playing" for YTM
             if player_info.get('adPlaying', False):

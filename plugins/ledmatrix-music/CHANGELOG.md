@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.6.0] - 2026-12-27
+
+### Added
+- YouTube Music: finds YTM Desktop 2.1.0+ on the network over mDNS
+  (`_ytmdesktop._tcp`), so its IP address no longer has to be typed in or kept
+  up to date. The configured URL is still tried first. Every advertised address
+  is probed, because YTM Desktop also lists VPN and point-to-point interfaces
+  the display cannot reach. The client follows only the computer that issued its
+  token; existing users authenticate once more to record which one that is. Turn
+  off with `ytm_auto_discover`.
+- YouTube Music: album art sent as base64 data, which YTM Desktop 2.1.0+ does
+  when the computer is offline, is now shown.
+
+### Fixed
+- YouTube Music authentication no longer reports success in the web UI when the
+  request was denied, timed out or could not be saved. It now says what went
+  wrong, including when companion authorization is turned off in YTM Desktop.
+- When YTM Desktop refuses the saved token, the log now says to authenticate
+  again instead of asking whether YTM Desktop is running.
+- A YouTube Music update with nothing loaded (`"video": null`) no longer raises
+  in the event thread.
+
 ## [1.5.7] - 2026-12-04
 
 ### Changed
