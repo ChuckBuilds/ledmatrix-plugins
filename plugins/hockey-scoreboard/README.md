@@ -167,7 +167,8 @@ The rest of the year its screens have nothing to show and are skipped.
 
 - **Clock.** The feed has no running clock, only the time of each play, so a live
   game shows its period and the time left at the latest shot, whistle or goal.
-  It moves in jumps, and there is none in overtime. If the play-by-play cannot
+  It moves in jumps, and there is none in overtime. Intermissions read `INT 1`
+  and `INT 2`. If the play-by-play cannot
   be read the top line says `Live`.
 - **Scores** can trail the arena by about a minute: the feed is cached for
   around 30 seconds, on top of the live update interval.

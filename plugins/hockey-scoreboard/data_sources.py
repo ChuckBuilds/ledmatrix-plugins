@@ -675,10 +675,20 @@ class IIHFDataSource(DataSource):
             detail = {3: "Final", 4: "Final/OT", 5: "Final/SO"}[period]
         elif status == "inPlay":
             state, name, completed = "in", "STATUS_IN_PROGRESS", False
-            if plays is None:
+            if text.lower().endswith("ended") and not text.lower().startswith("pre"):
+                # "Period 1 Ended", for the whole intermission. The last play
+                # was some seconds before the horn, so its clock would sit
+                # there looking stuck. No clock: 0:00 in the third reads as over.
+                name, clock = "STATUS_END_PERIOD", ""
+                period = next((int(c) for c in text if c in "123"), 0)
+                if not period and plays:
+                    period = IIHFDataSource.period_and_clock(plays)[0]
+                detail = (f"INT {period}" if period in (1, 2) else "End P3" if period == 3
+                          else "End OT" if period == 4 else "INT")
+            elif plays is None:
                 # Not looked up, or the lookup failed. A period break is drawn
                 # as its status text, so this reads "Live", not a wrong period.
-                name, detail = "STATUS_END_PERIOD", "Live"
+                name, clock, detail = "STATUS_END_PERIOD", "", "Live"
             else:
                 period, clock = IIHFDataSource.period_and_clock(plays)
                 detail = text or "In Progress"

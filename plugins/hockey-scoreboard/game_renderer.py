@@ -651,9 +651,9 @@ class GameRenderer(SportsCardWrappersMixin, SportsGameRendererMixin):
         clock = status.get('display_clock', '')
         state = status.get('state', '')
 
-        if state == 'in' and not period and game.get('is_period_break'):
-            # Live with the period unknown (wjc's "Live"), as the full-screen
-            # card draws it; "P0 0:00" otherwise.
+        if state == 'in' and not clock and game.get('is_period_break'):
+            # A break with no clock (the World Juniors' "INT 1", or "Live" when
+            # the period is unknown), worded as the full-screen card words it.
             period_clock_text = status.get('short_detail', '')
         elif state == 'in':
             period_clock_text = f"P{period} {clock}".strip()

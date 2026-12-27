@@ -95,6 +95,20 @@ def check_adapter():
     check("a play with no time or a null one is ignored",
           read([{"period": "2"}, {"period": "2", "time": None}, {"period": None}]) == (2, "20:00"))
 
+    print("\nintermissions, as the feed worded them on 2026-12-27")
+    live = dict(COMING[5], status="inPlay")
+    first = [{"period": "1", "time": "19:44"}]
+    for text, plays, want in (
+            ("Period 1 Ended", first, ("STATUS_END_PERIOD", 1, "", "INT 1")),
+            ("Period 1 Ended", None, ("STATUS_END_PERIOD", 1, "", "INT 1")),
+            ("Period 3 Ended", first, ("STATUS_END_PERIOD", 3, "", "End P3")),
+            ("Overtime Ended", [{"period": "OT"}], ("STATUS_END_PERIOD", 4, "", "End OT")),
+            ("Period 1", first, ("STATUS_IN_PROGRESS", 1, "0:16", "Period 1")),
+            ("Pre Game Ended", first, ("STATUS_IN_PROGRESS", 1, "0:16", "Pre Game Ended"))):
+        st = _status(dict(live, statusText=text), plays)
+        got = (st["type"]["name"], st["period"], st["displayClock"], st["type"]["shortDetail"])
+        check(f"{text!r} reads {want[3]!r}", got == want, got)
+
     print("\nassets and ids")
     check("every named country ships its flag",
           all((WJC_LOGO_DIR / f"{c}.png").is_file() for c in WJC_TEAM_NAMES))
@@ -218,6 +232,13 @@ def check_plugin():
     renderer._draw_text_with_outline = lambda d, text, *a, **k: drawn.append(text)
     renderer.render_game_card(dict(card, league="wjc", status={"state": "in"}), "live")
     check("and so does the scroll card", "Live" in drawn and not any("P0" in t for t in drawn), drawn)
+    feed["games"] = [final, dict(live, statusText="Period 1 Ended")]
+    card = plugin.wjc_live._extract_game_details(
+        next(e for e in source.todays_events() if e["status"]["type"]["state"] == "in"))
+    drawn.clear()
+    renderer.render_game_card(dict(card, league="wjc", status={"state": "in"}), "live")
+    check("the intermission shows on both cards", card["is_period_break"]
+          and card["status_text"] == "INT 1" and "INT 1" in drawn, (card["status_text"], drawn))
     check("records are not displaced by the hidden rankings setting",
           not any(getattr(plugin, f"wjc_{m}").show_ranking for m in ("live", "recent", "upcoming")))
     feed["games"] = None
