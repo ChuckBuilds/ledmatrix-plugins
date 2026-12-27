@@ -41,10 +41,9 @@ class YTMClient:
     _RECONNECT_BACKOFF_BASE = 5.0     # seconds, after the first failure
     _RECONNECT_BACKOFF_MAX = 300.0    # cap: retry at least every 5 minutes
 
-    # mDNS fallback state, set by load_config() and connect_client().
+    # Which computer the token is for, set by load_config().
     auto_discover = True
     companion_name = None   # the instance that issued our token
-    _active_url = None      # where the token was issued, or last worked
     _not_issuer_url = None  # configured address known not to have issued it
     _refused = False        # the last attempt reached a companion that said no
 
@@ -155,7 +154,6 @@ class YTMClient:
         self.base_url = default_url # Start with default
         self.auto_discover = True
         self.companion_name = None
-        self._active_url = None
         self._not_issuer_url = None
         
         # Load base_url from main config.json
@@ -192,7 +190,6 @@ class YTMClient:
                     auth_data = json.load(f)
                     self.ytm_token = auth_data.get("YTM_COMPANION_TOKEN")
                     self.companion_name = auth_data.get("YTM_COMPANION_NAME")
-                    self._active_url = auth_data.get("YTM_COMPANION_URL")
                     self._not_issuer_url = auth_data.get("YTM_NOT_ISSUER_URL")
                     if self.ytm_token:
                         # A token appeared; allow the missing-token
@@ -320,49 +317,43 @@ class YTMClient:
                             remaining)
             return False
 
-        tried = []
-        reason = None
+        urls, reason = self._candidate_urls()
         refused_by = None
-        for url in self._candidate_urls(tried):
-            tried.append(url)
-            error = self._try_connect(url, timeout)
-            if error is None:
-                self._active_url = url
+        for url in urls:
+            reason = self._try_connect(url, timeout)
+            if reason is None:
                 self._note_connect_success()
                 return True
-            # Report the configured address's failure, not a fallback's: it is
-            # the one the user can act on.
-            if reason is None or url == self.base_url:
-                reason = error
             if self._refused:
                 refused_by = url
 
         self._note_connect_failure(reason, refused_by)
         return False
 
-    def _candidate_urls(self, tried):
-        """Addresses to try, best first; browses mDNS only if the others fail.
+    def _candidate_urls(self):
+        """(addresses the token may be sent to, why there are none).
 
-        Lazy on purpose: discovery takes seconds, and is reached only when the
-        caller has come back for another address.
+        A token whose issuer is known goes only to addresses that computer is
+        advertising right now. An address that worked before, or that was typed
+        in, may belong to another device by now.
         """
-        if self._active_url and self._active_url != self.base_url:
-            yield self._active_url
-        # Authentication may have fallen back from the configured computer to
-        # another one, whose token the configured one must not be sent. Changing
-        # the setting afterwards makes it a different address, which is tried.
-        if self.base_url.rstrip("/") != self._not_issuer_url:
-            yield self.base_url
+        if not (self.companion_name and self.auto_discover and ytm_discovery.available()):
+            if self.base_url.rstrip("/") == self._not_issuer_url:
+                return [], ("the saved token is for another computer; run YouTube "
+                            "Music Authentication again")
+            return [self.base_url], None
 
-        # Only the computer that issued the token is looked for. Any other one
-        # would reject it, and should not be sent it.
-        if not self.auto_discover or not self.companion_name:
-            return
         for companion in ytm_discovery.discover(self.companion_name, log=self._log):
-            if companion.url and companion.url not in tried:
-                self._log.info("Found YTM Desktop '%s' on the network at %s",
-                               companion.name, companion.url)
-                yield companion.url
+            urls = [companion.url] if companion.url else []
+            # The configured address first if it is the same computer: it may be
+            # a proxy, or the one route to it that works.
+            if self.base_url not in urls and ytm_discovery.is_at(companion, self.base_url):
+                urls.insert(0, self.base_url)
+            if urls:
+                return urls, None
+            return [], (f"'{self.companion_name}' is on the network, but none of its "
+                        "addresses can be reached from here")
+        return [], f"'{self.companion_name}' was not found on the network"
 
     def _try_connect(self, url, timeout):
         """Connect to one address. Returns None on success, else the reason."""

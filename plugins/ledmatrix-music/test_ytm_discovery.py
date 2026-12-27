@@ -87,47 +87,72 @@ def _client(up, name="desk", auto=True):
     return c
 
 
-def _found(url=MOVED):
+def _found(url=MOVED, addresses=("10.0.0.9",)):
     return mock.patch.object(
         ytm_discovery, "discover",
-        return_value=[ytm_discovery.Companion("desk", ["10.0.0.9"], url)])
+        return_value=[ytm_discovery.Companion("desk", list(addresses), url)])
 
 
-def test_a_working_configured_address_never_browses():
-    c = _client(up=[CONFIGURED])
-    with _found() as discover:
-        assert c.connect_client(timeout=1)
-    discover.assert_not_called()
+def _reason(client):
+    return str(client._log.warning.call_args)
 
 
-def test_follows_the_computer_to_its_new_address_and_remembers_it():
+def test_follows_the_computer_each_time_it_moves():
     c = _client(up=[MOVED])
     with _found() as discover:
         assert c.connect_client(timeout=1)
         assert discover.call_args.args == ("desk",)
-        assert c.sio.tried == [CONFIGURED, MOVED]
-        c.is_connected, c.sio.tried = False, []
+    c.is_connected, c.sio.up = False, {"http://10.0.0.11:9863"}
+    with _found("http://10.0.0.11:9863", ["10.0.0.11"]):
         assert c.connect_client(timeout=1)
-        assert c.sio.tried == [MOVED]
-        assert discover.call_count == 1
+    # Neither the configured address nor the remembered one: another device may
+    # have been given either since.
+    assert c.sio.tried == [MOVED, "http://10.0.0.11:9863"]
 
 
-@pytest.mark.parametrize("kwargs", [{"name": None}, {"auto": False}])
-def test_the_token_is_not_offered_to_an_unknown_computer(kwargs):
+def test_no_address_is_trusted_while_the_computer_is_away():
+    c = _client(up=[CONFIGURED, MOVED])
+    with mock.patch.object(ytm_discovery, "discover", return_value=[]):
+        assert not c.connect_client(timeout=1)
+    assert c.sio.tried == []
+    assert c._consecutive_failures == 1
+    assert "'desk' was not found" in _reason(c)
+
+
+def test_the_configured_address_is_preferred_when_it_is_the_same_computer():
+    c = _client(up=[CONFIGURED])
+    with _found("http://10.99.0.2:9863", ["10.99.0.2", "10.0.0.5"]):
+        assert c.connect_client(timeout=1)
+    assert c.sio.tried == [CONFIGURED]
+
+
+def test_a_computer_that_cannot_be_reached_is_one_explained_failure():
+    c = _client(up=[])
+    with _found(None):
+        assert not c.connect_client(timeout=1)
+    assert c.sio.tried == [] and c._consecutive_failures == 1
+    assert "none of its addresses" in _reason(c)
+
+
+@pytest.mark.parametrize("kwargs, available", [
+    ({"name": None}, True), ({"auto": False}, True), ({}, False)])
+def test_without_a_name_or_discovery_only_the_configured_address_is_used(kwargs, available):
     c = _client(up=[MOVED], **kwargs)
-    with _found() as discover:
+    with _found() as discover, mock.patch.object(ytm_discovery, "available", lambda: available):
         assert not c.connect_client(timeout=1)
     discover.assert_not_called()
     assert c.sio.tried == [CONFIGURED]
 
 
-@pytest.mark.parametrize("url", [None, CONFIGURED])
-def test_a_useless_discovery_result_is_one_failure(url):
-    c = _client(up=[])
-    with _found(url):
-        assert not c.connect_client(timeout=1)
-    assert c.sio.tried == [CONFIGURED]
-    assert c._consecutive_failures == 1
+def test_a_token_from_another_computer_is_not_sent_to_the_configured_one():
+    c = _client(up=[CONFIGURED], auto=False)
+    c._not_issuer_url = CONFIGURED
+    assert not c.connect_client(timeout=1)
+    assert c.sio.tried == [] and "for another computer" in _reason(c)
+    # The user pointing the setting somewhere else is a decision to try it.
+    c._next_retry_at, c.base_url = 0, "http://10.0.0.7:9863/"
+    assert not c.connect_client(timeout=1)
+    assert c.sio.tried == ["http://10.0.0.7:9863/"]
 
 
 def test_a_refused_token_is_not_reported_as_unreachable():
@@ -143,18 +168,6 @@ def test_a_refused_token_is_not_reported_as_unreachable():
         assert not c.connect_client(timeout=1)
     (message, *args), _ = c._log.warning.call_args
     assert "refused this display's saved token" in message and args == [MOVED]
-
-
-def test_a_token_from_another_computer_is_not_sent_to_the_configured_one():
-    c = _client(up=[])
-    c._active_url, c._not_issuer_url = MOVED, CONFIGURED
-    with _found(None):
-        assert not c.connect_client(timeout=1)
-        assert c.sio.tried == [MOVED]
-        # The user pointing the setting somewhere else is a decision to try it.
-        c._next_retry_at, c.base_url, c.sio.tried = 0, "http://10.0.0.7:9863/", []
-        assert not c.connect_client(timeout=1)
-        assert c.sio.tried == [MOVED, "http://10.0.0.7:9863/"]
 
 
 # ---- authentication
@@ -193,19 +206,18 @@ def test_a_found_computer_is_used_and_its_name_saved(auth, capsys):
     assert saved["YTM_COMPANION_TOKEN"] == PLACEHOLDER
     assert saved["YTM_COMPANION_NAME"] == "desk"
     assert saved["YTM_APP_ID_SUFFIX"]
-    assert saved["YTM_COMPANION_URL"] == MOVED
     assert saved["YTM_NOT_ISSUER_URL"] == authenticate_ytm.load_ytm_companion_url()
 
 
 def test_the_configured_computer_leaves_no_other_address_saved(auth, capsys):
     configured = authenticate_ytm.load_ytm_companion_url()
-    auth.file.write_text(json.dumps({"YTM_COMPANION_URL": MOVED, "YTM_NOT_ISSUER_URL": configured}))
+    auth.file.write_text(json.dumps({"YTM_NOT_ISSUER_URL": configured}))
     auth.replies[(configured, "requestcode")] = (200, {"code": "1234"})
     auth.replies[(configured, "request")] = (200, {"token": PLACEHOLDER})
     with mock.patch.object(ytm_discovery, "discover", return_value=[]):
         code, out = _run(capsys)
     assert code == 0 and "not found by name" in out["message"]
-    assert not {"YTM_COMPANION_URL", "YTM_NOT_ISSUER_URL"} & set(json.loads(auth.file.read_text()))
+    assert "YTM_NOT_ISSUER_URL" not in json.loads(auth.file.read_text())
 
 
 def test_a_denied_request_is_reported_as_a_failure(auth, capsys):
@@ -269,8 +281,10 @@ def test_inline_art_is_used_without_a_download():
     assert p._fetch_album_art_bytes(key) == raw
     p._inline_art_key("data:image/png;base64," + base64.b64encode(b"last").decode())
     assert len(p._inline_art) == 4 and p._fetch_album_art_bytes(key) is None
+    # Seen again after it was dropped: restored, not only named.
+    p._inline_art_source = (url, key)
     again = p.get_simplified_track_info(_state(url), manager.MusicSource.YTM)
-    assert again["album_art_url"] == key
+    assert again["album_art_url"] == key and p._fetch_album_art_bytes(key) == raw
 
 
 @pytest.mark.parametrize("url", ["data:", "data:image/svg+xml,<svg/>", "data:image/png;base64,%%%"])
