@@ -3,9 +3,7 @@ import json
 import os
 import logging
 import secrets
-import socket
 import sys
-from urllib.parse import urlsplit
 
 import ytm_discovery
 
@@ -181,23 +179,12 @@ def _request_auth_token(base_url, code, app_id):
 
 def _companion_name(base_url, companions):
     """The advertised name of the companion at base_url, or None if unknown."""
-    for companion in companions:
-        if companion.url == base_url:
-            return companion.name
-    try:
-        address = socket.gethostbyname(urlsplit(base_url).hostname or "")
-    except (OSError, UnicodeError):
-        return None
-    for companion in companions:
-        if address in companion.addresses:
-            return companion.name
-    return None
+    return next((c.name for c in companions if ytm_discovery.is_at(c, base_url)), None)
 
-def save_ytm_token(token, companion_name=None, url=None, not_issuer_url=None):
+def save_ytm_token(token, companion_name=None, not_issuer_url=None):
     """Saves the YTM token, and which computer issued it, to ytm_auth.json.
 
-    url: where the token was issued, when that is not the configured address,
-    which is then not_issuer_url.
+    not_issuer_url: the configured address, if another computer issued it.
     """
     if not token:
         logging.warning("No YTM token provided to save.")
@@ -223,7 +210,6 @@ def save_ytm_token(token, companion_name=None, url=None, not_issuer_url=None):
     # The client offers the token only to the computer that issued it. Details
     # left over from a previous one would send it to the wrong place.
     for key, value in (("YTM_COMPANION_NAME", companion_name),
-                       ("YTM_COMPANION_URL", url),
                        ("YTM_NOT_ISSUER_URL", not_issuer_url)):
         auth_data.pop(key, None)
         if value:
@@ -270,8 +256,7 @@ def authenticate():
 
     token = _request_auth_token(url, code, app_id)
     name = _companion_name(url, companions)
-    moved = (url, configured_url) if url != configured_url else ()
-    if not save_ytm_token(token, name, *moved):
+    if not save_ytm_token(token, name, configured_url if url != configured_url else None):
         raise AuthError(f"Approved, but the token could not be saved to {YTM_AUTH_CONFIG_PATH}. "
                         "Check the permissions of that file and its folder.")
     if name:

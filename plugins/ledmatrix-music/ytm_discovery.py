@@ -6,9 +6,11 @@ without a reflector, so finding nothing is an ordinary result, never an error.
 """
 
 import logging
+import socket
 import time
 from collections import namedtuple
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit
 
 import requests
 
@@ -26,6 +28,21 @@ _PROBE_THREADS = 16
 # addresses: every IPv4 address advertised, reachable from here or not
 # url: the first address that answered as a companion server, or None
 Companion = namedtuple("Companion", "name addresses url")
+
+
+def available():
+    """False if this device cannot browse at all, as opposed to finding nothing."""
+    return Zeroconf is not None
+
+
+def is_at(companion, url):
+    """True if `url` leads to an address `companion` advertises."""
+    if url == companion.url:
+        return True
+    try:
+        return socket.gethostbyname(urlsplit(url).hostname or "") in companion.addresses
+    except (OSError, ValueError):
+        return False
 
 
 def _is_companion(url):

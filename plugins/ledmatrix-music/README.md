@@ -64,7 +64,7 @@ under `ledmatrix-music`. The full schema is
 | `preferred_source` | `"spotify"` | Preferred music source — one of `spotify`, `ytm`. |
 | `polling_interval_seconds` | `2` | Polling interval for Spotify in seconds (1–60). Advanced. |
 | `ytm_companion_url` | `"http://localhost:9863"` | YouTube Music Companion server URL. |
-| `ytm_auto_discover` | `true` | Find YouTube Music Desktop on your network automatically when it does not answer at the Companion server URL, for example after its IP address changes. Needs YouTube Music Desktop 2.1.0 or later on the same network. Run YouTube Music Authentication once with this on. |
+| `ytm_auto_discover` | `true` | Find YouTube Music Desktop on your network by its computer name, so it keeps working when the IP address changes. Needs YouTube Music Desktop 2.1.0 or later on the same network. Run YouTube Music Authentication once with this on. Turn off to use only the Companion server URL. |
 | `spotify_client_id` | — | Spotify API Client ID. Stored as a secret, so the web UI masks it. |
 | `spotify_client_secret` | — | Spotify API Client Secret. Stored as a secret, so the web UI masks it. |
 | `live_priority` | `false` | Enable live priority - music will interrupt normal display rotation when actively playing. |
@@ -196,7 +196,8 @@ panel a short title otherwise leaves a bar stretched across the display:
      `LEDMatrixController`), so authenticating multiple LEDMatrix displays against the
      same YTM Desktop App won't overwrite each other's authorization
    - The name of the computer that approved the request is saved with the token. If
-     its address changes later, the plugin looks for that computer, and only that one.
+     its address changes later, the plugin finds it again. The token is only sent to
+     that computer: if it is not on the network, the plugin waits for it
      Tokens saved by versions before 1.6.0 have no name: authenticate once more to
      turn this on. If the computer is not found on the network at that moment, the
      message says so and only the configured URL is used

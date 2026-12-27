@@ -805,7 +805,7 @@ class MusicPlugin(BasePlugin):
         track info, which is compared, copied and logged on every update.
         """
         source, key = self._inline_art_source
-        if source == data_url:
+        if source == data_url and (key is None or key in self._inline_art):
             return key
         try:
             header, payload = data_url.split(",", 1)
