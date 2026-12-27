@@ -1,0 +1,244 @@
+"""Spotify logins that expire, limits, and outages, against a local stand-in.
+
+The stand-in is a real HTTP server, so spotipy's own retry and token handling
+is part of what is tested.
+"""
+import http.server
+import json
+import os
+import sys
+import threading
+import time
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+import pytest
+
+PLUGIN_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(PLUGIN_DIR))
+if os.environ.get("LEDMATRIX_CORE"):
+    sys.path.insert(0, os.environ["LEDMATRIX_CORE"])
+
+pytest.importorskip("spotipy")
+
+import spotify_client  # noqa: E402
+
+PLAYING = {"is_playing": True, "progress_ms": 1, "item": {"name": "Song", "artists": []}}
+SCOPE = "user-read-currently-playing user-read-playback-state"
+
+
+@pytest.fixture
+def spotify(tmp_path, monkeypatch):
+    """`api` and `token` are (status, headers, body); `calls` lists requests."""
+    fake = SimpleNamespace(api=(200, {}, PLAYING), calls=[],
+                           token=(200, {}, {"access_token": "new", "expires_in": 3600}))
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def _answer(self, reply):
+            status, headers, body = reply() if callable(reply) else reply
+            data = json.dumps(body).encode()
+            self.send_response(status)
+            for key, value in {"Content-Length": len(data), **headers}.items():
+                self.send_header(key, str(value))
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_GET(self):
+            fake.calls.append("api")
+            fake.bearer = self.headers["Authorization"]
+            self._answer(fake.api)
+
+        def do_POST(self):
+            self.rfile.read(int(self.headers["Content-Length"]))
+            fake.calls.append("token")
+            self._answer(fake.token)
+
+        def log_message(self, *args):
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}/"
+
+    fake.login = tmp_path / "spotify_auth.json"
+    secrets = tmp_path / "config_secrets.json"
+    secrets.write_text(json.dumps({"ledmatrix-music": {
+        "spotify_client_id": "unused", "spotify_client_secret": "unused"}}))
+    monkeypatch.setattr(spotify_client, "SECRETS_PATH", str(secrets))
+    monkeypatch.setattr(spotify_client, "SPOTIFY_AUTH_CACHE_PATH", str(fake.login))
+    monkeypatch.setattr(spotify_client.SpotifyOAuth, "OAUTH_TOKEN_URL", url + "token")
+
+    session = spotify_client._session
+
+    def local_session():
+        s = session()
+        s.mount("http://", s.adapters["https://"])
+        return s
+
+    monkeypatch.setattr(spotify_client, "_session", local_session)
+    original = spotify_client.spotipy.Spotify.__init__
+
+    def init(self, *args, **kwargs):
+        original(self, *args, **kwargs)
+        self.prefix = url
+
+    monkeypatch.setattr(spotify_client.spotipy.Spotify, "__init__", init)
+
+    def save(expires_in=3600):
+        fake.login.write_text(json.dumps({
+            "access_token": "old", "refresh_token": "refresh", "scope": SCOPE,
+            "expires_at": int(time.time()) + expires_in}))
+        os.utime(fake.login, ns=(time.time_ns(), time.time_ns() + len(fake.calls) + 1))
+
+    fake.save = save
+    fake.client = lambda: spotify_client.SpotifyClient(logger=mock.Mock())
+    save()
+    yield fake
+    server.shutdown()
+    server.server_close()
+
+
+def _warnings(client):
+    logged = [c.args[1] % c.args[2:] for c in client._log.log.call_args_list
+              if c.args[0] == spotify_client.logging.WARNING]
+    return logged + [c.args[0] % c.args[1:] for c in client._log.warning.call_args_list]
+
+
+def test_a_working_login_plays(spotify):
+    c = spotify.client()
+    assert spotify.calls == []  # nothing is asked until the first poll
+    assert c.get_current_track()["item"]["name"] == "Song"
+    assert spotify.calls == ["api"]
+
+
+def test_an_expired_login_is_asked_about_once_then_a_new_one_is_picked_up(spotify):
+    spotify.save(expires_in=-10)
+    working, spotify.token = spotify.token, (400, {}, {"error": "invalid_grant"})
+    c = spotify.client()
+    for _ in range(5):
+        assert c.get_current_track() is None
+    assert spotify.calls == ["token"]
+    assert c.login_required and not c.is_authenticated()
+    assert len(_warnings(c)) == 1 and "6 months" in _warnings(c)[0]
+
+    spotify.token = working
+    spotify.save()
+    assert c.get_current_track()["item"]["name"] == "Song"
+    assert not c.login_required
+
+
+@pytest.mark.parametrize("body, words", [
+    ({"error": {"status": 429, "message": "Too many requests", "reason": "QUOTA_EXCEEDED"}}, "quota"),
+    ({"error": {"status": 429, "message": "Too many requests"}}, "limiting"),
+])
+def test_a_limit_is_waited_out_without_blocking(spotify, body, words):
+    spotify.api = (429, {"Retry-After": 3600}, body)
+    c = spotify.client()
+    started = time.monotonic()
+    for _ in range(5):
+        assert c.get_current_track() is None
+    assert time.monotonic() - started < 3
+    assert spotify.calls == ["api"]
+    assert 3590 < c._next_call_at - time.monotonic() <= 3600
+    assert not c.login_required
+    assert len(_warnings(c)) == 1 and words in _warnings(c)[0]
+
+    spotify.api, c._next_call_at = (200, {}, PLAYING), 0
+    assert c.get_current_track() and c._failures == 0
+
+
+def test_a_token_refused_early_is_renewed(spotify):
+    """A Pi has no clock of its own; a wrong one makes an old token look valid."""
+    spotify.api = lambda: ((200, {}, PLAYING) if spotify.bearer == "Bearer new"
+                           else (401, {}, {"error": {"status": 401, "message": "expired"}}))
+    c = spotify.client()
+    assert c.get_current_track()["item"]["name"] == "Song"
+    assert spotify.calls == ["api", "token", "api"]
+
+
+def test_access_removed_by_the_user_needs_a_new_login(spotify):
+    spotify.api = (401, {}, {"error": {"status": 401, "message": "revoked"}})
+    spotify.token = (400, {}, {"error": "invalid_grant"})
+    c = spotify.client()
+    assert c.get_current_track() is None
+    assert c.login_required
+
+
+@pytest.mark.parametrize("token, words", [
+    ((400, {}, {"error": "invalid_client"}), "client ID"),
+    ((503, {}, {"error": "server_error"}), "renew"),
+])
+def test_other_token_errors_do_not_ask_for_a_new_login(spotify, token, words):
+    spotify.save(expires_in=-10)
+    spotify.token = token
+    c = spotify.client()
+    c.get_current_track()
+    assert not c.login_required and c._failures == 1
+    assert words in _warnings(c)[0]
+
+
+def test_an_outage_at_startup_recovers_and_is_logged_once(spotify):
+    c = spotify.client()
+    waits = []
+    with mock.patch.object(c.sp, "current_playback",
+                           side_effect=spotify_client.requests.exceptions.ConnectionError("down")):
+        for _ in range(9):
+            c._next_call_at = 0
+            assert c.get_current_track() is None
+            waits.append(round(c._next_call_at - time.monotonic()))
+    assert waits[:3] == [5, 10, 20] and waits[-1] == 300
+    assert len(_warnings(c)) == 1
+    c._next_call_at = 0
+    assert c.get_current_track()["item"]["name"] == "Song"
+
+
+def test_no_saved_login_never_prompts(spotify):
+    spotify.login.unlink()
+    with mock.patch("builtins.input", side_effect=AssertionError("prompted")):
+        c = spotify.client()
+        assert c.get_current_track() is None
+        assert c.login_required
+        # Saved for other permissions: spotipy treats it as no login at all.
+        spotify.login.write_text(json.dumps({"access_token": "a", "refresh_token": "r",
+                                             "scope": "other", "expires_at": 0}))
+        assert c.get_current_track() is None
+        assert c.login_required
+    assert spotify.calls == []
+
+
+def test_a_refused_account_is_explained(spotify):
+    spotify.api = (403, {}, {"error": {"status": 403, "message": "not registered"}})
+    c = spotify.client()
+    c.get_current_track()
+    assert not c.login_required and "Premium" in _warnings(c)[0]
+
+
+def test_the_panel_says_to_sign_in_and_then_stops_saying_it():
+    """Redrawn on the change, not only when the idle screen first appears."""
+    manager = pytest.importorskip("manager", reason="needs the LEDMatrix core")
+    p = manager.MusicPlugin.__new__(manager.MusicPlugin)
+    p.logger, p.enabled, p.config = mock.Mock(), True, {}
+    p.preferred_source, p.ytm = "spotify", None
+    p.spotify = SimpleNamespace(login_required=True)
+    p.track_info_lock, p._album_art_lock = threading.Lock(), threading.Lock()
+    p.current_track_info = None
+    p.is_music_display_active, p._needs_immediate_full_refresh = True, False
+    p.is_currently_showing_nothing_playing = False
+    p._nothing_playing_since_ts = None
+    p.album_art_image = p.last_album_art_url = None
+    p.last_periodic_refresh_time = time.time()
+    p.ytm_event_data_queue = manager.queue.Queue(maxsize=1)
+    dm = p.display_manager = mock.Mock()
+    dm.matrix = SimpleNamespace(width=64, height=32)
+    dm.get_text_width.side_effect = lambda text, font: 8 * len(text)
+
+    def drawn():
+        dm.draw_text.reset_mock()
+        p.display()
+        return [c.args[0] for c in dm.draw_text.call_args_list]
+
+    assert drawn() == ["Spotify", "Sign in"]
+    assert drawn() == []
+    p.spotify.login_required = False
+    assert "".join(drawn()).startswith("Noth")
