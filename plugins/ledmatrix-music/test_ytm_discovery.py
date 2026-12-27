@@ -49,6 +49,13 @@ def test_without_zeroconf_nothing_is_found():
         assert ytm_discovery.discover() == []
 
 
+def test_every_advertised_address_is_probed():
+    """A host with many container bridges can list the LAN address last."""
+    addresses = [f"172.17.{n}.1" for n in range(40)] + ["10.0.0.9"]
+    with mock.patch.object(ytm_discovery, "_is_companion", lambda url: url == MOVED):
+        assert ytm_discovery._first_reachable(addresses, 9863) == MOVED
+
+
 # ---- the client following the computer
 
 class _Sio:
@@ -138,6 +145,18 @@ def test_a_refused_token_is_not_reported_as_unreachable():
     assert "refused this display's saved token" in message and args == [MOVED]
 
 
+def test_a_token_from_another_computer_is_not_sent_to_the_configured_one():
+    c = _client(up=[])
+    c._active_url, c._not_issuer_url = MOVED, CONFIGURED
+    with _found(None):
+        assert not c.connect_client(timeout=1)
+        assert c.sio.tried == [MOVED]
+        # The user pointing the setting somewhere else is a decision to try it.
+        c._next_retry_at, c.base_url, c.sio.tried = 0, "http://10.0.0.7:9863/", []
+        assert not c.connect_client(timeout=1)
+        assert c.sio.tried == [MOVED, "http://10.0.0.7:9863/"]
+
+
 # ---- authentication
 
 @pytest.fixture
@@ -174,6 +193,19 @@ def test_a_found_computer_is_used_and_its_name_saved(auth, capsys):
     assert saved["YTM_COMPANION_TOKEN"] == PLACEHOLDER
     assert saved["YTM_COMPANION_NAME"] == "desk"
     assert saved["YTM_APP_ID_SUFFIX"]
+    assert saved["YTM_COMPANION_URL"] == MOVED
+    assert saved["YTM_NOT_ISSUER_URL"] == authenticate_ytm.load_ytm_companion_url()
+
+
+def test_the_configured_computer_leaves_no_other_address_saved(auth, capsys):
+    configured = authenticate_ytm.load_ytm_companion_url()
+    auth.file.write_text(json.dumps({"YTM_COMPANION_URL": MOVED, "YTM_NOT_ISSUER_URL": configured}))
+    auth.replies[(configured, "requestcode")] = (200, {"code": "1234"})
+    auth.replies[(configured, "request")] = (200, {"token": PLACEHOLDER})
+    with mock.patch.object(ytm_discovery, "discover", return_value=[]):
+        code, out = _run(capsys)
+    assert code == 0 and "not found by name" in out["message"]
+    assert not {"YTM_COMPANION_URL", "YTM_NOT_ISSUER_URL"} & set(json.loads(auth.file.read_text()))
 
 
 def test_a_denied_request_is_reported_as_a_failure(auth, capsys):
@@ -213,6 +245,7 @@ def _plugin():
     manager = pytest.importorskip("manager", reason="needs the LEDMatrix core")
     p = manager.MusicPlugin.__new__(manager.MusicPlugin)
     p.logger = mock.Mock()
+    p._album_art_lock = threading.Lock()
     return manager, p
 
 
@@ -231,6 +264,11 @@ def test_inline_art_is_used_without_a_download():
         assert key.startswith(manager.INLINE_ART_PREFIX) and len(key) < 40
         assert p._fetch_album_art_bytes(key) == raw
         assert p._fetch_album_art_bytes(manager.INLINE_ART_PREFIX + "gone") is None
+    for n in range(3):  # the other thread moving on must not drop this cover
+        p._inline_art_key("data:image/png;base64," + base64.b64encode(b"%d" % n).decode())
+    assert p._fetch_album_art_bytes(key) == raw
+    p._inline_art_key("data:image/png;base64," + base64.b64encode(b"last").decode())
+    assert len(p._inline_art) == 4 and p._fetch_album_art_bytes(key) is None
     again = p.get_simplified_track_info(_state(url), manager.MusicSource.YTM)
     assert again["album_art_url"] == key
 

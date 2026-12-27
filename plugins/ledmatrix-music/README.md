@@ -198,7 +198,8 @@ panel a short title otherwise leaves a bar stretched across the display:
    - The name of the computer that approved the request is saved with the token. If
      its address changes later, the plugin looks for that computer, and only that one.
      Tokens saved by versions before 1.6.0 have no name: authenticate once more to
-     turn this on
+     turn this on. If the computer is not found on the network at that moment, the
+     message says so and only the configured URL is used
 
 ## Display Format
 

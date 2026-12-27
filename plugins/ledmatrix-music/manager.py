@@ -75,9 +75,11 @@ class MusicPlugin(BasePlugin):
     with automatic switching and seamless display updates.
     """
 
-    # The latest inline cover as (key, bytes), and the data URL it came from
-    # with its key, so a repeat of the same state is not decoded again.
-    _inline_art = (None, None)
+    # Inline covers as {key: bytes}, newest last, and the latest data URL with
+    # its key, so a repeat of the same state is not decoded again. More than one
+    # is kept because the poll and event threads can be a track apart.
+    _INLINE_ART_KEPT = 4
+    _inline_art = {}
     _inline_art_source = (None, None)
 
     # Floor for the content-matched progress bar, so a very short title still
@@ -786,8 +788,7 @@ class MusicPlugin(BasePlugin):
         if not url:
             return None
         if url.startswith(INLINE_ART_PREFIX):
-            key, raw = self._inline_art
-            return raw if key == url else None
+            return self._inline_art.get(url)
         try:
             response = requests.get(url, timeout=5)
             response.raise_for_status()
@@ -812,7 +813,9 @@ class MusicPlugin(BasePlugin):
                 raise ValueError("not base64")
             raw = base64.b64decode(payload, validate=True)
             key = INLINE_ART_PREFIX + hashlib.sha256(raw).hexdigest()[:16]
-            self._inline_art = (key, raw)
+            with self._album_art_lock:
+                kept = [i for i in self._inline_art.items() if i[0] != key]
+                self._inline_art = dict(kept[1 - self._INLINE_ART_KEPT:] + [(key, raw)])
         except ValueError as e:
             self.logger.warning("Ignoring unreadable inline album art: %s", e)
             key = None

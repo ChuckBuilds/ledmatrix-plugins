@@ -44,7 +44,8 @@ class YTMClient:
     # mDNS fallback state, set by load_config() and connect_client().
     auto_discover = True
     companion_name = None   # the instance that issued our token
-    _active_url = None      # where the last successful connection was made
+    _active_url = None      # where the token was issued, or last worked
+    _not_issuer_url = None  # configured address known not to have issued it
     _refused = False        # the last attempt reached a companion that said no
 
     def __init__(self, update_callback=None, logger=None):
@@ -155,6 +156,7 @@ class YTMClient:
         self.auto_discover = True
         self.companion_name = None
         self._active_url = None
+        self._not_issuer_url = None
         
         # Load base_url from main config.json
         if not os.path.exists(CONFIG_PATH):
@@ -190,6 +192,8 @@ class YTMClient:
                     auth_data = json.load(f)
                     self.ytm_token = auth_data.get("YTM_COMPANION_TOKEN")
                     self.companion_name = auth_data.get("YTM_COMPANION_NAME")
+                    self._active_url = auth_data.get("YTM_COMPANION_URL")
+                    self._not_issuer_url = auth_data.get("YTM_NOT_ISSUER_URL")
                     if self.ytm_token:
                         # A token appeared; allow the missing-token
                         # warning to fire again if it later goes away.
@@ -344,7 +348,11 @@ class YTMClient:
         """
         if self._active_url and self._active_url != self.base_url:
             yield self._active_url
-        yield self.base_url
+        # Authentication may have fallen back from the configured computer to
+        # another one, whose token the configured one must not be sent. Changing
+        # the setting afterwards makes it a different address, which is tried.
+        if self.base_url.rstrip("/") != self._not_issuer_url:
+            yield self.base_url
 
         # Only the computer that issued the token is looked for. Any other one
         # would reject it, and should not be sent it.

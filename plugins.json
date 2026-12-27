@@ -643,7 +643,8 @@
       "ledmatrix_min_version": "2.0.0",
       "aliases": [
         "ledmatrix-music"
-      ]
+      ],
+      "commit": "e71e46c76f9eb36999811405ec4cd8ea68538d36"
     },
     {
       "id": "news",

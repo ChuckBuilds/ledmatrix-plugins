@@ -8,8 +8,8 @@
   up to date. The configured URL is still tried first. Every advertised address
   is probed, because YTM Desktop also lists VPN and point-to-point interfaces
   the display cannot reach. The client follows only the computer that issued its
-  token; existing users authenticate once more to record which one that is. Turn
-  off with `ytm_auto_discover`.
+  token; existing users authenticate once more, while it can be found on the
+  network, to record which one that is. Turn off with `ytm_auto_discover`.
 - YouTube Music: album art sent as base64 data, which YTM Desktop 2.1.0+ does
   when the computer is offline, is now shown.
 

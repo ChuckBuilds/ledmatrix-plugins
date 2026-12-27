@@ -20,7 +20,7 @@ except ImportError:  # optional: the configured URL works without it
 SERVICE_TYPE = "_ytmdesktop._tcp.local."
 BROWSE_SECONDS = 3.0
 PROBE_SECONDS = 1.5
-_MAX_ADDRESSES = 8
+_PROBE_THREADS = 16
 
 # name: the advertised instance (the computer's hostname)
 # addresses: every IPv4 address advertised, reachable from here or not
@@ -44,10 +44,10 @@ def _first_reachable(addresses, port):
     bridges, point-to-point links -- in no useful order, so the first address
     is often one this device cannot reach.
     """
-    urls = [f"http://{address}:{port}" for address in addresses[:_MAX_ADDRESSES]]
+    urls = [f"http://{address}:{port}" for address in addresses]
     if not urls:
         return None
-    with ThreadPoolExecutor(max_workers=len(urls)) as pool:
+    with ThreadPoolExecutor(max_workers=min(len(urls), _PROBE_THREADS)) as pool:
         for url, ok in zip(urls, pool.map(_is_companion, urls)):
             if ok:
                 return url

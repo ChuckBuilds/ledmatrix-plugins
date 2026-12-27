@@ -193,8 +193,12 @@ def _companion_name(base_url, companions):
             return companion.name
     return None
 
-def save_ytm_token(token, companion_name=None):
-    """Saves the YTM token, and which computer issued it, to ytm_auth.json."""
+def save_ytm_token(token, companion_name=None, url=None, not_issuer_url=None):
+    """Saves the YTM token, and which computer issued it, to ytm_auth.json.
+
+    url: where the token was issued, when that is not the configured address,
+    which is then not_issuer_url.
+    """
     if not token:
         logging.warning("No YTM token provided to save.")
         return False
@@ -216,11 +220,14 @@ def save_ytm_token(token, companion_name=None):
             auth_data = {}
 
     auth_data["YTM_COMPANION_TOKEN"] = token
-    # The client only follows this computer to a new address. A name left over
-    # from a previous one would send it the wrong token.
-    auth_data.pop("YTM_COMPANION_NAME", None)
-    if companion_name:
-        auth_data["YTM_COMPANION_NAME"] = companion_name
+    # The client offers the token only to the computer that issued it. Details
+    # left over from a previous one would send it to the wrong place.
+    for key, value in (("YTM_COMPANION_NAME", companion_name),
+                       ("YTM_COMPANION_URL", url),
+                       ("YTM_NOT_ISSUER_URL", not_issuer_url)):
+        auth_data.pop(key, None)
+        if value:
+            auth_data[key] = value
 
     try:
         with open(YTM_AUTH_CONFIG_PATH, 'w') as f:
@@ -263,10 +270,14 @@ def authenticate():
 
     token = _request_auth_token(url, code, app_id)
     name = _companion_name(url, companions)
-    if not save_ytm_token(token, name):
+    moved = (url, configured_url) if url != configured_url else ()
+    if not save_ytm_token(token, name, *moved):
         raise AuthError(f"Approved, but the token could not be saved to {YTM_AUTH_CONFIG_PATH}. "
                         "Check the permissions of that file and its folder.")
-    return f"Connected to YTM Desktop on {name or url}."
+    if name:
+        return f"Connected to YTM Desktop on {name}."
+    return (f"Connected to YTM Desktop at {url}. It was not found by name on the network, "
+            "so if its address changes you will need to update the Companion server URL.")
 
 def main():
     # The web UI shows "message" from a JSON object on stdout and reads the exit
