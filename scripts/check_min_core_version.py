@@ -183,16 +183,18 @@ MODULE_FIRST_VERSION = {
     "src.common.sports_live_fetch": "3.8.6",  # core #793 (sports family 9, live fetch and odds)
     # 3.8.7 (core #796)
     "src.common.sports_view_model": "3.8.7",  # core #796 (sports family 10, view model)
+    # 3.9.0 (core #799)
+    "src.plugin_schedule": "3.9.0",  # core #799 (per-plugin schedules)
+    # 3.10.0 (core #413, #814, #815)
+    "src.common.plugin_data": "3.10.0",  # core #814 (Plugin Composer live data)
+    "src.common.plugin_pictures": "3.10.0",  # core #815 (Plugin Composer logos and icons)
+    "src.plugin_system.composer_designs": "3.10.0",  # core #814
+    "src.plugin_system.auto_elements": "3.10.0",  # core #413 (Layout Editor and Plugin Composer)
+    "src.plugin_system.layout_preview": "3.10.0",  # core #413
+    "src.plugin_system.layouts": "3.10.0",  # core #413
     # on core main, in no tagged release yet: add as None. When the next
     # release is tagged, set each None entry here to that tag -- the test's
     # tag-verification section insists on it once the tag is in its list.
-    "src.plugin_schedule": None,  # core #799 (per-plugin schedules)
-    "src.common.plugin_data": None,  # core #814 (Plugin Composer live data)
-    "src.common.plugin_pictures": None,  # core #815 (Plugin Composer logos and icons)
-    "src.plugin_system.composer_designs": None,  # core #814
-    "src.plugin_system.auto_elements": None,  # core #413 (Layout Editor and Plugin Composer)
-    "src.plugin_system.layout_preview": None,  # core #413
-    "src.plugin_system.layouts": None,  # core #413
 }
 
 #: Releases whose ``src/__init__.py`` ``__version__`` lags their tag. The
