@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-27",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -424,7 +424,8 @@
       "screenshot": "",
       "latest_version": "1.56.0",
       "icon": "fas fa-hockey-puck",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "b3b4198140f60aeaecec53c2211a83ea400f5bc7"
     },
     {
       "id": "lacrosse-scoreboard",

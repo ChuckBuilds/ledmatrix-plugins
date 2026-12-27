@@ -53,6 +53,10 @@ class BaseHockeyTechManager(Hockey):
         # No ESPN event ids to price, and no shot totals on the scorebar.
         self.show_odds = False
         self.show_shots_on_goal = False
+        # No poll either. The setting is hidden but defaults to on, and the
+        # full-screen cards draw a ranking instead of the record: left on, a
+        # team without one -- every team here -- showed nothing.
+        self.show_ranking = False
         # Games arrive with their codes aliased (data_sources); a favourite
         # saved under the old spelling has to match them too.
         self.favorite_teams = [self._alias(t) for t in self.favorite_teams]

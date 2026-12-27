@@ -211,6 +211,25 @@ def check_plugin():
     check("with none ever read it says Live",
           details["is_live"] and details["is_period_break"] and details["status_text"] == "Live", st)
 
+    card = plugin.wjc_live._extract_game_details(
+        next(e for e in source.todays_events() if e["status"]["type"]["state"] == "in"))
+    from game_renderer import GameRenderer
+    renderer, drawn = GameRenderer(128, 32, config), []
+    renderer._draw_text_with_outline = lambda d, text, *a, **k: drawn.append(text)
+    renderer.render_game_card(dict(card, league="wjc", status={"state": "in"}), "live")
+    check("and so does the scroll card", "Live" in drawn and not any("P0" in t for t in drawn), drawn)
+    check("records are not displaced by the hidden rankings setting",
+          not any(getattr(plugin, f"wjc_{m}").show_ranking for m in ("live", "recent", "upcoming")))
+    feed["games"] = None
+    try:
+        source.todays_events()
+        check("an answer with no game list is an error, not an empty schedule", False)
+    except ValueError:
+        check("an answer with no game list is an error, not an empty schedule", True)
+    info = plugin.get_info()["managers_initialized"]
+    check("status info tells built managers from absent ones",
+          info["wjc_live"] is True and info["nhl_live"] is False, info)
+
     feed["games"] = [final, dict(live, homeScore=3)]
     plugin.wjc_live.last_update = 0
     plugin.wjc_live.update()

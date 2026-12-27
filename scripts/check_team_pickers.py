@@ -29,6 +29,7 @@ import json
 import os
 import sys
 import urllib.request
+from datetime import date
 
 TEAMS_URL = "https://site.api.espn.com/apis/site/v2/sports/{path}/teams?limit=1000"
 
@@ -97,13 +98,15 @@ def fetch_hockeytech_teams(client):
 
 
 def fetch_iihf_teams():
-    """The newest World Juniors whose field is set, as {code: country}. The ids
-    are hockey-scoreboard's data_sources.WJC_TOURNAMENTS, newest last."""
-    for tournament in reversed(IIHF_WJC_TOURNAMENTS):
-        teams = get_json(IIHF_URL.format(tournament)).get("teams")
-        if teams:
-            return {t["code"]: t["name"] for t in teams}
-    raise ValueError("no World Juniors tournament lists its teams")
+    """The field of the World Juniors being played or up next, as {code:
+    country} -- the one the scoreboard shows, not a later one already listed.
+    The ids are hockey-scoreboard's data_sources.WJC_TOURNAMENTS, oldest first."""
+    today = date.today().isoformat()
+    for tournament in IIHF_WJC_TOURNAMENTS:
+        info = get_json(IIHF_URL.format(tournament))
+        if info.get("teams") and info.get("endDate", "") >= today:
+            return {t["code"]: t["name"] for t in info["teams"]}
+    raise ValueError("no current World Juniors tournament lists its teams")
 
 
 def fetch_teams(path):

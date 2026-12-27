@@ -87,7 +87,7 @@
       "version": "1.56.0",
       "released": "2026-12-24",
       "ledmatrix_min_version": "3.9.0",
-      "notes": "Adds the IIHF World Junior Championship (wjc_recent, wjc_upcoming, wjc_live), off by default, with country flags, a favorite-countries picker, live priority and goal and win celebrations. ESPN does not carry the tournament, so games come from the IIHF's own feed. That feed has no running clock: a live game shows the period and the time left at the latest play. Playoff games appear once both teams are known. No odds, shots on goal, power plays or goal scorer card."
+      "notes": "Adds the IIHF World Junior Championship (wjc_recent, wjc_upcoming, wjc_live), off by default, with country flags, a favorite-countries picker, live priority and goal and win celebrations. ESPN does not carry the tournament, so games come from the IIHF's own feed. That feed has no running clock: a live game shows the period and the time left at the latest play. Playoff games appear once both teams are known. No odds, shots on goal, power plays or goal scorer card. Also fixes OHL and PWHL records, which never showed on the full-screen cards because a hidden rankings setting replaced them with nothing."
     },
     {
       "version": "1.55.6",

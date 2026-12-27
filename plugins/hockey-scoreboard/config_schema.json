@@ -3577,7 +3577,7 @@
             "show_ranking": {
               "x-advanced": true,
               "type": "boolean",
-              "default": true,
+              "default": false,
               "description": "Show World Juniors team rankings/standings. HIDDEN for this league: it comes from the IIHF's feed, not ESPN, and the feed carries no rankings and the tournament has no poll, so this setting has nothing to act on. Kept declared so saved configs keep validating.",
               "x-display": "hidden"
             },

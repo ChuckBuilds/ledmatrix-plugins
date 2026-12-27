@@ -599,8 +599,12 @@ class IIHFDataSource(DataSource):
         return found
 
     def fetch_games(self, tournament: int) -> List[Dict]:
-        """Every game of the tournament. Raises on a transport or parse failure."""
-        games = self._get(f"{tournament}/schedule").get("games") or []
+        """Every game of the tournament. Raises on a transport or parse failure,
+        and on an answer with no game list, so that it never passes for an
+        empty schedule and replaces the last good one."""
+        games = self._get(f"{tournament}/schedule").get("games")
+        if not isinstance(games, list):
+            raise ValueError("IIHF schedule answer has no game list")
         return [g for g in games if isinstance(g, dict)]
 
     def fetch_game_events(self, tournament: int, number: int) -> List[Dict]:

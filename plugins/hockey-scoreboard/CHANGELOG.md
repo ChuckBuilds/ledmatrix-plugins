@@ -11,6 +11,11 @@
   the time left at the latest play. Playoff games appear once both teams are
   known.
 
+### Fixed
+- OHL and PWHL records show on the full-screen cards. The hidden rankings
+  setting is on by default and replaced them with nothing, as neither league
+  has rankings.
+
 ## [1.55.6] - 2026-12-22
 
 ### Fixed
