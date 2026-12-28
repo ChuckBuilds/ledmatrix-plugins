@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-27",
+  "last_updated": "2026-12-28",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -644,7 +644,7 @@
       "aliases": [
         "ledmatrix-music"
       ],
-      "commit": "4448a74379c8fc62e248955a85372fd98ee2bcc5"
+      "commit": "2d3d89b9e350d91a5bfc3d01c71dac2dc5960f0c"
     },
     {
       "id": "news",
