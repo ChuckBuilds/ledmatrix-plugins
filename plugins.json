@@ -2066,28 +2066,6 @@
       "ledmatrix_min_version": "2.0.0"
     },
     {
-      "id": "sports-hour",
-      "name": "Sports Hour",
-      "description": "Runs the panel's sports schedule: during games only the games show; otherwise the fun plugins, clock and weather rotate, with a few minutes of sports scores and headlines at the top of every hour. Draws nothing itself. Works by rewriting the Schedule tab: it replaces other plugins' schedules, per-day ones included, with one daily window. By asinger720.",
-      "author": "asinger720",
-      "category": "utility",
-      "tags": [
-        "schedule",
-        "sports",
-        "automation"
-      ],
-      "repo": "https://github.com/asinger720/ledmatrix-plugins",
-      "branch": "main",
-      "plugin_path": "plugins/sports-hour",
-      "stars": 0,
-      "downloads": 0,
-      "last_updated": "2026-12-11",
-      "verified": false,
-      "screenshot": "",
-      "latest_version": "1.0.0",
-      "ledmatrix_min_version": "2.0.0"
-    },
-    {
       "id": "strike-cam",
       "name": "Strike Cam",
       "description": "Bowling from inside the ball: roll down the lane over the dots and arrows, hook into the pocket in slow motion and blast the pins. Strikes, splits, gutter balls and second-ball spares. By asinger720.",
