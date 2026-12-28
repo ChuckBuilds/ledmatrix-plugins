@@ -8,6 +8,7 @@ with flattened configuration structure for plugin compatibility.
 
 import base64
 import hashlib
+import math
 import time
 import threading
 from enum import Enum, auto
@@ -74,6 +75,9 @@ class MusicPlugin(BasePlugin):
     with album art, scrolling text, and progress bars. Supports both sources
     with automatic switching and seamless display updates.
     """
+
+    # The text last drawn in place of a track.
+    _idle_message_shown = None
 
     # Inline covers as {key: bytes}, newest last, and the latest data URL with
     # its key, so a repeat of the same state is not decoded again. More than one
@@ -526,11 +530,13 @@ class MusicPlugin(BasePlugin):
         # Initialize Spotify Client if needed
         if self.preferred_source == "spotify":
             try:
-                self.spotify = SpotifyClient()
-                if not self.spotify.is_authenticated():
-                    self.logger.warning("Spotify client initialized but not authenticated. Please run authenticate_spotify.py if you want to use Spotify.")
+                self.spotify = SpotifyClient(logger=self.logger)
+                if self.spotify.login_required:
+                    pass  # the client has said so
+                elif not self.spotify.is_authenticated():
+                    self.logger.warning("Spotify is not set up: add the client ID and secret in the plugin's settings.")
                 else:
-                    self.logger.info("Spotify client authenticated.")
+                    self.logger.info("Spotify client ready.")
             except Exception as e:
                 self.logger.error(f"Failed to initialize Spotify client: {e}")
                 self.spotify = None
@@ -850,7 +856,8 @@ class MusicPlugin(BasePlugin):
             significant_change_for_callback = False
             simplified_info_for_callback = None
 
-            if self.preferred_source == "spotify" and self.spotify and self.spotify.is_authenticated():
+            # Not gated on is_authenticated(): the client notices a new login here.
+            if self.preferred_source == "spotify" and self.spotify:
                 try:
                     spotify_track = self.spotify.get_current_track()
                     if spotify_track and spotify_track.get('is_playing'):
@@ -922,8 +929,6 @@ class MusicPlugin(BasePlugin):
 
                 except Exception as e:
                     self.logger.error(f"Error polling Spotify: {e}")
-                    if "token" in str(e).lower():
-                        self.logger.warning("Spotify auth token issue detected during polling.")
             
             elif self.preferred_source == "ytm" and self.ytm:
                 if self.ytm.is_connected:
@@ -1193,6 +1198,23 @@ class MusicPlugin(BasePlugin):
         clipped = self._clip_text_to_width(text, font, max_width - ellipsis_width)
         return clipped + ellipsis
 
+    def _idle_message(self) -> tuple:
+        """The lines to show when there is no track, and why if we know."""
+        # Two short lines each, so that they fit a 64-pixel panel whole.
+        if self.spotify and self.spotify.login_required:
+            return ("Spotify", "Sign in")
+        wait = self.spotify.limited_for() if self.spotify else None
+        if wait is None:
+            return ("Nothing Playing",)
+        minutes = math.ceil(wait / 60)
+        retry = f"{minutes}m" if minutes < 60 else f"{math.ceil(wait / 3600)}h"
+        lines = ("Spotify limit", f"Retry in {retry}")
+        font = self.display_manager.regular_font
+        if all(self.display_manager.get_text_width(line, font) <= self.display_manager.matrix.width
+               for line in lines):
+            return lines
+        return ("Spotify", "Limited")
+
     def display(self, force_clear: bool = False) -> None:
         """Display music information - called by plugin system."""
         perform_full_refresh_this_cycle = force_clear
@@ -1282,6 +1304,11 @@ class MusicPlugin(BasePlugin):
             if self._nothing_playing_since_ts is None:
                 self._nothing_playing_since_ts = now_ts
 
+            idle_message = self._idle_message()
+            if idle_message != self._idle_message_shown:
+                self._idle_message_shown = idle_message
+                self.is_currently_showing_nothing_playing = False
+
             if not self.is_currently_showing_nothing_playing or perform_full_refresh_this_cycle:
                 if perform_full_refresh_this_cycle or not self.is_currently_showing_nothing_playing:
                     self.display_manager.clear()
@@ -1290,13 +1317,15 @@ class MusicPlugin(BasePlugin):
                 # now-playing title) -- ellipsize instead of hard-clipping,
                 # so a narrow panel shows "Nothing..." rather than silently
                 # settling on "Nothing" forever with no sign more was cut.
-                np_text = self._truncate_text_with_ellipsis(
-                    "Nothing Playing", self.display_manager.regular_font, self.display_manager.matrix.width
-                )
-                text_width = self.display_manager.get_text_width(np_text, self.display_manager.regular_font)
-                x_pos = max(0, (self.display_manager.matrix.width - text_width) // 2)
-                y_pos = (self.display_manager.matrix.height // 2) - 4
-                self.display_manager.draw_text(np_text, x=x_pos, y=y_pos, font=self.display_manager.regular_font)
+                font = self.display_manager.regular_font
+                matrix = self.display_manager.matrix
+                y_pos = (matrix.height // 2) - 4 - 6 * (len(idle_message) - 1)
+                for line in idle_message:
+                    np_text = self._truncate_text_with_ellipsis(line, font, matrix.width)
+                    text_width = self.display_manager.get_text_width(np_text, font)
+                    x_pos = max(0, (matrix.width - text_width) // 2)
+                    self.display_manager.draw_text(np_text, x=x_pos, y=y_pos, font=font)
+                    y_pos += 12
                 self.display_manager.update_display()
                 self.is_currently_showing_nothing_playing = True
 

@@ -163,6 +163,8 @@ panel a short title otherwise leaves a bar stretched across the display:
    - Follow the prompts to authorize in your browser
    - Copy the redirected URL back to the script
    - Token will be saved to `config/spotify_auth.json`
+   - Spotify ends every login 6 months after you authorize it. The display then shows
+     **Spotify / Sign in**: run the authentication again. No restart is needed
 
 ### YouTube Music Authentication
 
@@ -304,9 +306,14 @@ along with the artwork instead of staying at a fixed size.
 
 ### Spotify Issues
 1. Verify credentials in `config_secrets.json`
-2. Run `authenticate_spotify.py` to refresh token
+2. If the display shows **Spotify / Sign in**, run Spotify Authentication from the
+   plugin's settings, or `authenticate_spotify.py`
 3. Check Spotify app is playing music
 4. Verify internet connection
+5. Check the log. If Spotify limits requests or your developer account's quota runs
+   out, the display shows **Spotify limit** and when it will try again
+   (**Spotify / Limited** on narrow panels). A longer
+   `polling_interval_seconds` uses less of the quota
 
 ### YouTube Music Issues
 1. Ensure YTM Desktop App is running

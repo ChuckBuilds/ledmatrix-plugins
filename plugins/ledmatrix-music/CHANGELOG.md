@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.6.1] - 2026-12-27
+
+### Fixed
+- Spotify: an expired login is recognized. Spotify now ends every login 6 months
+  after it was authorized; the plugin logged "Unexpected error" on every poll and
+  showed "Nothing Playing". It now stops asking, logs the reason once and shows
+  "Spotify / Sign in". A new login is picked up without a restart.
+- Spotify: a "too many requests" answer no longer freezes the polling thread, or
+  plugin startup. spotipy slept inside the call for three times as long as Spotify
+  asked, which can be hours when a quota is used up. The plugin now waits in the
+  background, once, and logs whether it is a rate limit or the quota. The display
+  shows "Spotify limit / Retry in 45m" instead of "Nothing Playing", or
+  "Spotify / Limited" on narrow panels.
+- Spotify: having no network at startup no longer turns Spotify off until the
+  service restarts. Repeated failures back off, from 5 seconds to 5 minutes, and
+  are logged once.
+- Spotify: without a usable saved login, the service no longer waits for keyboard
+  input.
+
 ## [1.6.0] - 2026-12-27
 
 ### Added

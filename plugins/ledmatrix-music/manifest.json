@@ -1,7 +1,7 @@
 {
   "id": "ledmatrix-music",
   "name": "Music Player - Now Playing",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Real-time now playing display for Spotify and YouTube Music with album art, scrolling text, and progress bars",
   "author": "ChuckBuilds",
   "entry_point": "manager.py",
@@ -66,6 +66,12 @@
     }
   ],
   "versions": [
+    {
+      "version": "1.6.1",
+      "released": "2026-12-27",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "Spotify now ends every login 6 months after you authorize it. When that happens the display says to sign in to Spotify instead of Nothing Playing, and starts working again as soon as you run Spotify Authentication, without a restart. The display no longer freezes when Spotify limits requests: it says so and when it will try again. And Spotify recovers by itself if the network was not ready at startup."
+    },
     {
       "version": "1.6.0",
       "released": "2026-12-27",
