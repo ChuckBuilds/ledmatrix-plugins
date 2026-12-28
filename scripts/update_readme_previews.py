@@ -41,6 +41,8 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+from update_registry import is_external  # noqa: E402
 README = REPO_ROOT / "README.md"
 ASSETS_ROOT = REPO_ROOT / "docs" / "assets"
 REGISTRY = REPO_ROOT / "plugins.json"
@@ -139,7 +141,7 @@ def catalogue_faults(text: str) -> list[str]:
     except (OSError, ValueError):
         registry = {"plugins": []}
     external = [entry for entry in registry.get("plugins", [])
-                if not entry.get("plugin_path")]
+                if is_external(entry)]
     external_repos = {(entry.get("repo") or "").rstrip("/") for entry in external} - {""}
     # A third-party plugin can also sit in its category's table (F1 Live is
     # under Sports). It has no plugins/ directory, so it counts toward the

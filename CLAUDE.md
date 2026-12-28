@@ -173,7 +173,7 @@ Cold-start facts that are easy to rediscover the hard way:
 - **Registry:** `update_registry.py` syncs `latest_version`, store metadata and
   the core-facing `ledmatrix_min_version` / `aliases` / `commit` from local
   manifests (and git history) for monorepo plugins; third-party entries keep
-  their own `repo` URL and empty `plugin_path`. Details → docs topic 07.
+  their own `repo` URL, with `plugin_path` empty or a folder in that repo. Details → docs topic 07.
 
 More: [CONTRIBUTING.md](./CONTRIBUTING.md), [SUBMISSION.md](./SUBMISSION.md),
 [VERIFICATION.md](./VERIFICATION.md).

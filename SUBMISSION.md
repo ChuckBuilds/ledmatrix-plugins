@@ -110,7 +110,7 @@ For monorepo submissions (Option A), CI runs automatically on your PR:
 3. The pre-commit hook will automatically update `plugins.json`
 
 ### 3rd-Party Plugins (Option B)
-1. Bump `version` in your repository's root `manifest.json` (keep `id` the same)
+1. Bump `version` in your plugin's `manifest.json` (keep `id` the same)
 2. Push to the branch your registry entry names (usually `main`)
 
 A daily job reads that manifest and raises `latest_version` in `plugins.json`,

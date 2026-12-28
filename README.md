@@ -239,6 +239,7 @@ outside this monorepo, so review their source before installing.
 | Glooko | [@jakejayeden](https://github.com/jakejayeden) | [ledmatrix-glooko](https://github.com/jakejayeden/ledmatrix-glooko) — latest glucose, trend, insulin on board and Omnipod 5 mode from Glooko with a glucose graph; informational only, needs a Glooko login |
 | Live Market Ticker | [@BigC07](https://github.com/BigC07) | [ledmatrix-live-market-ticker](https://github.com/BigC07/ledmatrix-live-market-ticker) — Dow, S&P 500, NASDAQ or your own Yahoo Finance symbols as live score-bug cards with the day's chart, futures at night; no API key |
 | AssetFeed Mentions & Mood | [@assetfeed](https://github.com/assetfeed) | [ledmatrix-assetfeed](https://github.com/assetfeed/ledmatrix-assetfeed) — scrolling crypto and stock tickers with a mentions arrow and a mood word from AssetFeed's sentiment index; needs an AssetFeed API key |
+| 22 animations and sports plugins | [@asinger720](https://github.com/asinger720) | [ledmatrix-plugins](https://github.com/asinger720/ledmatrix-plugins) — Astronaut Float, Hoops Kid, Sunny Beach, Home Run, Touchdown, Game Day, Under the Sea, Snow Day, Santa's Sleigh, Mount Olympus, Pegasus, Poseidon's Sea, Tennis Match, Surf Kid, Strike Cam, Race Day, Long Jump, Triple Jump, Discus, Relay Race, Super Mario Side-Scroller and Spider-Man Web-Swinger |
 
 
 Want to see your plugin here? Check out [3rd Party Plugin Development](#3rd-party-plugin-development) below or submit a plugin via [Discord](https://discord.gg/RdrC37rEag).
