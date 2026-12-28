@@ -3,6 +3,9 @@ import json
 import os
 import logging
 import secrets
+import sys
+
+import ytm_discovery
 
 # Setup basic logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -107,65 +110,82 @@ def load_ytm_companion_url():
         base_url = "https://" + base_url[6:]
     return base_url
 
+def load_auto_discover():
+    """Whether to look for YTM Desktop over mDNS (ytm_auto_discover, on by default)."""
+    try:
+        with open(CONFIG_PATH, 'r') as f:
+            return json.load(f).get("ledmatrix-music", {}).get("ytm_auto_discover", True)
+    except (OSError, ValueError, AttributeError):
+        return True
+
+# What to tell the user for each error code the companion server documents.
+_AUTH_ERRORS = {
+    "AUTHORIZATION_DISABLED": (
+        "YTM Desktop is not accepting new devices. In its settings, under Integrations, "
+        "turn on companion authorization, then try again within 5 minutes."),
+    "AUTHORIZATION_DENIED": (
+        "The request was denied, or not approved in YTM Desktop within 30 seconds."),
+    "AUTHORIZATION_TOO_MANY": (
+        "YTM Desktop has too many authorization requests open. Close them and try again."),
+}
+
+class AuthError(Exception):
+    """Authentication failed; the message is meant for the user."""
+
+def _post(base_url, path, payload, timeout):
+    """POST to the companion's auth API and return its JSON, or raise AuthError."""
+    try:
+        response = requests.post(f"{base_url}/api/v1/auth/{path}", json=payload, timeout=timeout)
+    except requests.exceptions.Timeout:
+        raise AuthError(f"YTM Desktop at {base_url} did not answer in time.")
+    except requests.exceptions.RequestException as e:
+        logging.debug("Request to %s failed: %s", base_url, e)
+        raise AuthError(f"Could not reach YTM Desktop at {base_url}. Is it running, "
+                        "with the companion server turned on?")
+    try:
+        data = response.json()
+    except ValueError:
+        data = None
+    if not isinstance(data, dict):
+        data = {}
+    if not response.ok:
+        raise AuthError(_AUTH_ERRORS.get(data.get("code")) or
+                        f"YTM Desktop at {base_url} refused the request "
+                        f"({data.get('message') or response.status_code}).")
+    return data
+
 def _request_auth_code(base_url, app_id, app_name):
     """Requests an authentication code from the YTM Companion server."""
-    url = f"{base_url}/api/v1/auth/requestcode"
-    payload = {
+    logging.info(f"Requesting auth code from {base_url} with appId: {app_id}")
+    code = _post(base_url, "requestcode", {
         "appId": app_id,
         "appName": app_name,
         "appVersion": YTM_APP_VERSION
-    }
-    try:
-        logging.info(f"Requesting auth code from {url} with appId: {app_id}")
-        response = requests.post(url, json=payload, timeout=10)
-        response.raise_for_status()
-        data = response.json()
-        code = data.get('code')
-        if code:
-            logging.info(f"Received auth code: {code}")
-        else:
-            logging.error("Auth code not found in response.")
-        return code
-    except requests.exceptions.RequestException as e:
-        logging.error(f"Error requesting YTM auth code: {e}")
-        return None
-    except json.JSONDecodeError:
-        logging.error("Error decoding JSON response when requesting auth code.")
-        return None
+    }, timeout=5).get("code")
+    if not code:
+        raise AuthError(f"YTM Desktop at {base_url} did not return a code.")
+    logging.info(f"Received auth code: {code}")
+    return code
 
 def _request_auth_token(base_url, code, app_id):
     """Requests an authentication token using the provided code."""
-    if not code:
-        return None
-    url = f"{base_url}/api/v1/auth/request"
-    payload = {
-        "appId": app_id,
-        "code": code
-    }
-    try:
-        logging.info("Requesting auth token. PLEASE CHECK YOUR YTM DESKTOP APP TO APPROVE THIS REQUEST.")
-        logging.info("You have 30 seconds to approve in the YTM Desktop App.")
-        response = requests.post(url, json=payload, timeout=35)
-        response.raise_for_status()
-        data = response.json()
-        token = data.get('token')
-        if token:
-            logging.info("Successfully received YTM auth token.")
-        else:
-            logging.warning("Auth token not found in response.")
-        return token
-    except requests.exceptions.Timeout:
-        logging.error("Timeout waiting for YTM auth token. Did you approve the request in YTM Desktop App?")
-        return None
-    except requests.exceptions.RequestException as e:
-        logging.error(f"Error requesting YTM auth token: {e}")
-        return None
-    except json.JSONDecodeError:
-        logging.error("Error decoding JSON response when requesting auth token.")
-        return None
+    logging.info("Requesting auth token. PLEASE CHECK YOUR YTM DESKTOP APP TO APPROVE THIS REQUEST.")
+    logging.info("You have 30 seconds to approve in the YTM Desktop App.")
+    token = _post(base_url, "request", {"appId": app_id, "code": code}, timeout=35).get("token")
+    if not token:
+        raise AuthError(f"YTM Desktop at {base_url} did not return a token.")
+    logging.info("Successfully received YTM auth token.")
+    return token
 
-def save_ytm_token(token):
-    """Saves the YTM token to ytm_auth.json."""
+def _companion_name(base_url, companions):
+    """The advertised name of the companion at base_url, or None if unknown."""
+    return next((c.name for c in companions if ytm_discovery.is_at(c, base_url)), None)
+
+def save_ytm_token(token, companion_name=None, not_issuer_url=None):
+    """Saves the YTM token, and which computer issued it, to ytm_auth.json.
+
+    not_issuer_url: the configured address, if another computer issued it.
+    """
     if not token:
         logging.warning("No YTM token provided to save.")
         return False
@@ -187,6 +207,13 @@ def save_ytm_token(token):
             auth_data = {}
 
     auth_data["YTM_COMPANION_TOKEN"] = token
+    # The client offers the token only to the computer that issued it. Details
+    # left over from a previous one would send it to the wrong place.
+    for key, value in (("YTM_COMPANION_NAME", companion_name),
+                       ("YTM_NOT_ISSUER_URL", not_issuer_url)):
+        auth_data.pop(key, None)
+        if value:
+            auth_data[key] = value
 
     try:
         with open(YTM_AUTH_CONFIG_PATH, 'w') as f:
@@ -197,43 +224,61 @@ def save_ytm_token(token):
         logging.error(f"Error saving YTM token to {YTM_AUTH_CONFIG_PATH}: {e}")
         return False
 
-if __name__ == "__main__":
-    logging.info("Starting YTM Authentication Process...")
-    
-    # Ensure the config directory exists, create if not
-    # This is important because this script is run as the user.
-    if not os.path.exists(CONFIG_DIR):
-        try:
-            logging.info(f"Config directory {CONFIG_DIR} not found. Attempting to create it.")
-            os.makedirs(CONFIG_DIR)
-            logging.info(f"Successfully created config directory: {CONFIG_DIR}")
-        except OSError as e:
-            logging.error(f"Fatal: Could not create config directory {CONFIG_DIR}: {e}")
-            logging.error("Please ensure the path is correct and you have permissions to create this directory.")
-            exit(1) # Exit if we can't create the config directory
-
-    ytm_url = load_ytm_companion_url()
-    if not ytm_url:
-        logging.error("Could not determine YTM Companion URL. Exiting.")
-        exit(1)
+def authenticate():
+    """Runs the whole flow. Returns a message for the user, or raises AuthError."""
+    configured_url = load_ytm_companion_url().rstrip("/")
+    companions = ytm_discovery.discover(log=logging.getLogger()) if load_auto_discover() else []
+    for companion in companions:
+        logging.info(f"Found YTM Desktop '{companion.name}' at {companion.url or 'no reachable address'}")
 
     app_id_suffix = load_or_create_app_id_suffix()
     app_id = f"{YTM_APP_ID_BASE}-{app_id_suffix}"
     app_name = f"{YTM_APP_NAME_BASE}-{app_id_suffix}"
 
-    auth_code = _request_auth_code(ytm_url, app_id, app_name)
-    if not auth_code:
-        logging.error("Failed to get YTM auth code. Cannot proceed with authentication. Exiting.")
-        exit(1)
-
-    auth_token = _request_auth_token(ytm_url, auth_code, app_id)
-    if auth_token:
-        if save_ytm_token(auth_token):
-            logging.info("YTM authentication successful and token saved.")
-        else:
-            logging.error("YTM authentication successful, but FAILED to save token.")
-            logging.error(f"Please check permissions for the directory {CONFIG_DIR} and the file {YTM_AUTH_CONFIG_PATH} if it exists.")
+    # The configured address first, then whatever was found. Asking for a code
+    # shows nothing on the other computer, and only one whose owner has just
+    # turned authorization on will give one, so that also picks the right
+    # computer when there are several.
+    urls = [configured_url]
+    # Not from an https:// address, though: discovered ones are plain HTTP, and
+    # the user chose otherwise.
+    if not configured_url.startswith("https://"):
+        urls += [c.url for c in companions if c.url and c.url not in urls]
+    errors = []
+    for url in urls:
+        try:
+            code = _request_auth_code(url, app_id, app_name)
+            break
+        except AuthError as e:
+            logging.warning(str(e))
+            errors.append(str(e))
     else:
-        logging.error("Failed to get YTM auth token. Authentication unsuccessful.")
+        # A computer that answered and refused says more than one that is absent.
+        disabled = _AUTH_ERRORS["AUTHORIZATION_DISABLED"]
+        raise AuthError(disabled if disabled in errors else errors[0])
 
-    logging.info("YTM Authentication Process Finished.")
+    token = _request_auth_token(url, code, app_id)
+    name = _companion_name(url, companions)
+    # The configured address may be another one of the same computer.
+    same = url == configured_url or (name and name == _companion_name(configured_url, companions))
+    if not save_ytm_token(token, name, None if same else configured_url):
+        raise AuthError(f"Approved, but the token could not be saved to {YTM_AUTH_CONFIG_PATH}. "
+                        "Check the permissions of that file and its folder.")
+    if name:
+        return f"Connected to YTM Desktop on {name}."
+    return (f"Connected to YTM Desktop at {url}. It was not found by name on the network, "
+            "so if its address changes you will need to update the Companion server URL.")
+
+def main():
+    # The web UI shows "message" from a JSON object on stdout and reads the exit
+    # code; the log lines above go to stderr.
+    try:
+        message = authenticate()
+    except AuthError as e:
+        print(json.dumps({"status": "error", "message": str(e)}))
+        return 1
+    print(json.dumps({"status": "success", "message": message}))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -6,6 +6,8 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+import ytm_discovery
+
 # Ensure application-level logging is configured (as it is)
 # logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -38,6 +40,12 @@ class YTMClient:
     # error in the journal.
     _RECONNECT_BACKOFF_BASE = 5.0     # seconds, after the first failure
     _RECONNECT_BACKOFF_MAX = 300.0    # cap: retry at least every 5 minutes
+
+    # Which computer the token is for, set by load_config().
+    auto_discover = True
+    companion_name = None   # the instance that issued our token
+    _not_issuer_url = None  # configured address known not to have issued it
+    _refused = False        # the last attempt reached a companion that said no
 
     def __init__(self, update_callback=None, logger=None):
         # Default to this module's logger, never the root one. Logging through
@@ -83,7 +91,7 @@ class YTMClient:
 
         @self.sio.event(namespace='/api/v1/realtime')
         def connect():
-            self._log.info(f"Successfully connected to YTM Companion Socket.IO server at {self.base_url} on namespace /api/v1/realtime")
+            self._log.info(f"Successfully connected to YTM Companion Socket.IO server at {self.sio.connection_url} on namespace /api/v1/realtime")
             self.is_connected = True
             self._connection_event.set()
 
@@ -93,12 +101,15 @@ class YTMClient:
             # backoff. Logging here as well produced two ERROR lines per
             # attempt for a condition that is usually just "app not running".
             self._log.debug("YTM Companion Socket.IO connection failed for namespace /api/v1/realtime: %s", data)
+            # A refusal by the server carries an object; a connection that
+            # never got that far carries a string.
+            self._refused = isinstance(data, dict)
             self.is_connected = False
             self._connection_event.set()
 
         @self.sio.event(namespace='/api/v1/realtime')
         def disconnect():
-            self._log.info(f"Disconnected from YTM Companion Socket.IO server at {self.base_url} on namespace /api/v1/realtime")
+            self._log.info(f"Disconnected from YTM Companion Socket.IO server at {self.sio.connection_url} on namespace /api/v1/realtime")
             self.is_connected = False
 
         @self.sio.on('state-update', namespace='/api/v1/realtime')
@@ -141,6 +152,9 @@ class YTMClient:
     def load_config(self):
         default_url = "http://localhost:9863"
         self.base_url = default_url # Start with default
+        self.auto_discover = True
+        self.companion_name = None
+        self._not_issuer_url = None
         
         # Load base_url from main config.json
         if not os.path.exists(CONFIG_PATH):
@@ -152,6 +166,7 @@ class YTMClient:
                     # Prefer plugin-scoped config
                     plugin_cfg = loaded_config.get("ledmatrix-music", {})
                     self.base_url = plugin_cfg.get("ytm_companion_url", default_url)
+                    self.auto_discover = plugin_cfg.get("ytm_auto_discover", True)
                     if not self.base_url:
                         self._log.warning("ytm_companion_url missing or empty in config.json ledmatrix-music section, using default.")
                         self.base_url = default_url
@@ -174,6 +189,8 @@ class YTMClient:
                 with open(YTM_AUTH_CONFIG_PATH, 'r') as f:
                     auth_data = json.load(f)
                     self.ytm_token = auth_data.get("YTM_COMPANION_TOKEN")
+                    self.companion_name = auth_data.get("YTM_COMPANION_NAME")
+                    self._not_issuer_url = auth_data.get("YTM_NOT_ISSUER_URL")
                     if self.ytm_token:
                         # A token appeared; allow the missing-token
                         # warning to fire again if it later goes away.
@@ -214,15 +231,15 @@ class YTMClient:
         if stamp == self._config_stamp:
             return
         self._config_stamp = stamp
-        old = (self.base_url, self.ytm_token)
+        old = (self.base_url, self.ytm_token, self.auto_discover)
         self.load_config()
-        if (self.base_url, self.ytm_token) != old:
+        if (self.base_url, self.ytm_token, self.auto_discover) != old:
             self._log.info("YTM Companion URL or token changed; reconnecting to %s",
                            self.base_url)
             self._consecutive_failures = 0
             self._next_retry_at = 0.0
 
-    def _note_connect_failure(self, reason):
+    def _note_connect_failure(self, reason, refused_by=None):
         """Record a failed attempt and schedule the next one.
 
         The first failure is worth a warning -- something the user asked for is
@@ -245,7 +262,11 @@ class YTMClient:
             self._RECONNECT_BACKOFF_MAX,
         )
         self._next_retry_at = time.monotonic() + delay
-        if self._consecutive_failures == 1:
+        if self._consecutive_failures == 1 and refused_by:
+            self._log.warning(
+                "YTM Desktop at %s refused this display's saved token. Run YouTube "
+                "Music Authentication again to get a new one.", refused_by)
+        elif self._consecutive_failures == 1:
             self._log.warning(
                 "Could not reach the YTM Companion at %s (%s). Is YouTube Music "
                 "Desktop running with the companion server enabled? Retrying in "
@@ -296,40 +317,78 @@ class YTMClient:
                             remaining)
             return False
 
-        self._log.debug("Attempting to connect to YTM Socket.IO server: %s", self.base_url)
-        auth_payload = {"token": self.ytm_token}
+        urls, reason = self._candidate_urls()
+        refused_by = None
+        for url in urls:
+            reason = self._try_connect(url, timeout)
+            if reason is None:
+                self._note_connect_success()
+                return True
+            if self._refused:
+                refused_by = url
 
+        self._note_connect_failure(reason, refused_by)
+        return False
+
+    def _candidate_urls(self):
+        """(addresses the token may be sent to, why there are none).
+
+        A token whose issuer is known goes only to addresses advertised under
+        that computer's name right now. An address that worked before, or that
+        was typed in, may belong to another device by now. The name is not
+        proof: the companion server has no way to identify itself.
+
+        An https:// address is used as it is. Its certificate identifies the
+        server, and discovered addresses are plain HTTP.
+        """
+        if (self.base_url.startswith("https://") or not self.companion_name
+                or not self.auto_discover or not ytm_discovery.available()):
+            if self.base_url.rstrip("/") == self._not_issuer_url:
+                return [], ("the saved token is for another computer; run YouTube "
+                            "Music Authentication again")
+            return [self.base_url], None
+
+        for companion in ytm_discovery.discover(self.companion_name, log=self._log):
+            urls = [companion.url] if companion.url else []
+            # The configured address first if it is the same computer: it may be
+            # a proxy, or the one route to it that works.
+            if self.base_url not in urls and ytm_discovery.is_at(companion, self.base_url):
+                urls.insert(0, self.base_url)
+            if urls:
+                return urls, None
+            return [], (f"'{self.companion_name}' is on the network, but none of its "
+                        "addresses can be reached from here")
+        return [], f"'{self.companion_name}' was not found on the network"
+
+    def _try_connect(self, url, timeout):
+        """Connect to one address. Returns None on success, else the reason."""
+        self._log.debug("Attempting to connect to YTM Socket.IO server: %s", url)
+        self._refused = False
         try:
             self._connection_event.clear()
             self.sio.connect(
-                self.base_url,
+                url,
                 transports=['websocket'],
                 wait_timeout=timeout,
                 namespaces=['/api/v1/realtime'],
-                auth=auth_payload
+                auth={"token": self.ytm_token}
             )
             event_wait_timeout = timeout + 5
             if not self._connection_event.wait(timeout=event_wait_timeout):
                 self.is_connected = False
-                self._note_connect_failure(
-                    f"no connection event within {event_wait_timeout}s")
-                return False
-            if self.is_connected:
-                self._note_connect_success()
-            else:
+                return f"no connection event within {event_wait_timeout}s"
+            if not self.is_connected:
                 # connect_error fired; it recorded the reason.
-                self._note_connect_failure("server rejected the connection")
-            return self.is_connected
+                return "server rejected the connection"
+            return None
         except socketio.exceptions.ConnectionError as e:
             self.is_connected = False
-            self._note_connect_failure(e)
-            return False
+            return e
         except Exception as e:
             self.is_connected = False
             self._log.error("Unexpected error during YTM Socket.IO connection: %s",
                             e, exc_info=True)
-            self._note_connect_failure(e)
-            return False
+            return e
 
     def is_available(self):
         if not self.ytm_token:

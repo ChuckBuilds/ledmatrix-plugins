@@ -1,7 +1,7 @@
 {
   "id": "ledmatrix-music",
   "name": "Music Player - Now Playing",
-  "version": "1.5.7",
+  "version": "1.6.0",
   "description": "Real-time now playing display for Spotify and YouTube Music with album art, scrolling text, and progress bars",
   "author": "ChuckBuilds",
   "entry_point": "manager.py",
@@ -15,6 +15,7 @@
     "spotipy",
     "python-socketio[client]",
     "requests",
+    "zeroconf",
     "pillow"
   ],
   "config_schema": "config_schema.json",
@@ -65,6 +66,12 @@
     }
   ],
   "versions": [
+    {
+      "version": "1.6.0",
+      "released": "2026-12-27",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "YouTube Music: finds YouTube Music Desktop 2.1.0 or later on your network by itself and follows it when its IP address changes. If you already use YouTube Music, run YouTube Music Authentication once more to turn this on. Album art now shows when the computer playing music is offline. Authentication no longer says it succeeded when the request was denied or timed out, and tells you what to fix."
+    },
     {
       "version": "1.5.7",
       "released": "2026-12-04",

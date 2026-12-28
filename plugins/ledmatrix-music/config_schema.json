@@ -51,6 +51,11 @@
       "default": "http://localhost:9863",
       "pattern": "^https?://.*"
     },
+    "ytm_auto_discover": {
+      "type": "boolean",
+      "description": "Find YouTube Music Desktop on your network by its computer name, so it keeps working when the IP address changes. Needs YouTube Music Desktop 2.1.0 or later on the same network. Run YouTube Music Authentication once with this on. Turn off to use only the Companion server URL.",
+      "default": true
+    },
     "spotify_client_id": {
       "type": "string",
       "description": "Spotify API Client ID",

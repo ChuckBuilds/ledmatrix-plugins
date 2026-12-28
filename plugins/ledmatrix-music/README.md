@@ -64,6 +64,7 @@ under `ledmatrix-music`. The full schema is
 | `preferred_source` | `"spotify"` | Preferred music source — one of `spotify`, `ytm`. |
 | `polling_interval_seconds` | `2` | Polling interval for Spotify in seconds (1–60). Advanced. |
 | `ytm_companion_url` | `"http://localhost:9863"` | YouTube Music Companion server URL. |
+| `ytm_auto_discover` | `true` | Find YouTube Music Desktop on your network by its computer name, so it keeps working when the IP address changes. Needs YouTube Music Desktop 2.1.0 or later on the same network. Run YouTube Music Authentication once with this on. Turn off to use only the Companion server URL. |
 | `spotify_client_id` | — | Spotify API Client ID. Stored as a secret, so the web UI masks it. |
 | `spotify_client_secret` | — | Spotify API Client Secret. Stored as a secret, so the web UI masks it. |
 | `live_priority` | `false` | Enable live priority - music will interrupt normal display rotation when actively playing. |
@@ -168,14 +169,17 @@ panel a short title otherwise leaves a bar stretched across the display:
 1. **Install YTM Desktop App**:
    - Download from [YTM Desktop](https://github.com/ytmdesktop/ytmdesktop)
    - Install and run the application
-   - Enable the Companion Server in settings
+   - In settings, under Integrations, turn on the Companion Server and then
+     **Enable companion authorization** (it turns itself off after 5 minutes)
 
-2. **Configure YTM URL**:
-   Update your config if using a different port:
+2. **Configure YTM URL** (optional with YTM Desktop 2.1.0 or later):
+   The plugin finds YTM Desktop on your network by itself. Set the address if you
+   run an older version, or if the display is on a different VLAN (mDNS does not
+   cross VLANs unless your router repeats it):
    ```json
    {
      "ledmatrix-music": {
-       "ytm_companion_url": "http://localhost:9863"
+       "ytm_companion_url": "http://192.168.1.50:9863"
      }
    }
    ```
@@ -191,6 +195,17 @@ panel a short title otherwise leaves a bar stretched across the display:
    - Each installation registers with a unique app ID (a random hex code appended to
      `LEDMatrixController`), so authenticating multiple LEDMatrix displays against the
      same YTM Desktop App won't overwrite each other's authorization
+   - The name of the computer that approved the request is saved with the token. If
+     its address changes later, the plugin finds it again. The token is only sent to
+     a computer with that name: if it is not on the network, the plugin waits for it
+   - YTM Desktop uses plain HTTP and cannot prove which computer it is. Someone on
+     your network could read the token, or advertise the same name to receive it, and
+     then control your player. On a network you do not trust, turn off
+     `ytm_auto_discover` and use an `https://` proxy: with an `https://` URL the
+     plugin never falls back to a discovered address
+     Tokens saved by versions before 1.6.0 have no name: authenticate once more to
+     turn this on. If the computer is not found on the network at that moment, the
+     message says so and only the configured URL is used
 
 ## Display Format
 
@@ -385,6 +400,7 @@ This plugin is designed to work alongside other LEDMatrix plugins:
 - **spotipy**: Spotify Web API client
 - **python-socketio[client]**: Socket.IO client for YTM
 - **requests**: HTTP library for API calls
+- **zeroconf**: Finds YTM Desktop on the network
 - **pillow**: Image processing for album art
 - **LEDMatrix**: Base plugin system and display management
 
