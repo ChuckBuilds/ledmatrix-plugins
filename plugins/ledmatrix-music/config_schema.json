@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "title": "Music Player Plugin Configuration",
-  "description": "Configuration schema for the music player plugin supporting Spotify and YouTube Music",
+  "description": "Configuration schema for the music player plugin supporting Spotify, YouTube Music and Home Assistant",
   "properties": {
     "enabled": {
       "type": "boolean",
@@ -31,8 +31,8 @@
     },
     "preferred_source": {
       "type": "string",
-      "description": "Preferred music source",
-      "enum": ["spotify", "ytm"],
+      "description": "Where to read what is playing: Spotify, YouTube Music (ytm), or the speakers in Home Assistant. Restart the display service after changing it.",
+      "enum": ["spotify", "ytm", "homeassistant"],
       "default": "spotify",
       "ui:widget": "radio",
       "x-widget": "select"
@@ -40,7 +40,7 @@
     "polling_interval_seconds": {
       "x-advanced": true,
       "type": "number",
-      "description": "How often (seconds) the active music source (Spotify or YouTube Music) is polled for the current track.",
+      "description": "How often (seconds) the active music source (Spotify, YouTube Music or Home Assistant) is polled for the current track.",
       "minimum": 1,
       "maximum": 60,
       "default": 2
@@ -55,6 +55,24 @@
       "type": "boolean",
       "description": "Find YouTube Music Desktop on your network by its computer name, so it keeps working when the IP address changes. Needs YouTube Music Desktop 2.1.0 or later on the same network. Run YouTube Music Authentication once with this on. Turn off to use only the Companion server URL.",
       "default": true
+    },
+    "ha_base_url": {
+      "type": "string",
+      "default": "",
+      "pattern": "^(https?://.*)?$",
+      "description": "Home Assistant base URL, e.g. http://homeassistant.local:8123. Only used when the source is homeassistant.",
+      "x-placeholder": "http://homeassistant.local:8123"
+    },
+    "ha_token": {
+      "type": "string",
+      "description": "Home Assistant long-lived access token (Profile > Security > Long-lived access tokens)",
+      "x-secret": true
+    },
+    "ha_players": {
+      "type": "array",
+      "items": {"type": "string"},
+      "default": [],
+      "description": "Home Assistant players to watch, most important first, e.g. media_player.kitchen_speaker. The first one playing music is shown; films and videos are ignored. Leave empty to have the available players listed in the log."
     },
     "spotify_client_id": {
       "type": "string",

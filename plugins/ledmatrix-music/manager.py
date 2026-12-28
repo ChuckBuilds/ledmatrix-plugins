@@ -24,6 +24,7 @@ import queue
 # Import client modules
 from spotify_client import SpotifyClient
 from ytm_client import YTMClient
+from homeassistant_music import HomeAssistantClient
 
 # Import base plugin class
 from src.plugin_system.base_plugin import BasePlugin
@@ -66,6 +67,7 @@ class MusicSource(Enum):
     NONE = auto()
     SPOTIFY = auto()
     YTM = auto()
+    HOME_ASSISTANT = auto()
 
 class MusicPlugin(BasePlugin):
     """
@@ -211,6 +213,8 @@ class MusicPlugin(BasePlugin):
                 "preferred_source changed to %s; restart the display service to "
                 "switch from %s", self.preferred_source, source)
             self.preferred_source = source
+        if getattr(self, 'home_assistant', None):
+            self.home_assistant = self._home_assistant_client()
         self._load_custom_fonts()
         self._apply_layout_mode()
         self.scroll_position_title = self.scroll_position_artist = 0
@@ -236,11 +240,11 @@ class MusicPlugin(BasePlugin):
             self.polling_interval = self.config.get("polling_interval_seconds", default_interval)
             configured_source = self.config.get("preferred_source", "spotify").lower()
 
-            if configured_source in ["spotify", "ytm"]:
+            if configured_source in ["spotify", "ytm", "homeassistant"]:
                 self.preferred_source = configured_source
                 self.logger.info(f"Music plugin enabled. Polling interval: {self.polling_interval}s. Preferred source: {self.preferred_source}")
             else:
-                self.logger.warning(f"Invalid 'preferred_source' ('{configured_source}') in config. Must be 'spotify' or 'ytm'. Music plugin disabled.")
+                self.logger.warning(f"Invalid 'preferred_source' ('{configured_source}') in config. Must be 'spotify', 'ytm' or 'homeassistant'. Music plugin disabled.")
                 self.enabled = False
                 return
             
@@ -523,6 +527,7 @@ class MusicPlugin(BasePlugin):
         if not self.enabled:
             self.spotify = None
             self.ytm = None
+            self.home_assistant = None
             return
 
         self.logger.info("Initializing music clients...")
@@ -543,6 +548,9 @@ class MusicPlugin(BasePlugin):
         else:
             self.spotify = None
 
+        self.home_assistant = (self._home_assistant_client()
+                               if self.preferred_source == "homeassistant" else None)
+
         # Initialize YTM Client if needed
         if self.preferred_source == "ytm":
             try:
@@ -557,6 +565,10 @@ class MusicPlugin(BasePlugin):
                 self.ytm = None
         else:
             self.ytm = None
+
+    def _home_assistant_client(self):
+        return HomeAssistantClient(self.config.get("ha_base_url"), self.config.get("ha_token"),
+                                   self.config.get("ha_players"), logger=self.logger)
 
     def _process_ytm_data_update(self, ytm_data, source_description: str):
         """
@@ -800,7 +812,9 @@ class MusicPlugin(BasePlugin):
             response.raise_for_status()
             return response.content
         except requests.exceptions.RequestException as e:
-            self.logger.error(f"Error fetching image from {url}: {e}")
+            # Not the whole URL, nor the error that repeats it: Home Assistant's
+            # carry a key.
+            self.logger.error(f"Error fetching image from {url.split('?')[0]}: {type(e).__name__}")
             return None
 
     def _inline_art_key(self, data_url: str) -> Union[str, None]:
@@ -846,6 +860,40 @@ class MusicPlugin(BasePlugin):
             self.logger.error(f"Error processing album art: {e}")
             return None
 
+    def _apply_polled_track(self, info, source, name):
+        """Show what a polled source reports; None means it is not playing."""
+        with self.track_info_lock:
+            current = self.current_track_info
+            if info is None:
+                if self.current_source != source:
+                    return
+                self.current_track_info = self.get_simplified_track_info(None, MusicSource.NONE)
+                self.current_source = MusicSource.NONE
+                self._needs_immediate_full_refresh = True
+                self.album_art_image = None
+                self.last_album_art_url = None
+                self.logger.info(f"Polling {name}: Player stopped. Updating to Nothing Playing.")
+                return
+            if info == current:
+                return
+            # Progress alone needs no full redraw.
+            if current is None:
+                changed = info.get('title') != 'Nothing Playing'
+            else:
+                changed = any(info.get(k) != current.get(k)
+                              for k in ('title', 'artist', 'album_art_url', 'is_playing'))
+            old_art = current.get('album_art_url') if current else None
+            self.current_track_info = info
+            self.current_source = source
+            if changed:
+                self._needs_immediate_full_refresh = True
+                self.logger.info(f"Polling {name}: Significant change detected.")
+            # Downloaded at the end of the poll cycle, outside this lock, so
+            # that display() never waits on it.
+            if info.get('album_art_url') != old_art:
+                self.album_art_image = None
+                self.last_album_art_url = info.get('album_art_url')
+
     def _poll_music_data(self):
         """Continuously poll music sources for updates, respecting preferences."""
         if not self.enabled:
@@ -859,77 +907,20 @@ class MusicPlugin(BasePlugin):
             # Not gated on is_authenticated(): the client notices a new login here.
             if self.preferred_source == "spotify" and self.spotify:
                 try:
-                    spotify_track = self.spotify.get_current_track()
-                    if spotify_track and spotify_track.get('is_playing'):
-                        simplified_info_poll = self.get_simplified_track_info(spotify_track, MusicSource.SPOTIFY)
-                        
-                        with self.track_info_lock:
-                            if simplified_info_poll != self.current_track_info:
-                                # Check for significant changes
-                                significant_change_detected = False
-                                if self.current_track_info is None and simplified_info_poll.get('title') != 'Nothing Playing':
-                                    significant_change_detected = True
-                                    self.logger.debug("Polling Spotify: First valid track data, marking as significant.")
-                                elif self.current_track_info is not None and (
-                                    simplified_info_poll.get('title') != self.current_track_info.get('title') or
-                                    simplified_info_poll.get('artist') != self.current_track_info.get('artist') or
-                                    simplified_info_poll.get('album_art_url') != self.current_track_info.get('album_art_url') or
-                                    simplified_info_poll.get('is_playing') != self.current_track_info.get('is_playing')
-                                ):
-                                    significant_change_detected = True
-                                    self.logger.debug("Polling Spotify: Significant change (title/artist/art/is_playing) detected.")
-                                else:
-                                    self.logger.debug("Polling Spotify: Only progress changed, not significant.")
-
-                                # Read before the swap below. It used to be read
-                                # from the new dict, which never has it, so every
-                                # progress-only poll discarded the decoded cover
-                                # and display() decoded it again.
-                                old_album_art_url = (self.current_track_info.get('album_art_url')
-                                                     if self.current_track_info else None)
-                                self.current_track_info = simplified_info_poll
-                                self.current_source = MusicSource.SPOTIFY
-                                significant_change_for_callback = significant_change_detected
-                                simplified_info_for_callback = simplified_info_poll.copy()
-                                
-                                if significant_change_detected:
-                                    self._needs_immediate_full_refresh = True
-                                    self.logger.info("Polling Spotify: Significant change detected.")
-                                    
-                                else:
-                                    self.logger.debug("Polling Spotify: Minor update (progress only), no full refresh needed.")
-                                
-                                # Handle album art for Spotify
-                                new_album_art_url = simplified_info_poll.get('album_art_url')
-                                if new_album_art_url != old_album_art_url:
-                                    self.album_art_image = None
-                                    self.last_album_art_url = new_album_art_url
-                                    # Downloaded at the end of this poll cycle by
-                                    # _prefetch_current_album_art(), outside
-                                    # track_info_lock so display() never waits on it.
-
-                                self.logger.debug(f"Polling Spotify: Active track - {spotify_track.get('item', {}).get('name')}")
-                            else:
-                                self.logger.debug("Polling Spotify: No change in simplified track info.")
-                        
-                    else:
-                        self.logger.debug("Polling Spotify: No active track or player paused.")
-                        # If Spotify was playing and now it's not
-                        with self.track_info_lock:
-                            if self.current_source == MusicSource.SPOTIFY:
-                                simplified_info_for_callback = self.get_simplified_track_info(None, MusicSource.NONE)
-                                self.current_track_info = simplified_info_for_callback
-                                self.current_source = MusicSource.NONE
-                                significant_change_for_callback = True
-                                self._needs_immediate_full_refresh = True
-                                self.album_art_image = None
-                                self.last_album_art_url = None
-                                self.logger.info("Polling Spotify: Player stopped. Updating to Nothing Playing.")
-                                
-
+                    track = self.spotify.get_current_track()
+                    info = (self.get_simplified_track_info(track, MusicSource.SPOTIFY)
+                            if track and track.get('is_playing') else None)
+                    self._apply_polled_track(info, MusicSource.SPOTIFY, "Spotify")
                 except Exception as e:
                     self.logger.error(f"Error polling Spotify: {e}")
-            
+
+            elif self.preferred_source == "homeassistant" and self.home_assistant:
+                try:
+                    self._apply_polled_track(self.home_assistant.get_current_track(),
+                                             MusicSource.HOME_ASSISTANT, "Home Assistant")
+                except Exception as e:
+                    self.logger.error(f"Error polling Home Assistant: {e}")
+
             elif self.preferred_source == "ytm" and self.ytm:
                 if self.ytm.is_connected:
                     try:
@@ -1059,7 +1050,7 @@ class MusicPlugin(BasePlugin):
             return
 
         if not self.poll_thread or not self.poll_thread.is_alive():
-            if not self.spotify and not self.ytm:
+            if not self.spotify and not self.ytm and not self.home_assistant:
                 self.logger.warning("Cannot start polling: No music clients initialized or available.")
                 return
 
@@ -1203,6 +1194,11 @@ class MusicPlugin(BasePlugin):
         # Two short lines each, so that they fit a 64-pixel panel whole.
         if self.spotify and self.spotify.login_required:
             return ("Spotify", "Sign in")
+        home = getattr(self, 'home_assistant', None)
+        if home and not home.is_configured():
+            return ("HA", "Set up")
+        if home and home.token_refused:
+            return ("HA token", "Refused")
         wait = self.spotify.limited_for() if self.spotify else None
         if wait is None:
             return ("Nothing Playing",)

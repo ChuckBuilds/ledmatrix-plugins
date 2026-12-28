@@ -20,7 +20,7 @@ artist and album stacked beside it](../../docs/assets/ledmatrix-music/hero.png)
 size from a recorded now-playing payload so it reproduces exactly. The cover
 art in them is generated, not a real album cover.*
 
-A plugin for LEDMatrix that displays real-time now playing information from Spotify and YouTube Music with album art, scrolling text, and progress bars.
+A plugin for LEDMatrix that displays real-time now playing information from Spotify, YouTube Music and Home Assistant speakers with album art, scrolling text, and progress bars.
 
 Screenshot
 
@@ -30,7 +30,7 @@ Screenshot
 
 ## Features
 
-- **Dual Music Sources**: Support for both Spotify and YouTube Music
+- **Three Music Sources**: Spotify, YouTube Music, or the speakers in Home Assistant
 - **Real-time Updates**: Live track information with automatic refresh
 - **Album Art Display**: High-quality album artwork with automatic resizing and enhancement
 - **Scrolling Text**: Smooth scrolling for long track titles, artists, and album names
@@ -61,10 +61,13 @@ under `ledmatrix-music`. The full schema is
 |---|---|---|
 | `enabled` | `true` | Enable or disable the music player plugin. |
 | `display_duration` | `30` | How long to show the music display (10-300 seconds). |
-| `preferred_source` | `"spotify"` | Preferred music source — one of `spotify`, `ytm`. |
-| `polling_interval_seconds` | `2` | Polling interval for Spotify in seconds (1–60). Advanced. |
+| `preferred_source` | `"spotify"` | Where to read what is playing — one of `spotify`, `ytm`, `homeassistant`. Restart the display service after changing it. |
+| `polling_interval_seconds` | `2` | Polling interval in seconds (1–60). Advanced. |
 | `ytm_companion_url` | `"http://localhost:9863"` | YouTube Music Companion server URL. |
 | `ytm_auto_discover` | `true` | Find YouTube Music Desktop on your network by its computer name, so it keeps working when the IP address changes. Needs YouTube Music Desktop 2.1.0 or later on the same network. Run YouTube Music Authentication once with this on. Turn off to use only the Companion server URL. |
+| `ha_base_url` | `""` | Home Assistant base URL, e.g. `http://homeassistant.local:8123`. |
+| `ha_token` | — | Home Assistant long-lived access token. Stored as a secret, so the web UI masks it. |
+| `ha_players` | `[]` | Players to watch, most important first, e.g. `media_player.kitchen_speaker`. |
 | `spotify_client_id` | — | Spotify API Client ID. Stored as a secret, so the web UI masks it. |
 | `spotify_client_secret` | — | Spotify API Client Secret. Stored as a secret, so the web UI masks it. |
 | `live_priority` | `false` | Enable live priority - music will interrupt normal display rotation when actively playing. |
@@ -129,6 +132,23 @@ panel a short title otherwise leaves a bar stretched across the display:
 ![The same track on four panel sizes](../../docs/assets/ledmatrix-music/panel-sizes.png)
 
 ## Authentication Setup
+
+### Home Assistant
+
+Shows music playing on the speakers Home Assistant knows about, whichever service
+it comes from. This includes players from Music Assistant.
+
+1. In Home Assistant, open your profile, then **Security**, and create a
+   **long-lived access token**. A token has all the rights of the user who creates
+   it, so consider a separate user without administrator rights.
+2. In the plugin's settings, set `preferred_source` to `homeassistant` and fill in
+   `ha_base_url`, `ha_token` and `ha_players`. Leave `ha_players` empty at first if you
+   want the available players listed in the log.
+3. Restart the display service.
+
+The first player in the list that is playing music is shown. Films and videos are
+ignored. Album art and the progress bar appear when the player reports them. With an
+`http://` URL the token crosses your network unencrypted.
 
 ### Spotify Authentication
 

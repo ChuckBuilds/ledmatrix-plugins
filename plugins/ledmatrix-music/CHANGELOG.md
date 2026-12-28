@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.7.0] - 2026-12-27
+
+### Added
+- Home Assistant as a music source (`preferred_source: homeassistant`). Shows what
+  the chosen media players are playing, whichever service it comes from, with album
+  art and progress when the player reports them. `ha_players` is a list in order of
+  importance; the first one playing music is shown. Films and videos are ignored.
+  With no players chosen, the available ones are listed in the log.
+- The display shows "HA / Set up" while a Home Assistant setting is missing, and
+  "HA token / Refused" when the access token is not accepted.
+
+### Changed
+- A failed album art download no longer logs the part of the address after `?`,
+  which for Home Assistant contains a key.
+
 ## [1.6.1] - 2026-12-27
 
 ### Fixed
