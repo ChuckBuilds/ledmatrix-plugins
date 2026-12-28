@@ -310,7 +310,7 @@ check("a plugin_path that climbs out of the repo is not fetched",
 check("this repo's URL is monorepo however it is written",
       not any(reg.is_external({"plugin_path": "plugins/a", "repo": u}) for u in (
           reg.MONOREPO_URL, reg.MONOREPO_URL + "/", reg.MONOREPO_URL + ".git",
-          reg.MONOREPO_URL.lower(), "")))
+          reg.MONOREPO_URL.lower(), reg.MONOREPO_URL.replace("//", "//www."), "")))
 
 after, _ = run_external([ext_entry()], "{\"id\": \"ext\", \"version\": \"1.1.0\", \"last_updated\": \"2026-08-01\",}")
 check("trailing commas parse; last_updated falls back to the manifest's",

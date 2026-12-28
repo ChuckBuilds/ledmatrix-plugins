@@ -351,7 +351,8 @@ def is_external(plugin: dict) -> bool:
     if not _normalise_plugin_path(plugin.get("plugin_path") or ""):
         return True
     repo = (plugin.get("repo") or "").strip().rstrip("/").removesuffix(".git")
-    return bool(repo) and repo.lower() != MONOREPO_URL.lower()
+    repo = repo.lower().replace("://www.github.com/", "://github.com/", 1)
+    return bool(repo) and repo != MONOREPO_URL.lower()
 
 
 def find_consistency_problems(registry: dict, plugins_dir: Path) -> list[str]:
