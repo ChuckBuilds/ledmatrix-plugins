@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28",
+  "last_updated": "2026-12-27",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -621,13 +621,14 @@
     {
       "id": "music",
       "name": "Music Player - Now Playing",
-      "description": "Real-time now playing display for Spotify and YouTube Music with album art, scrolling text, and progress bars",
+      "description": "Real-time now playing display for Spotify, YouTube Music and Home Assistant speakers with album art, scrolling text, and progress bars",
       "author": "ChuckBuilds",
       "category": "media",
       "tags": [
         "music",
         "spotify",
         "youtube-music",
+        "home-assistant",
         "now-playing",
         "album-art"
       ],
@@ -639,12 +640,11 @@
       "last_updated": "2026-12-27",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.6.1",
+      "latest_version": "1.7.0",
       "ledmatrix_min_version": "2.0.0",
       "aliases": [
         "ledmatrix-music"
-      ],
-      "commit": "2d3d89b9e350d91a5bfc3d01c71dac2dc5960f0c"
+      ]
     },
     {
       "id": "news",

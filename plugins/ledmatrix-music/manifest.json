@@ -1,8 +1,8 @@
 {
   "id": "ledmatrix-music",
   "name": "Music Player - Now Playing",
-  "version": "1.6.1",
-  "description": "Real-time now playing display for Spotify and YouTube Music with album art, scrolling text, and progress bars",
+  "version": "1.7.0",
+  "description": "Real-time now playing display for Spotify, YouTube Music and Home Assistant speakers with album art, scrolling text, and progress bars",
   "author": "ChuckBuilds",
   "entry_point": "manager.py",
   "class_name": "MusicPlugin",
@@ -24,6 +24,7 @@
     "music",
     "spotify",
     "youtube-music",
+    "home-assistant",
     "now-playing",
     "album-art"
   ],
@@ -66,6 +67,12 @@
     }
   ],
   "versions": [
+    {
+      "version": "1.7.0",
+      "released": "2026-12-27",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "New music source: Home Assistant. Pick the speakers to watch and the display shows what they are playing, with album art and progress, whichever music service it comes from. Films and videos on a TV are ignored. Set the source to homeassistant, then add your Home Assistant URL, an access token and the players."
+    },
     {
       "version": "1.6.1",
       "released": "2026-12-27",
