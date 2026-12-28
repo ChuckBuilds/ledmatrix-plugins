@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.56.1] - 2026-12-28
+
+### Fixed
+- Detroit, Hamilton, San Jose and Las Vegas (PWHL) show their own team logos.
+  The plugin shipped the league's placeholder badges for these four, and a
+  bundled file is never re-downloaded. The Detroit and Hamilton marks are
+  wide wordmarks, so they are padded to draw no wider than the other crests.
+
 ## [1.56.0] - 2026-12-24
 
 ### Added
