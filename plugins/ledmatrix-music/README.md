@@ -199,7 +199,12 @@ panel a short title otherwise leaves a bar stretched across the display:
      same YTM Desktop App won't overwrite each other's authorization
    - The name of the computer that approved the request is saved with the token. If
      its address changes later, the plugin finds it again. The token is only sent to
-     that computer: if it is not on the network, the plugin waits for it
+     a computer with that name: if it is not on the network, the plugin waits for it
+   - YTM Desktop uses plain HTTP and cannot prove which computer it is. Someone on
+     your network could read the token, or advertise the same name to receive it, and
+     then control your player. On a network you do not trust, turn off
+     `ytm_auto_discover` and use an `https://` proxy: with an `https://` URL the
+     plugin never falls back to a discovered address
      Tokens saved by versions before 1.6.0 have no name: authenticate once more to
      turn this on. If the computer is not found on the network at that moment, the
      message says so and only the configured URL is used

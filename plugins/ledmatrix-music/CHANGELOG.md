@@ -26,8 +26,9 @@
   (`_ytmdesktop._tcp`), so its IP address no longer has to be typed in or kept
   up to date. Every advertised address
   is probed, because YTM Desktop also lists VPN and point-to-point interfaces
-  the display cannot reach. The token is only sent to the computer that issued it,
-  checked by name before each connection; existing users authenticate once more, while it can be found on the
+  the display cannot reach. The token is only sent to a computer with the
+  name of the one that issued it, checked before each connection, and an `https://`
+  URL never falls back to a discovered plain HTTP address. Existing users authenticate once more, while it can be found on the
   network, to record which one that is. Turn off with `ytm_auto_discover`.
 - YouTube Music: album art sent as base64 data, which YTM Desktop 2.1.0+ does
   when the computer is offline, is now shown.

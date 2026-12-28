@@ -333,11 +333,16 @@ class YTMClient:
     def _candidate_urls(self):
         """(addresses the token may be sent to, why there are none).
 
-        A token whose issuer is known goes only to addresses that computer is
-        advertising right now. An address that worked before, or that was typed
-        in, may belong to another device by now.
+        A token whose issuer is known goes only to addresses advertised under
+        that computer's name right now. An address that worked before, or that
+        was typed in, may belong to another device by now. The name is not
+        proof: the companion server has no way to identify itself.
+
+        An https:// address is used as it is. Its certificate identifies the
+        server, and discovered addresses are plain HTTP.
         """
-        if not (self.companion_name and self.auto_discover and ytm_discovery.available()):
+        if (self.base_url.startswith("https://") or not self.companion_name
+                or not self.auto_discover or not ytm_discovery.available()):
             if self.base_url.rstrip("/") == self._not_issuer_url:
                 return [], ("the saved token is for another computer; run YouTube "
                             "Music Authentication again")
