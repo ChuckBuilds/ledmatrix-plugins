@@ -239,15 +239,16 @@ ignore keys they don't know. None is a trust or review signal.
 
 - **Monorepo plugins** use `repo` = this repo's URL, `branch` = `main`,
   `plugin_path` = `plugins/<id>`.
-- **Third-party plugins** keep their own external `repo`, an empty `plugin_path`,
-  and are typically `verified: false`.
+- **Third-party plugins** keep their own external `repo` and are typically
+  `verified: false`. `plugin_path` is empty when the plugin is the whole repo,
+  or the plugin's folder (`plugins/<dir>`) when the author keeps several in one.
 
 ### `update_registry.py`
 
 Treats each plugin's `manifest.json` as the source of truth and syncs the
 registry:
 
-- For monorepo entries (non-empty `plugin_path`), if the manifest `version` is
+- For monorepo entries (this repo's URL and a `plugin_path`), if the manifest `version` is
   **greater** than the registry `latest_version`, it updates `latest_version` and
   the entry's `last_updated`. It never downgrades: a registry version *ahead* of
   its manifest is warned about and left alone.
@@ -271,9 +272,9 @@ registry:
   drops the old one. `--check` ignores `commit` — a PR cannot know the squash
   commit it will become — and the Update Plugin Registry workflow fills it in
   after the merge.
-- Third-party entries (empty `plugin_path`) are skipped by a local run. With
-  `--external` it fetches `manifest.json` from the root of each one's GitHub
-  repo (on the entry's `branch`) and raises `latest_version`, and sets
+- Third-party entries (another repo's URL, or an empty `plugin_path`) are skipped
+  by a local run. With `--external` it fetches `manifest.json` from each one's
+  GitHub repo (its root or `plugin_path`, on the entry's `branch`) and raises `latest_version`, and sets
   `last_updated` to that version's release date (the newer of its `released`
   date and the manifest's `last_updated`) and `ledmatrix_min_version` to its
   floor. Only those fields move: the name, description and tags stay as

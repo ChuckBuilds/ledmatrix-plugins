@@ -299,6 +299,18 @@ check("fetches the repo root manifest on the entry's branch", urls == [EXT_URL])
 check("a newer manifest raises latest_version", after[0]["latest_version"] == "1.2.0")
 check("last_updated is the release date of that version", after[0]["last_updated"] == "2026-09-01")
 check("the reviewed description is not overwritten", after[0]["description"] == "as reviewed")
+after, urls = run_external([ext_entry(plugin_path="plugins/Ext Dir")], newer)
+check("a plugin in a folder of its repo is read from that folder",
+      urls == [EXT_URL.replace("manifest.json", "plugins/Ext%20Dir/manifest.json")])
+check("and its version is raised the same way", after[0]["latest_version"] == "1.2.0")
+after, urls = run_external([ext_entry(plugin_path="plugins/ext")], newer, external=False)
+check("a local run leaves it alone", urls == [] and after == [ext_entry(plugin_path="plugins/ext")])
+check("a plugin_path that climbs out of the repo is not fetched",
+      reg.raw_manifest_url(EXT_REPO, "main", "plugins/../../x") is None)
+check("this repo's URL is monorepo however it is written",
+      not any(reg.is_external({"plugin_path": "plugins/a", "repo": u}) for u in (
+          reg.MONOREPO_URL, reg.MONOREPO_URL + "/", reg.MONOREPO_URL + ".git",
+          reg.MONOREPO_URL.lower(), "")))
 
 after, _ = run_external([ext_entry()], "{\"id\": \"ext\", \"version\": \"1.1.0\", \"last_updated\": \"2026-08-01\",}")
 check("trailing commas parse; last_updated falls back to the manifest's",
@@ -525,7 +537,7 @@ shutil.rmtree(root, ignore_errors=True)
 
 print("\nthe real tree")
 registry = json.loads((REPO / "plugins.json").read_text(encoding="utf-8"))
-monorepo = [p for p in registry["plugins"] if p.get("plugin_path")]
+monorepo = [p for p in registry["plugins"] if not reg.is_external(p)]
 dirs = [d for d in (REPO / "plugins").iterdir() if (d / "manifest.json").is_file()]
 check(f"the check sees a plausible tree ({len(dirs)} plugin dirs, "
       f"{len(monorepo)} monorepo entries)", len(dirs) >= 20 and len(monorepo) >= 20)

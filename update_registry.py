@@ -6,9 +6,11 @@ In the monorepo model, each plugin's manifest.json is the source of truth
 for version information. This script reads each plugin's manifest and
 updates the registry accordingly.
 
-Third-party entries (empty plugin_path) live in their authors' repos, so a
-local run cannot see their manifests. With --external it fetches each one's
-manifest.json from GitHub and raises latest_version to match. Without that,
+Third-party entries (another repo's URL, or an empty plugin_path) live in their
+authors' repos, so a local run cannot see their manifests. With --external it
+fetches each one's manifest.json from GitHub -- from the repo root, or from
+plugin_path when the author keeps several plugins in one repo -- and raises
+latest_version to match. Without that,
 the store's update badge compares an installed plugin against whatever
 version the entry was reviewed at, and a third-party release never reaches
 anyone who already has the plugin. The update-registry workflow runs it
@@ -77,12 +79,16 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 from typing import Callable, Optional
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 #: Manifest fields copied verbatim into the registry entry. The Plugin Store
 #: renders these, so the registry must never disagree with the manifest.
 #: `last_updated` is synced too, but derived -- see `release_date`.
 SYNCED_FIELDS = ("name", "description", "author", "category", "tags", "icon")
+
+#: This repository. An entry with a plugin_path belongs to it unless its `repo`
+#: names another one; see `is_external`.
+MONOREPO_URL = "https://github.com/ChuckBuilds/ledmatrix-plugins"
 
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -336,6 +342,18 @@ def _normalise_plugin_path(plugin_path: str) -> str:
     return plugin_path.replace("\\", "/").strip().strip("/")
 
 
+def is_external(plugin: dict) -> bool:
+    """True for a third-party entry, whose plugin is not in this repo's plugins/.
+
+    Either it has no plugin_path (the plugin is the whole repo), or its `repo`
+    is somebody else's and plugin_path is a folder in that one.
+    """
+    if not _normalise_plugin_path(plugin.get("plugin_path") or ""):
+        return True
+    repo = (plugin.get("repo") or "").strip().rstrip("/").removesuffix(".git")
+    return bool(repo) and repo.lower() != MONOREPO_URL.lower()
+
+
 def find_consistency_problems(registry: dict, plugins_dir: Path) -> list[str]:
     """Registry/plugins-tree disagreements that update_registry cannot fix.
 
@@ -346,9 +364,9 @@ def find_consistency_problems(registry: dict, plugins_dir: Path) -> list[str]:
     problems: list[str] = []
     registered: dict[str, str] = {}
     for plugin in registry.get("plugins", []):
-        path = _normalise_plugin_path(plugin.get("plugin_path") or "")
-        if not path:
-            continue  # third-party entry
+        if is_external(plugin):
+            continue
+        path = _normalise_plugin_path(plugin["plugin_path"])
         if path in registered:
             problems.append(
                 f"registry entries '{registered[path]}' and '{plugin.get('id')}' "
@@ -372,8 +390,9 @@ def find_consistency_problems(registry: dict, plugins_dir: Path) -> list[str]:
     return problems
 
 
-def raw_manifest_url(repo: str, branch: str) -> str | None:
-    """raw.githubusercontent.com URL of a GitHub repo's root manifest.json."""
+def raw_manifest_url(repo: str, branch: str, plugin_path: str = "") -> str | None:
+    """raw.githubusercontent.com URL of the manifest.json in a GitHub repo's
+    root, or in `plugin_path` when the plugin is a folder of the repo."""
     parsed = urlparse((repo or "").strip())
     if parsed.scheme != "https" or parsed.hostname not in ("github.com", "www.github.com"):
         return None
@@ -381,7 +400,11 @@ def raw_manifest_url(repo: str, branch: str) -> str | None:
     if len(parts) != 2:
         return None
     owner, name = parts[0], parts[1].removesuffix(".git")
-    return f"https://raw.githubusercontent.com/{owner}/{name}/{branch or 'main'}/manifest.json"
+    folders = [quote(p) for p in _normalise_plugin_path(plugin_path or "").split("/") if p]
+    if any(p in (".", "..") for p in folders):
+        return None
+    path = "/".join([*folders, "manifest.json"])
+    return f"https://raw.githubusercontent.com/{owner}/{name}/{branch or 'main'}/{path}"
 
 
 def fetch_url(url: str, timeout: float = 15) -> str:
@@ -408,7 +431,8 @@ def sync_external_entry(plugin: dict, dry_run: bool,
     manifest could not be read (a dead or private repo must not fail the run).
     """
     plugin_id = plugin.get("id", "?")
-    url = raw_manifest_url(plugin.get("repo", ""), plugin.get("branch", ""))
+    url = raw_manifest_url(plugin.get("repo", ""), plugin.get("branch", ""),
+                           plugin.get("plugin_path", ""))
     if not url:
         print(f"  {plugin_id}: skipped (external repo is not a github.com repo root)")
         return None
@@ -497,8 +521,8 @@ def update_registry(registry_path: str = "plugins.json", dry_run: bool = False,
         plugin_id = plugin["id"]
         plugin_path = plugin.get("plugin_path", "")
 
-        # Third-party plugins (no plugin_path) have no local manifest
-        if not plugin_path:
+        # Third-party plugins have no local manifest
+        if is_external(plugin):
             if not external:
                 print(f"  {plugin_id}: skipped (external repo; --external syncs it)")
             elif sync_external_entry(plugin, dry_run, fetch):
