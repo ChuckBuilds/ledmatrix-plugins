@@ -26,14 +26,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import MagicMock
 
-from PIL import Image
-
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 logging.disable(logging.CRITICAL)
 
 try:
+    from PIL import Image  # noqa: E402
     from data_sources import HockeyTechDataSource  # noqa: E402
     from pwhl_managers import PWHL_LOGO_DIR  # noqa: E402
 except ImportError as exc:  # needs the LEDMatrix core on PYTHONPATH
