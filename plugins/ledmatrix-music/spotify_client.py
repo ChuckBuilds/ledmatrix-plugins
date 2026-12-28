@@ -1,4 +1,5 @@
 import spotipy
+from spotipy.cache_handler import CacheFileHandler
 from spotipy.exceptions import SpotifyException, SpotifyOauthError
 from spotipy.oauth2 import SpotifyOAuth
 import logging
@@ -28,6 +29,35 @@ SPOTIFY_AUTH_CACHE_PATH = os.path.join(CONFIG_DIR, 'spotify_auth.json') # Explic
 CONFIG_DIR = os.path.abspath(CONFIG_DIR)
 SECRETS_PATH = os.path.abspath(SECRETS_PATH)
 SPOTIFY_AUTH_CACHE_PATH = os.path.abspath(SPOTIFY_AUTH_CACHE_PATH)
+
+def _modified(path):
+    """When `path` last changed, or None if it cannot be read."""
+    try:
+        return os.stat(path).st_mtime_ns
+    except OSError:
+        return None
+
+
+class _LoginFile(CacheFileHandler):
+    """The saved login, remembering which version of the file is in use.
+
+    spotipy rewrites the file itself when it renews the login, so a changed
+    file alone does not mean that the user signed in again.
+    """
+
+    stamp = None
+
+    def get_cached_token(self):
+        self.stamp = _modified(self.cache_path)  # before reading, not after
+        return super().get_cached_token()
+
+    def save_token_to_cache(self, token_info):
+        super().save_token_to_cache(token_info)
+        self.stamp = _modified(self.cache_path)
+
+    def changed(self):
+        return self.stamp != _modified(self.cache_path)
+
 
 class _SavedLogin(SpotifyOAuth):
     """SpotifyOAuth that uses the saved login and never asks for a new one.
@@ -67,7 +97,9 @@ class SpotifyClient:
         self._next_call_at = 0.0
         self._problem = None
         self._limited = False
-        self._stamp = self._files_stamp()
+        self._login = _LoginFile(cache_path=SPOTIFY_AUTH_CACHE_PATH)
+        self._login.get_cached_token()
+        self._secrets_stamp = _modified(SECRETS_PATH)
         self.client_id = None
         self.client_secret = None
         self.redirect_uri = None
@@ -164,7 +196,8 @@ class SpotifyClient:
                 client_secret=self.client_secret,
                 redirect_uri=self.redirect_uri,
                 scope=self.scope,
-                cache_path=SPOTIFY_AUTH_CACHE_PATH, # Use the defined cache path
+                cache_handler=self._login,
+                requests_timeout=10,  # renewing the login has no limit by default
                 open_browser=False
             )
             self.sp = spotipy.Spotify(auth_manager=auth_manager, requests_session=_session())
@@ -172,7 +205,7 @@ class SpotifyClient:
             # No request here: the first poll finds out whether the login still
             # works. Asking now made a network that was not up yet, as on boot,
             # look like a bad login and left Spotify off until a restart.
-            if auth_manager.cache_handler.get_cached_token():
+            if self._login.get_cached_token():
                 self.login_required = False
                 logging.info("Spotify client initialized with the saved login.")
             else:
@@ -185,34 +218,28 @@ class SpotifyClient:
         """True unless setup is missing or the user has to sign in again."""
         return self.sp is not None and not self.login_required
 
-    @staticmethod
-    def _files_stamp():
-        """Modification times of the two files a new login or setup changes."""
-        stamp = []
-        for path in (SECRETS_PATH, SPOTIFY_AUTH_CACHE_PATH):
-            try:
-                stamp.append(os.stat(path).st_mtime_ns)
-            except OSError:
-                stamp.append(None)
-        return stamp
-
     def _reload_if_changed(self):
         """Pick up a new login or credentials without a service restart.
 
-        Only while something is wrong: spotipy rewrites the login file itself
-        on every hourly refresh.
+        Compared with what the failed request used, so a change saved before or
+        during it counts. Not needed while all is well: every request reads the
+        login file, and credentials only matter once they stop working.
         """
         if self.is_authenticated() and not self._failures:
             return
-        stamp = self._files_stamp()
-        if stamp == self._stamp:
+        if self._secrets_stamp == _modified(SECRETS_PATH) and not self._login.changed():
             return
-        self._stamp = stamp
         self._log.info("Spotify login or credentials changed; trying again.")
+        app = self.client_id
         self.sp = None
-        self.login_required = self._limited = False
-        self._failures, self._next_call_at, self._problem = 0, 0.0, None
+        self.login_required = False
+        self._secrets_stamp = _modified(SECRETS_PATH)
+        self._login.get_cached_token()
         self.load_credentials()
+        if not (self._limited and self.client_id == app):
+            # A limit is on the app, and a new login does not lift it.
+            self._limited = False
+            self._failures, self._next_call_at, self._problem = 0, 0.0, None
         if self.client_id and self.client_secret and self.redirect_uri:
             self._authenticate()
 
@@ -228,7 +255,6 @@ class SpotifyClient:
     def _need_login(self, why):
         self.login_required = True
         self._limited = False
-        self._stamp = self._files_stamp()
         self._log.warning(
             "%s Run Spotify Authentication from the plugin's settings to sign "
             "in. Spotify is off until then.", why)
@@ -237,7 +263,6 @@ class SpotifyClient:
         """Leave Spotify alone for a while, and say why once per problem."""
         self._failures += 1
         self._limited = limited
-        self._stamp = self._files_stamp()
         wait = min(self._BACKOFF_BASE * 2 ** min(self._failures - 1, 16), self._BACKOFF_MAX)
         wait = max(wait, delay or 0)
         self._next_call_at = time.monotonic() + wait

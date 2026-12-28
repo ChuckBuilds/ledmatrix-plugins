@@ -52,6 +52,7 @@ def spotify(tmp_path, monkeypatch):
         def do_POST(self):
             self.rfile.read(int(self.headers["Content-Length"]))
             fake.calls.append("token")
+            fake.on_token()
             self._answer(fake.token)
 
         def log_message(self, *args):
@@ -61,8 +62,9 @@ def spotify(tmp_path, monkeypatch):
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_port}/"
 
+    fake.on_token = lambda: None
     fake.login = tmp_path / "spotify_auth.json"
-    secrets = tmp_path / "config_secrets.json"
+    fake.secrets = secrets = tmp_path / "config_secrets.json"
     secrets.write_text(json.dumps({"ledmatrix-music": {
         "spotify_client_id": "unused", "spotify_client_secret": "unused"}}))
     monkeypatch.setattr(spotify_client, "SECRETS_PATH", str(secrets))
@@ -149,6 +151,72 @@ def test_a_limit_is_waited_out_without_blocking(spotify, body, words):
     assert c.limited_for() == 1  # still limited until a request works
     assert c.get_current_track() and c._failures == 0
     assert c.limited_for() is None
+
+
+def test_a_login_saved_while_the_old_one_is_failing_is_used(spotify):
+    """The failure is about the login that was sent, not the one now on disk."""
+    spotify.save(expires_in=-10)
+    spotify.token = (400, {}, {"error": "invalid_grant"})
+    spotify.on_token = spotify.save
+    c = spotify.client()
+    assert c.get_current_track() is None and c.login_required
+    assert c.get_current_track()["item"]["name"] == "Song"
+    assert spotify.calls == ["token", "api"]
+
+
+def test_a_secret_changed_while_all_is_well_is_used_once_it_matters(spotify):
+    c = spotify.client()
+    assert c.get_current_track()
+    config = json.loads(spotify.secrets.read_text())
+    config["ledmatrix-music"]["spotify_client_secret"] = "changed"
+    spotify.secrets.write_text(json.dumps(config))
+    os.utime(spotify.secrets, ns=(1, 1))
+    spotify.save(expires_in=-10)
+    working, spotify.token = spotify.token, (400, {}, {"error": "invalid_client"})
+    assert c.get_current_track() is None
+    spotify.token = working
+    assert c.get_current_track()["item"]["name"] == "Song"
+    assert c.client_secret == "changed"
+
+
+def test_renewing_the_login_ourselves_is_not_a_change(spotify):
+    """Otherwise the first failure after each hourly renewal is retried at once."""
+    spotify.save(expires_in=-10)
+    spotify.api = (429, {"Retry-After": 3600}, {"error": {"status": 429}})
+    c = spotify.client()
+    for _ in range(4):
+        assert c.get_current_track() is None
+    assert spotify.calls == ["token", "api"]
+
+
+def test_a_new_login_does_not_cut_a_limit_short_but_another_app_does(spotify):
+    spotify.api = (429, {"Retry-After": 3600}, {"error": {"status": 429}})
+    c = spotify.client()
+    c.get_current_track()
+    spotify.save()
+    for _ in range(3):
+        assert c.get_current_track() is None
+    assert spotify.calls == ["api"] and c.limited_for() > 3500
+
+    spotify.api = (200, {}, PLAYING)
+    config = json.loads(spotify.secrets.read_text())
+    config["ledmatrix-music"]["spotify_client_id"] = "another-app"
+    spotify.secrets.write_text(json.dumps(config))
+    os.utime(spotify.secrets, ns=(1, 1))
+    assert c.get_current_track()["item"]["name"] == "Song"
+    assert c.limited_for() is None
+
+
+def test_a_stalled_renewal_gives_up(spotify, monkeypatch):
+    c = spotify.client()
+    assert c.sp.auth_manager.requests_timeout == 10
+    c.sp.auth_manager.requests_timeout = 0.2
+    spotify.save(expires_in=-10)
+    spotify.on_token = lambda: time.sleep(1)
+    started = time.monotonic()
+    assert c.get_current_track() is None
+    assert time.monotonic() - started < 0.9
+    assert c._failures == 1 and not c.login_required
 
 
 def test_a_token_refused_early_is_renewed(spotify):
