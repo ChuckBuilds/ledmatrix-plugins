@@ -170,6 +170,15 @@ def test_a_refused_token_is_not_reported_as_unreachable():
     assert "refused this display's saved token" in message and args == [MOVED]
 
 
+def test_an_https_address_never_falls_back_to_plain_http():
+    c = _client(up=[MOVED])
+    c.base_url = "https://ytm.example"
+    with _found() as discover:
+        assert not c.connect_client(timeout=1)
+    discover.assert_not_called()
+    assert c.sio.tried == ["https://ytm.example"]
+
+
 # ---- authentication
 
 @pytest.fixture
@@ -236,6 +245,25 @@ def test_authorization_turned_off_outranks_an_unreachable_address(auth, capsys):
         code, out = _run(capsys)
     assert code == 1
     assert "turn on companion authorization" in out["message"]
+
+
+def test_another_address_of_the_same_computer_is_not_blocked(auth, capsys):
+    auth.replies[(MOVED, "requestcode")] = (200, {"code": "1234"})
+    auth.replies[(MOVED, "request")] = (200, {"token": PLACEHOLDER})
+    with _found(addresses=["10.0.0.9", "10.0.0.5"]), \
+            mock.patch.object(authenticate_ytm, "load_ytm_companion_url", lambda: CONFIGURED):
+        assert _run(capsys)[0] == 0
+    saved = json.loads(auth.file.read_text())
+    assert saved["YTM_COMPANION_NAME"] == "desk" and "YTM_NOT_ISSUER_URL" not in saved
+
+
+def test_an_https_setup_is_not_authenticated_over_plain_http(auth, capsys):
+    auth.replies[(MOVED, "requestcode")] = (200, {"code": "1234"})
+    auth.replies[(MOVED, "request")] = (200, {"token": PLACEHOLDER})
+    with _found(), mock.patch.object(authenticate_ytm, "load_ytm_companion_url",
+                                     lambda: "https://ytm.example"):
+        code, out = _run(capsys)
+    assert code == 1 and "https://ytm.example" in out["message"]
 
 
 def test_a_name_from_a_previous_computer_is_dropped(auth):

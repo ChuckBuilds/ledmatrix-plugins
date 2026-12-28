@@ -240,7 +240,10 @@ def authenticate():
     # turned authorization on will give one, so that also picks the right
     # computer when there are several.
     urls = [configured_url]
-    urls += [c.url for c in companions if c.url and c.url not in urls]
+    # Not from an https:// address, though: discovered ones are plain HTTP, and
+    # the user chose otherwise.
+    if not configured_url.startswith("https://"):
+        urls += [c.url for c in companions if c.url and c.url not in urls]
     errors = []
     for url in urls:
         try:
@@ -256,7 +259,9 @@ def authenticate():
 
     token = _request_auth_token(url, code, app_id)
     name = _companion_name(url, companions)
-    if not save_ytm_token(token, name, configured_url if url != configured_url else None):
+    # The configured address may be another one of the same computer.
+    same = url == configured_url or (name and name == _companion_name(configured_url, companions))
+    if not save_ytm_token(token, name, None if same else configured_url):
         raise AuthError(f"Approved, but the token could not be saved to {YTM_AUTH_CONFIG_PATH}. "
                         "Check the permissions of that file and its folder.")
     if name:
