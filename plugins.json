@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28",
+  "last_updated": "2026-12-30",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -665,12 +665,11 @@
       "plugin_path": "plugins/news",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.7.1",
-      "ledmatrix_min_version": "3.4.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.7.2",
+      "ledmatrix_min_version": "3.4.0"
     },
     {
       "id": "on-air",

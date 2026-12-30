@@ -7,7 +7,7 @@
     "enabled": {
       "type": "boolean",
       "default": false,
-      "description": "Enable or disable the news ticker plugin"
+      "description": "Enable or disable the news ticker plugin. It also needs at least one feed, under Feeds: without one it is skipped"
     },
     "global": {
       "type": "object",
@@ -259,7 +259,7 @@
           "minItems": 0,
           "maxItems": 9,
           "default": [],
-          "description": "List of enabled predefined RSS feeds. Maximum 9 feeds (all available predefined feeds). All feeds are available to select but disabled by default. Use the checkboxes below to enable the corresponding RSS feeds."
+          "description": "Choose at least one, or add a custom feed: without any, the news ticker is skipped. Maximum 9 feeds (all available predefined feeds). All feeds are available to select but disabled by default. Use the checkboxes below to enable the corresponding RSS feeds."
         },
         "custom_feeds": {
           "type": "array",

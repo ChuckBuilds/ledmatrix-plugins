@@ -244,6 +244,7 @@ class NewsTickerPlugin(BasePlugin):
         self.logger.info("News ticker plugin initialized")
         self.logger.info(f"Enabled predefined feeds: {enabled_feeds}")
         self.logger.info(f"Custom feeds: {custom_feed_names}")
+        self._log_if_no_feeds()
         self.logger.info(f"Display dimensions: {self.display_width}x{self.display_height}")
         self.logger.info("Scroll speed: %.1f px/s", self._effective_pixels_per_second())
         self.logger.info(
@@ -804,6 +805,7 @@ class NewsTickerPlugin(BasePlugin):
             else:
                 custom_feed_names = list(new_custom_feeds.keys()) if isinstance(new_custom_feeds, dict) else []
             self.logger.info(f"Feeds configuration updated. Custom feeds: {custom_feed_names}, Enabled feeds: {list(new_enabled_feeds)}")
+            self._log_if_no_feeds()
             # Clear headlines cache to force refresh
             self.current_headlines = []
             self._headline_image_cache = {}
@@ -1213,9 +1215,27 @@ class NewsTickerPlugin(BasePlugin):
 
         return headline
 
-    def display(self, display_mode: str = None, force_clear: bool = False) -> None:
+    def _has_feeds(self) -> bool:
+        """Is at least one feed, predefined or custom, switched on?"""
+        if self.feeds_config.get('enabled_feeds'):
+            return True
+        custom_feeds = self.feeds_config.get('custom_feeds') or []
+        if isinstance(custom_feeds, dict):  # Old format: name -> url
+            return True
+        return any(isinstance(feed, dict) and feed.get('enabled', True)
+                   for feed in custom_feeds)
+
+    def _log_if_no_feeds(self) -> None:
+        if not self._has_feeds():
+            self.logger.warning(
+                "No news feeds are switched on, so the news ticker is skipped. "
+                "Choose at least one feed in the plugin's settings.")
+
+    def display(self, display_mode: str = None, force_clear: bool = False) -> Optional[bool]:
         """
         Display scrolling news headlines.
+
+        Returns False, which skips this turn, while no feed is switched on.
 
         Args:
             display_mode: Should be 'news_ticker'
@@ -1226,6 +1246,11 @@ class NewsTickerPlugin(BasePlugin):
             return
 
         if not self.current_headlines:
+            if not self._has_feeds():
+                # The panel would otherwise show a message, cut off on small
+                # panels, for as long as a full pass of headlines may take.
+                self.display_manager.set_scrolling_state(False)  # a feed may just have gone
+                return False
             self._display_no_headlines()
             return
 
