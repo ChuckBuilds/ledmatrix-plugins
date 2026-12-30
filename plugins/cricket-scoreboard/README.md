@@ -182,8 +182,7 @@ smoke test driven by the mocked responses in [`test/harness.json`](test/harness.
 ## Vegas ticker: seeing live games more often
 
 With Vegas scrolling on, live games stay in the ticker. How often they come round
-is set in the **core** config, not in this plugin's settings. To have a live
-game take over the display full screen instead, set `live_in_ticker` to `false`:
+is set in the **core** config, not in this plugin's settings:
 
 ```json
 {
@@ -196,6 +195,9 @@ game take over the display full screen instead, set `live_in_ticker` to `false`:
   }
 }
 ```
+
+To have a live game take over the display full screen instead, set
+`live_in_ticker` to `false`.
 
 The ticker is otherwise a strict round robin — every plugin appears once per
 cycle — so with a dozen plugins enabled a score comes round once a lap. These

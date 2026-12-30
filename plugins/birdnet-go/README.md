@@ -265,7 +265,7 @@ under `birdnet-go`. The full schema is [`config_schema.json`](config_schema.json
 
 ## Troubleshooting
 
-- **Nothing appears** — first set `base_url`, or an MQTT host: with neither the plugin does not start. Then check `curl "<base_url>/api/v2/health"` from the LED matrix host, and that `min_confidence` isn't set too high. Detections below it are logged at debug as "Dropping low-confidence detection".
+- **Nothing appears** — first set `base_url`, or turn on `mqtt.enabled` and set `mqtt.host`: with neither the plugin does not start. Then check `curl "<base_url>/api/v2/health"` from the LED matrix host, and that `min_confidence` isn't set too high. Detections below it are logged at debug as "Dropping low-confidence detection".
 - **"No bird stats"** — the daily analytics call failed or returned nothing. Check `curl "<base_url>/api/v2/analytics/species/daily"`; an empty array is normal before the first detection of the day.
 - **Name but no photo** — `curl "<base_url>/api/v2/media/species-image?name=Cardinalis%20cardinalis"` should return an image.
 - **Time-ago looks wrong** — the plugin uses the detection's own timestamp when BirdNET-Go supplies a full ISO-8601 one, and falls back to arrival time otherwise.

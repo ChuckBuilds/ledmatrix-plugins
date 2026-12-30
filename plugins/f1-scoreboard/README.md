@@ -252,7 +252,7 @@ Set `favorite_team` to one of these constructor IDs:
 ### What the modes look like
 
 The two standings modes are pictured here. The others show the latest results
-ESPN has, or the next sessions, also between race weekends.
+available, or the next sessions, also between race weekends.
 
 ![Driver and constructor standings](../../docs/assets/f1-scoreboard/standings-modes.png)
 
