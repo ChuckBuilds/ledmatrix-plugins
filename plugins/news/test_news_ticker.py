@@ -402,6 +402,16 @@ def test_the_turn_is_skipped_only_without_feeds(feeds, shown):
     assert (plugin.display_manager.image.getbbox() is not None) == shown
 
 
+def test_switching_off_the_last_custom_feed_stops_its_headlines():
+    feed = {"name": "TEST", "url": "https://example.com/rss", "enabled": True}
+    plugin = make_plugin({"feeds": {"enabled_feeds": [], "custom_feeds": [feed], "show_logos": False}})
+    plugin.current_headlines = headlines(3)
+    assert plugin.display(force_clear=True) is not False
+    plugin.on_config_change({"enabled": True, "feeds": {
+        "enabled_feeds": [], "custom_feeds": [{**feed, "enabled": False}], "show_logos": False}})
+    assert plugin.display() is False
+
+
 def test_it_is_shown_once_a_feed_is_switched_on():
     plugin = make_plugin({"feeds": {"enabled_feeds": [], "custom_feeds": []}})
     assert plugin.display() is False

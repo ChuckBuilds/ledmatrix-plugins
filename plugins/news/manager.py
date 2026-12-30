@@ -792,7 +792,8 @@ class NewsTickerPlugin(BasePlugin):
             if isinstance(feeds, dict):
                 return sorted(feeds.items())
             elif isinstance(feeds, list):
-                return sorted([(f.get('name'), f.get('url')) for f in feeds if isinstance(f, dict)])
+                return sorted([(f.get('name'), f.get('url'), bool(f.get('enabled', True)))
+                               for f in feeds if isinstance(f, dict)])
             return []
         
         feeds_changed = (normalize_custom_feeds(old_custom_feeds) != normalize_custom_feeds(new_custom_feeds) or
