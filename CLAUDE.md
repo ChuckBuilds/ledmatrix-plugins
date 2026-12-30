@@ -68,7 +68,7 @@ These are not general Python advice — they exist because of how *this* stack w
 7. **Shared sports modules are copied, not shared.** Scoreboards ship divergent
    copies of `sports.py` / `scroll_display.py` / etc. A fix in one lineage must
    be ported to siblings in the **same PR**. What core already ships is not
-   copied: all nine scoreboards (floor 3.8.0) import
+   copied: all nine scoreboards (floor 3.9.0) import
    `src.common.espn_dates` and `src.common.sports_font_path`, and inherit
    `src.common.sports_helpers`' `SportsHelpersMixin`,
    `src.common.sports_shared`'s mixins, `src.common.sports_fetch`'s
@@ -155,8 +155,9 @@ Cold-start facts that are easy to rediscover the hard way:
   git clone https://github.com/ChuckBuilds/LEDMatrix.git
   git clone https://github.com/ChuckBuilds/ledmatrix-plugins.git
   cd LEDMatrix
-  ln -s ../ledmatrix-plugins/plugins/<plugin-id> plugin-repos/<plugin-id>
-  # or: scripts/dev/dev_plugin_setup.sh
+  ln -s "$(realpath ../ledmatrix-plugins/plugins/<plugin-id>)" plugin-repos/<plugin-id>
+  # or: scripts/dev/dev_plugin_setup.sh, which links into plugins/ (then set
+  # plugin_system.plugins_directory to "plugins")
   python3 scripts/dev_server.py          # http://localhost:5001
   EMULATOR=true python3 run.py
   ```
@@ -204,9 +205,12 @@ visual drift fails CI instead of showing up on a Pi.
 
 Harness knowledge dies when it only lives in a chat transcript or a one-off fix.
 
+For the maintainers' own sessions. In a contribution, propose such a change in the
+pull request instead of editing this file.
+
 **Capture → promote → decay**
 
-1. **Capture** — When Jean corrects the same fact twice, or a cold-start
+1. **Capture** — When the maintainer corrects the same fact twice, or a cold-start
    rediscovery costs real time (setup path, sports lineage, harness sizes,
    secret location), write it into **this file** under the right section in the
    same session. Do not leave it only in chat.
@@ -237,7 +241,7 @@ topic 08 first.
 - `layout_mode` (not `layout_engine`) for adaptive opt-in; default `classic`.
 - When both a fix and an exploratory rewrite are possible, ship the smallest
   fix that restores harness green + correct store versioning.
-- Commit only when Jean asks; don’t push unless asked.
+- Commit only when the user asks; don’t push unless asked.
 - Don’t edit `plugins.json` by hand to “help.”
 
 ---

@@ -19,10 +19,14 @@ panel size.
 ```python
 w = self.display_manager.width          # logical width
 h = self.display_manager.height         # logical height
-# or the raw matrix, which some plugins read per-frame:
-w = self.display_manager.matrix.width
-h = self.display_manager.matrix.height
 ```
+
+Not `display_manager.matrix.width`: `matrix` is `None` when the panel could not be
+started.
+
+**For a new plugin** use `self.layout`, `self.draw_fit()` and `self.draw_image()`, as
+the [starter template](../../.claude/skills/ledmatrix-plugin/template/manager.py)
+does. The patterns below are the ones in existing plugins.
 
 ## Pattern A — size-tier branching (no core support needed)
 

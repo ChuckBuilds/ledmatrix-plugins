@@ -1,0 +1,20 @@
+# LEDMatrix plugins
+
+> Official plugins for LEDMatrix, open-source software that shows sports, weather, clocks and more on RGB LED matrix panels, driven by a Raspberry Pi. A plugin is a folder with a Python class, a manifest and a settings schema.
+
+## Making a plugin
+
+- [Plugin guide for AI assistants](https://raw.githubusercontent.com/ChuckBuilds/ledmatrix-plugins/main/docs/LLM_PLUGIN_GUIDE.md): everything in one file, with two complete examples
+- [Step-by-step skill](https://raw.githubusercontent.com/ChuckBuilds/ledmatrix-plugins/main/.claude/skills/ledmatrix-plugin/SKILL.md): for assistants that can run commands
+- [Recipes](https://raw.githubusercontent.com/ChuckBuilds/ledmatrix-plugins/main/.claude/skills/ledmatrix-plugin/references/recipes.md): scrolling, several screens, images, API keys, dates
+- [Plugin API reference](https://raw.githubusercontent.com/ChuckBuilds/LEDMatrix/main/docs/PLUGIN_API_REFERENCE.md): every method a plugin can use
+- [Manifest schema](https://raw.githubusercontent.com/ChuckBuilds/LEDMatrix/main/schema/manifest_schema.json): fields of manifest.json
+- [Settings form widgets](https://raw.githubusercontent.com/ChuckBuilds/LEDMatrix/main/web_interface/static/v3/js/widgets/README.md): x-widget names and options
+- [Adaptive layout](https://raw.githubusercontent.com/ChuckBuilds/LEDMatrix/main/docs/ADAPTIVE_LAYOUT.md): regions, fitted text and images
+- [Submitting a plugin](https://raw.githubusercontent.com/ChuckBuilds/ledmatrix-plugins/main/SUBMISSION.md): requirements for the store
+
+## Optional
+
+- [Text styling settings](https://raw.githubusercontent.com/ChuckBuilds/LEDMatrix/main/docs/PLUGIN_ELEMENT_STYLING.md): fonts, colors and positions people can change
+- [Plugin development guide](https://raw.githubusercontent.com/ChuckBuilds/ledmatrix-plugins/main/docs/plugin-development/README.md): conventions of this repository
+- [Working on this repository](https://raw.githubusercontent.com/ChuckBuilds/ledmatrix-plugins/main/CLAUDE.md): rules for changing an official plugin

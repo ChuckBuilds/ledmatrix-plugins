@@ -13,7 +13,7 @@ Before submitting, ensure your plugin:
 - ✅ Follows the [plugin development guide](docs/plugin-development/)
 - ✅ Has comprehensive README documentation
 - ✅ Includes example configuration
-- ✅ Has been tested on Raspberry Pi hardware
+- ✅ Has been tested on a real panel, or in the emulator (say which in the pull request)
 - ✅ Follows coding standards (PEP 8)
 - ✅ Has proper error handling
 - ✅ Uses logging appropriately

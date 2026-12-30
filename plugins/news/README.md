@@ -57,7 +57,8 @@ restart the display service.
 
 > **A fresh install shows nothing.** `enabled` defaults to `false`, and
 > `feeds.enabled_feeds` defaults to an **empty list** — so even switched on,
-> there is nothing to fetch until you pick at least one feed.
+> there is nothing to fetch until you pick at least one feed. Until then its turn
+> is skipped, and the log says why.
 
 ---
 
@@ -323,7 +324,7 @@ If you are choosing a panel with a news ticker in mind, buy width.
 
 **Nothing appears at all.**
 `enabled` defaults to `false`, and `feeds.enabled_feeds` defaults to an empty
-list. Both need setting.
+list. Both need setting. Without a feed the ticker's turn is skipped.
 
 **The panel is blank for a moment when the ticker's turn starts.**
 Expected — the strip begins off the right edge and travels in.
