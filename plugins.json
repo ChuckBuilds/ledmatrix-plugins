@@ -669,7 +669,8 @@
       "verified": true,
       "screenshot": "",
       "latest_version": "1.7.2",
-      "ledmatrix_min_version": "3.4.0"
+      "ledmatrix_min_version": "3.4.0",
+      "commit": "f90168ac5eb1cb88ce613f6e1e60095a90ee3ab9"
     },
     {
       "id": "on-air",
