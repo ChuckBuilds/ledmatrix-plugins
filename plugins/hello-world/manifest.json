@@ -1,7 +1,7 @@
 {
   "id": "hello-world",
   "name": "Hello World",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "author": "ChuckBuilds",
   "description": "A simple test plugin that displays a customizable message",
   "entry_point": "manager.py",
@@ -16,6 +16,12 @@
     "hello-world"
   ],
   "versions": [
+    {
+      "version": "1.1.5",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "README: removes the link to the original plugin system design, which no longer describes how LEDMatrix works."
+    },
     {
       "version": "1.1.4",
       "released": "2026-10-02",
