@@ -424,7 +424,8 @@
       "screenshot": "",
       "latest_version": "1.56.1",
       "icon": "fas fa-hockey-puck",
-      "ledmatrix_min_version": "3.9.0"
+      "ledmatrix_min_version": "3.9.0",
+      "commit": "3657ef21100e5c74f90ce2a32e56013006aa8b94"
     },
     {
       "id": "lacrosse-scoreboard",
