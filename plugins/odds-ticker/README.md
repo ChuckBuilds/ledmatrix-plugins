@@ -27,7 +27,7 @@ A plugin for LEDMatrix that displays scrolling odds and betting lines for upcomi
 
 - **Multi-Sport Support**: NFL, NBA, MLB, NHL, MiLB, NCAA Football, NCAA Men's Basketball, NCAA Baseball
 - **Scrolling Ticker Display**: Continuous scrolling of odds information
-- **Betting Lines**: Point spreads, money lines, and over/under totals
+- **Betting Lines**: Point spreads and over/under totals
 - **Favorite Teams**: Prioritize odds for your favorite teams
 - **Broadcast Information**: Show channel logos and game times
 - **Configurable Display**: Adjustable scroll speed, duration, and filtering options
@@ -139,7 +139,6 @@ The odds ticker displays information in a scrolling format showing:
 
 - **Team Names**: Home and away team abbreviations
 - **Point Spread**: Betting line (e.g., "TB -3")
-- **Money Line**: Win odds (e.g., "TB -150")
 - **Over/Under**: Total points line (e.g., "O/U 45.5")
 - **Game Time**: When the game starts
 - **Broadcast**: Channel logo and network
@@ -169,10 +168,10 @@ Common abbreviations: LAL, BOS, GS, MIL, PHI, DEN, MIA, BKN, ATL, CHA, NY, IND, 
 Common abbreviations: NYY, BOS, LAD, HOU, ATL, PHI, TOR, TB, MIL, CHC, CIN, PIT, STL, MIN, CLE, CHW, DET, KC, LAA, ATH, SEA, TEX, ARI, COL, SD, SF, BAL, MIA, NYM, WSH
 
 ### NCAA Football Teams
-Common abbreviations: UGA, AUB, BAMA, CLEM, OSU, MICH, FSU, LSU, OU, TEX, etc.
+Common abbreviations: UGA, AUB, ALA, CLEM, OSU, MICH, FSU, LSU, OU, TEX, etc.
 
 ### NCAA Basketball Teams
-Common abbreviations: DUKE, UNC, KANSAS, KENTUCKY, UCLA, ARIZONA, GONZAGA, BAYLOR, VILLANOVA, MICHIGAN, etc.
+Common abbreviations: DUKE, UNC, KU, UK, UCLA, ARIZ, GONZ, BAY, VILL, MICH, etc.
 
 ## Data Fetching
 
@@ -218,8 +217,8 @@ service.
 
 - **Channel Logos**: Automatically displays broadcast network logos
 - **Game Filtering**: Filter by favorite teams or specific criteria
-- **Odds Types**: Supports spread, moneyline, and totals
-- **Time Display**: Shows game start times and countdown
+- **Odds Types**: Spread and totals
+- **Time Display**: Day, date and start time of each game
 - **Continuous Loop**: Optionally loop the ticker continuously
 
 ## Performance Notes

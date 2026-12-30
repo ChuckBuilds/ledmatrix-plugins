@@ -39,22 +39,20 @@ Daily Forecast:
 ## Features
 
 - **Current conditions**: temperature, conditions icon, humidity, wind,
-  feels-like, dew point, visibility, pressure (extra metrics need height ≥48px)
-- **Hourly forecast**: next 24 hours
-- **Daily forecast**: 3–7 day high/low
+  feels-like, dew point, visibility, pressure (the extra ones need a wide enough panel)
+- **Hourly forecast**: the next hours, up to 4
+- **Daily forecast**: high/low for the next 3 days
 - **Almanac**: sunrise/sunset, moon phase, day length
 - **Precipitation radar**: animated RainViewer imagery over a real
   OpenStreetMap basemap (worldwide), with optional ~30 min of forecast
   (nowcast) frames and a retro WeatherStar vector-map style
-- **Weather alerts**: when active (US only), takes priority in the rotation
 
 ## Requirements
 
 - Internet connection
 - No API key required — weather data comes from [Open-Meteo](https://open-meteo.com/),
   a free and open-source weather API
-- Display size: 64x32 minimum; 64x48 or larger to see the extra current-
-  conditions metrics
+- Display size: 64x32 minimum; wider panels show more current conditions
 
 ## Configuration
 
@@ -67,8 +65,8 @@ generated from it. The keys you'll touch most often:
 | Key | Default | Notes |
 |---|---|---|
 | `enabled` | `false` | Master switch |
-| `location_latitude` / `location_longitude` | `null` | Set both to skip geocoding and pin an exact position. Left null, the city/state/country above are geocoded once and cached. Advanced |
-| `location_city` | `"Dallas"` | City name |
+| `location_latitude` / `location_longitude` | `null` | Set both to skip geocoding and pin an exact position. Left null, the city, state and country below are geocoded once and cached. Advanced |
+| `location_city` | `"Dallas"` | City name. Until you set it, the location from LEDMatrix's General tab is used |
 | `location_state` | `"Texas"` | State/province, for your reference; the lookup matches city and country only. For a city name shared by two places, set latitude and longitude |
 | `location_country` | `"US"` | ISO 3166-1 alpha-2 code |
 | `units` | `"imperial"` | `"imperial"` (°F) or `"metric"` (°C) |
@@ -103,9 +101,9 @@ controller rotates through them in order:
 
 | Mode | Description |
 |---|---|
-| `weather` | Current conditions: temperature, icon, humidity, wind, plus optional feels-like / dew point / visibility / pressure on taller displays |
-| `hourly_forecast` | Next ~24 hours |
-| `daily_forecast` | 3–7 day high/low forecast |
+| `weather` | Current conditions: temperature, icon, humidity, wind, plus optional feels-like / dew point / visibility / pressure on wider displays |
+| `hourly_forecast` | The next hours, up to 4 |
+| `daily_forecast` | High/low for the next 3 days |
 | `almanac` | Sunrise, sunset, moon phase, day length |
 | `radar` | Animated precipitation radar (RainViewer) over an OSM or vector basemap, with optional nowcast frames |
 

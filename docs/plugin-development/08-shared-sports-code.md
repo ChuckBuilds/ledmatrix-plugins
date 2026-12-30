@@ -45,8 +45,8 @@ to share a patch, while cross-lineage copies usually are not.
    `_build_rotation_schedule` (hockey). Favorite/live-duration helpers live on
    `SportsLive`.
 
-The common ancestor is the **core repo's** `src/base_classes/sports.py` (same
-four classes, plus a core-only skin system the plugin copies lack). Only 28 of
+The common ancestor was the core repo's `src/base_classes/sports.py`, which has
+since been removed. Only 28 of
 the 66 methods appearing across the nine copies are present in all of them.
 
 ## Convergence direction

@@ -29,7 +29,7 @@ fixtures.*
 
 ## Minimal setup
 
-In the web UI, open **Plugins → Upcoming Episodes & Movies**, enable it, and
+In the web UI, open **Plugin Manager**, enable **Upcoming Episodes & Movies**, open its own tab, and
 fill in **one** server:
 
 | Server | URL example | Where to find the API key |

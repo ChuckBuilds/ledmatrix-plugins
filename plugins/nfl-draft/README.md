@@ -13,7 +13,7 @@ Displays projected and live NFL draft picks from ESPN on your LED matrix display
 
 ## Features
 
-- **Projected Draft Picks**: Shows Tankathon mock draft picks during the off-season (Round 1)
+- **Projected Draft Picks**: Shows Tankathon mock draft picks from February until the draft (Round 1), then the results for `post_draft_days` (7) days. The plugin is hidden the rest of the year, unless `simulate_live` is on
 - **Live Draft Tracking**: Automatically switches to live mode when ESPN detects the draft is active — no config change needed
 - **Auto-Poll on Draft Day**: Polling ramps up to every 10 minutes automatically on April 20–27, then drops back to daily off-season
 - **Team Logos**: Displays NFL team logos from core LEDMatrix assets

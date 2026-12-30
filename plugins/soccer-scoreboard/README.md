@@ -587,7 +587,7 @@ Seven text elements, each with `font`, `font_size`, and `text_color`, under
 | `rank_text` | `PressStart2P-Regular.ttf` | `10` | Table positions |
 | `odds_text` | `4x6-font.ttf` | `6` | Betting odds (defaults to green, `[0, 255, 0]`) |
 
-Colours are `[r, g, b]` or `"#RRGGBB"`. Every default is white except
+Colours are `[r, g, b]`. Every default is white except
 `odds_text`. Odds sizes snap to the face's pixel grid to stay crisp:
 `4x6-font.ttf` to 7, 14, 21; press_start to 8, 16. Every
 `customization.<element>` object sets `additionalProperties: false`.
@@ -596,7 +596,7 @@ Colours are `[r, g, b]` or `"#RRGGBB"`. Every default is white except
 {
   "customization": {
     "score_text": { "text_color": [255, 200, 0] },
-    "status_text": { "text_color": "#00A0FF" }
+    "status_text": { "text_color": [0, 160, 255] }
   }
 }
 ```
@@ -654,9 +654,9 @@ why the keys do not appear in this plugin's source.
 
 ## Vegas ticker: seeing live games more often
 
-By default a live match **takes over** the display. To keep the marquee
-scrolling and still see scores, set this in the **core** config — not in this
-plugin's settings:
+With Vegas scrolling on, live matches stay in the ticker. How often they come round
+is set in the **core** config, not in this plugin's settings. To have a live
+match take over the display full screen instead, set `live_in_ticker` to `false`:
 
 ```json
 {
@@ -690,7 +690,7 @@ click **Install**. Then open the plugin's tab to pick your leagues and clubs.
 
 Match data comes from ESPN's public API. Crests download on first sight and
 cache under `assets/sports/soccer_logos/`. The plugin requires the main
-LEDMatrix installation and inherits from its soccer base classes.
+LEDMatrix installation.
 
 The documentation images come from `docs/assets/soccer-scoreboard/shots.json`
 and re-render with `python scripts/render_docs_assets.py --plugin
@@ -699,8 +699,8 @@ soccer-scoreboard --check`.
 ## Troubleshooting
 
 **Nothing appears.** Check that `enabled` is on and at least one league's own
-`enabled` is on. With `filtering.show_favorite_teams_only` at its default of
-`true` and no `favorite_teams` set, there is nothing to select from.
+`enabled` is on. Between seasons, or when your clubs have no match within the
+days the plugin looks ahead and back, there is nothing to show.
 
 **Records, rankings or odds will not turn on.** A per-league
 `leagues.<slug>.display_options` value changed from its default wins over the

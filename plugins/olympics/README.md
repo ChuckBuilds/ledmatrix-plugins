@@ -44,7 +44,7 @@ Screenshot Preview:
 
 1. Open the LEDMatrix web interface (`http://your-pi-ip:5000`)
 2. Open the **Plugin Manager** tab
-3. Find **Olympics Countdown** in the **Plugin Store** section and click
+3. Find **Olympics** in the **Plugin Store** section and click
    **Install**
 
 ### Manual Installation

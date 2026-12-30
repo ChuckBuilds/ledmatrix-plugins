@@ -1,7 +1,7 @@
 {
   "id": "masters-tournament",
   "name": "Masters Tournament",
-  "version": "3.2.6",
+  "version": "3.2.7",
   "description": "Broadcast-quality Masters Tournament display with real ESPN player headshots, accurate Augusta National hole layouts, fun facts, past champions, live leaderboards, and pixel-perfect LED matrix rendering",
   "category": "sports",
   "author": "ChuckBuilds",
@@ -44,6 +44,12 @@
     "height": 64
   },
   "versions": [
+    {
+      "version": "3.2.7",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "3.4.0",
+      "notes": "README corrected; no change to the plugin itself."
+    },
     {
       "version": "3.2.6",
       "released": "2026-12-04",
@@ -239,7 +245,7 @@
       "ledmatrix_min_version": "2.0.0"
     }
   ],
-  "last_updated": "2026-10-02",
+  "last_updated": "2026-12-30",
   "compatible_versions": [
     ">=3.4.0"
   ]

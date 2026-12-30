@@ -1,42 +1,49 @@
-# AGENTS.md — Cursor entry for ledmatrix-plugins
+# LEDMatrix plugins: instructions for coding assistants
 
-Read **`CLAUDE.md`** first for the full harness (goal, non-negotiables, local
-setup, “working” definition, session-memory rules). Keep this file short.
+This repository holds the official plugins for
+[LEDMatrix](https://github.com/ChuckBuilds/LEDMatrix) and the registry the in-app
+Plugin Store reads. The display software itself is in that other repository.
 
-## Goal
+## Making a new plugin
 
-Maintain official LEDMatrix plugins + the Plugin Store registry. Core display
-runtime is **not** in this repo (`ChuckBuilds/LEDMatrix`). Success = plugins
-that version correctly for the store, load without module collisions, and pass
-the render safety harness.
+Read [`.claude/skills/ledmatrix-plugin/SKILL.md`](./.claude/skills/ledmatrix-plugin/SKILL.md)
+and follow it. It is plain Markdown and works for any assistant: what to ask, a
+tested template, the rules, and how to check the result. In short:
 
-## Always do
+```bash
+python .claude/skills/ledmatrix-plugin/scripts/new_plugin.py surf-report \
+  --name "Surf Report" --author "Name" --description "Wave height" --dest PARENT
+python .claude/skills/ledmatrix-plugin/scripts/check.py PARENT/surf-report --core CORE
+```
 
-- Bump `plugins/<id>/manifest.json` `version` + top `versions[]` entry on any
-  non-`test/` change under that plugin.
-- Never hand-edit `plugins.json` (use pre-commit / `update_registry.py`).
-- Fetch in `update()`, draw in `display()`; cache with plugin-id-namespaced keys.
-- Unique names for deferred/subpackage modules; run
+`CORE` is a checkout of LEDMatrix; use the Python that has its requirements. Open the
+picture the check prints. If you can't run commands,
+[`docs/LLM_PLUGIN_GUIDE.md`](./docs/LLM_PLUGIN_GUIDE.md) has everything in one file.
+
+## Changing a plugin in this repository
+
+Read [`CLAUDE.md`](./CLAUDE.md) first; it is the one full set of rules. The ones
+that break things for users when forgotten:
+
+- Raise `version` in `plugins/<id>/manifest.json` and add a matching entry at the top
+  of `versions` for any change except tests. Then run `python update_registry.py`.
+  Don't edit `plugins.json` by hand, except to add a new plugin.
+- Fetch in `update()`, draw in `display()`.
+- Give extra Python files names no other plugin uses, and run
   `python scripts/check_module_collisions.py`.
-- Guard optional core imports with `ImportError` fallbacks.
-- Before sports “shared” file edits →
-  `docs/plugin-development/08-shared-sports-code.md` (port across lineage).
+- Scoreboards share copied code. Read
+  [`08-shared-sports-code.md`](./docs/plugin-development/08-shared-sports-code.md)
+  before changing it.
+- Never commit a key or password.
 
-## Before calling a change done
+It is done when the core's `scripts/check_plugin.py` passes at every size, you have
+looked at the pictures, and the collision check passes. Say what you did not test.
 
-Harness green (core `check_plugin.py`), collision check OK, version bumped,
-no secrets committed. “Looked fine on one emulator size” is not enough.
-
-## Memory
-
-Promote repeated corrections and cold-start gotchas into `CLAUDE.md` in-session.
-Decay stale/duplicated rules. Don’t leave load-bearing facts only in chat.
-
-## Pointers
+## Where things are
 
 | Need | Where |
-|------|--------|
-| Dense harness | [CLAUDE.md](./CLAUDE.md) |
-| Human guide | [docs/plugin-development/](./docs/plugin-development/) |
-| Contribute / symlink setup | [CONTRIBUTING.md](./CONTRIBUTING.md) |
-| Submit / verify plugin | [SUBMISSION.md](./SUBMISSION.md), [VERIFICATION.md](./VERIFICATION.md) |
+|---|---|
+| Plugin development guide | [docs/plugin-development/](./docs/plugin-development/) |
+| Contributing and local setup | [CONTRIBUTING.md](./CONTRIBUTING.md) |
+| Submitting a plugin | [SUBMISSION.md](./SUBMISSION.md) |
+| Every method a plugin can use | [PLUGIN_API_REFERENCE.md](https://github.com/ChuckBuilds/LEDMatrix/blob/main/docs/PLUGIN_API_REFERENCE.md) |

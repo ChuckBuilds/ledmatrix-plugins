@@ -220,7 +220,7 @@ LEDMatrix is open to community plugin contributions! The following plugins were 
 ### Third-party plugins in the registry
 
 The plugin store also aggregates plugins hosted in their own repositories. These
-carry a **Custom** badge in the web UI and are installed the same way. They live
+are installed the same way, but have no **Verified** badge in the web UI. They live
 outside this monorepo, so review their source before installing.
 
 | Plugin | Author | Repository |
@@ -299,7 +299,7 @@ LEDMatrix supports installing plugins from any GitHub repository, not just this 
 
 ### Important Notes
 
-- 3rd party plugins show a **Custom** badge in the web UI
+- Plugins from a repository you added yourself show a **Custom** badge; official ones show **Verified**
 - Review plugin code before installing from untrusted sources
 - Manual updates required unless the repository is saved
 
@@ -349,10 +349,22 @@ python update_registry.py --dry-run # Preview changes
 
 ## 3rd Party Plugin Development
 
-### Start with Claude Code
+### Let an AI assistant write it
 
-Describe the plugin you want and let [Claude Code](https://claude.com/claude-code)
-build it from our tested starter template. Install the skill once:
+You don't need to know Python. Pick the row that fits you:
+
+| You use | Do this |
+|---|---|
+| A chat (ChatGPT, Claude, Gemini, …) | Paste in [`docs/LLM_PLUGIN_GUIDE.md`](./docs/LLM_PLUGIN_GUIDE.md), then say what you want: "Make a plugin that shows how many days are left until my holiday, on a 128x32 panel." |
+| Claude Code | Install the skill below, then ask |
+| Codex, Cursor, Gemini CLI or another coding assistant | Open it in a clone of this repository: "Read AGENTS.md, then make a LEDMatrix plugin that shows …. My panel is 128x32. Run the check and show me the picture." |
+
+When something is wrong, tell the assistant what the panel shows and what you
+expected, and paste the lines from the **Logs** tab that name the plugin. Leave out
+keys and passwords. A plugin has full access to the device it runs on, so only
+install code you trust.
+
+**Claude Code.** Install the skill once:
 
 ```text
 /plugin install ledmatrix-plugin-dev --marketplace ChuckBuilds/ledmatrix-plugins
@@ -397,7 +409,7 @@ See the [manifest schema](https://github.com/ChuckBuilds/LEDMatrix/blob/main/sch
    anatomy, the core API, advanced features (live priority, dynamic duration,
    high-FPS scrolling, Vegas mode), styling/skins, adaptive layout, and the
    testing/CI workflow
-2. Start with the [Hello World plugin](./plugins/hello-world/) as a template
+2. Create your plugin from the [starter template](./CONTRIBUTING.md#adding-a-new-plugin)
 3. Test without hardware: run the LEDMatrix dev preview server
    (`python3 scripts/dev_server.py` from the LEDMatrix repo, then open
    `http://localhost:5001`) — see
@@ -409,7 +421,8 @@ See the [manifest schema](https://github.com/ChuckBuilds/LEDMatrix/blob/main/sch
 
 To add your plugin to the official registry:
 
-1. Open an issue on this repository or reach out on [Discord](https://discord.gg/RdrC37rEag)
+1. Open a pull request, or an issue if the plugin stays in its own repository (see
+   [SUBMISSION.md](./SUBMISSION.md)). Questions: [Discord](https://discord.gg/RdrC37rEag)
 2. Include: repository URL, description, screenshots/video
 3. After review, your plugin will be added to the registry
 

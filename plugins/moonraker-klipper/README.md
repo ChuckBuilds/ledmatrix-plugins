@@ -11,7 +11,7 @@ A native [ChuckBuilds LEDMatrix](https://github.com/ChuckBuilds/LEDMatrix) Pytho
 - Settings reload in process through `on_config_change`. Network I/O occurs only in `update()`.
 
 ## Setup
-Install this repository as an LEDMatrix plugin through the Plugin Manager's repository/URL install workflow (if available), or place these files in an LEDMatrix plugin directory named `moonraker-klipper` and restart LEDMatrix.
+Install **Moonraker-Klipper** from the **Plugin Store** in the Plugin Manager tab, and switch it on.
 
 In plugin settings, add entries to **Printers** with their own name, URL and optional API key (the Moonraker default port is 7125). Use `http://printer-ip:7125` for normal LAN setups. See `example_config.json` if using manual config.
 

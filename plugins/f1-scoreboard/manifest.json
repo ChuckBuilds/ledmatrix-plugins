@@ -1,7 +1,7 @@
 {
   "id": "f1-scoreboard",
   "name": "F1 Scoreboard",
-  "version": "1.10.2",
+  "version": "1.10.3",
   "author": "ChuckBuilds",
   "class_name": "F1ScoreboardPlugin",
   "entry_point": "manager.py",
@@ -29,6 +29,12 @@
     "f1_calendar"
   ],
   "versions": [
+    {
+      "version": "1.10.3",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "3.6.1",
+      "notes": "README corrected; no change to the plugin itself."
+    },
     {
       "version": "1.10.2",
       "released": "2026-12-04",
@@ -364,7 +370,7 @@
       "ledmatrix_min_version": "2.0.0"
     }
   ],
-  "last_updated": "2026-10-02",
+  "last_updated": "2026-12-30",
   "stars": 0,
   "downloads": 0,
   "verified": true,

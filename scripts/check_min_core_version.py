@@ -192,6 +192,7 @@ MODULE_FIRST_VERSION = {
     "src.plugin_system.auto_elements": "3.10.0",  # core #413 (Layout Editor and Plugin Composer)
     "src.plugin_system.layout_preview": "3.10.0",  # core #413
     "src.plugin_system.layouts": "3.10.0",  # core #413
+    "src.common.container": None,  # core #820 (Docker), unreleased
     # on core main, in no tagged release yet: add as None. When the next
     # release is tagged, set each None entry here to that tag -- the test's
     # tag-verification section insists on it once the tag is in its list.

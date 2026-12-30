@@ -245,7 +245,7 @@ number.
 | Key | Type | Default | What it does |
 |---|---|---|---|
 | `show_favorite_teams_only` | boolean | `true` | Show only your clubs' games. |
-| `filtering.show_favorite_teams_only` | boolean | `true` | **Advanced.** The same setting in its nested home; this copy wins when the `filtering` object is present. |
+| `filtering.show_favorite_teams_only` | boolean | `true` | **Advanced.** The same setting in its nested home; this copy wins if you changed it from its default. |
 | `filtering.show_all_live` | boolean | `false` | **Advanced.** Show every live game regardless of favorites. `exclude_teams` still applies. |
 | `filtering.favorite_live_boost` | 1–5 | `2` | **Advanced.** Turns a favorite's live game gets per one turn for other live games. `1` is even rotation. |
 
@@ -328,7 +328,7 @@ All **Advanced**; the defaults suit a Pi and rarely want changing.
 
 Seven text elements, each with `font`, `font_size`, and `text_color`, under
 `customization.<element>`. Available faces: `PressStart2P-Regular.ttf`,
-`4x6-font.ttf`, `5by7.regular.ttf`, `5x7.bdf`, `4x6.bdf`, `cozette.bdf`.
+`4x6-font.ttf`, `5by7.regular.ttf`, `5x7.bdf`, `4x6.bdf`.
 
 | Element | Default font | Default size | Draws |
 |---|---|---|---|
@@ -372,12 +372,9 @@ Nudge any element in pixels. All default to `0`, all live under
 
 All **Advanced**.
 
-> **These six settings currently have no effect.** The scroll renderer reads a
-> `scroll_mode` object that the schema does not declare, and the schema will not
-> accept `scroll_mode` if you add it by hand — so the block is unreachable from
-> the UI and from a hand-written config alike. Tracked as
-> [issue #422](https://github.com/ChuckBuilds/ledmatrix-plugins/issues/422).
-> Scroll display itself works; only these tuning knobs are inert.
+`scroll_delay` is ignored; `scroll_speed` alone sets the speed. A
+`game_card_width` of `128`, the default, means automatic: the card grows to fit
+the panel height and the score.
 
 ## Matchup separator and the upcoming card middle
 
@@ -427,14 +424,14 @@ full-screen scoreboard pins its crests to the panel edges and is unaffected.
 
 Each `customization.<element>.text_color` colours the text drawn in that
 element's face, on the full-screen scoreboard and on the scroll and Vegas cards
-alike. Colours are `[r, g, b]` or `"#RRGGBB"`. Every default is white except
+alike. Colours are `[r, g, b]`. Every default is white except
 `odds_text`, which is green.
 
 ```json
 {
   "customization": {
     "score_text": { "text_color": [255, 200, 0] },
-    "status_text": { "text_color": "#00A0FF" }
+    "status_text": { "text_color": [0, 160, 255] }
   }
 }
 ```
@@ -482,10 +479,9 @@ why the keys do not appear in this plugin's source.
 
 ## Vegas ticker: seeing live games more often
 
-By default a live game **takes over** the display: the Vegas ticker stops and
-this scoreboard shows full screen until the game ends. To keep the marquee
-scrolling and still see scores, set this in the **core** config — not in this
-plugin's settings:
+With Vegas scrolling on, live games stay in the ticker. How often they come round
+is set in the **core** config, not in this plugin's settings. To have a live
+game take over the display full screen instead, set `live_in_ticker` to `false`:
 
 ```json
 {
@@ -559,8 +555,8 @@ show.
 ## Troubleshooting
 
 **Nothing appears.** Check that `enabled` is `true` and at least one entry in
-`display_modes` is on. With `show_favorite_teams_only` at its default of `true`
-and no `favorite_teams` set, there is nothing to select from.
+`display_modes` is on. Outside the season (roughly November to February), or when
+your clubs have no game within `schedule_lookahead_days`, there is nothing to show.
 
 **A club I follow never shows up.** Confirm you used the full team name or the
 ESPN ID, not the abbreviation — `NEW` and `CAN` are each shared by two clubs and
@@ -581,7 +577,7 @@ not more.
 
 **Changes in the UI seem to do nothing.** Check whether you set the root copy of
 a key that also exists under `game_limits`, `display_options`, or `filtering`.
-The nested copy wins where it is present.
+The nested copy wins once it differs from its default.
 
 ## License
 

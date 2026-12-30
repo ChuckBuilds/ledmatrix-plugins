@@ -24,7 +24,7 @@ Real-time aircraft tracking plugin for LEDMatrix with ADS-B data, map background
 
 ## Features
 
-- **Real-time Aircraft Tracking**: Displays aircraft positions from SkyAware ADS-B data
+- **Real-time Aircraft Tracking**: Aircraft positions from a free online feed, or from your own ADS-B receiver
 - **Multiple Display Modes**:
   - **Map View**: Geographic map with aircraft positions and trails
   - **Overhead View**: Detailed information about the closest aircraft
@@ -63,7 +63,15 @@ pip install -r plugin-repos/ledmatrix-flights/requirements.txt
 
 ### Basic Configuration
 
-Add the following to `config/config.json`:
+Two settings matter before anything appears:
+
+1. **Data source.** `adsbfi` and `adsblol` are free online feeds that work
+   everywhere, without an account or hardware. The default, `skyaware`, needs
+   your own receiver and its address; until that is set the plugin does not start.
+2. **Your location** (`center_latitude`, `center_longitude`). The default is Tampa,
+   Florida.
+
+In the plugin's tab, or in `config/config.json`:
 
 ```json
 {
@@ -71,7 +79,7 @@ Add the following to `config/config.json`:
     "enabled": true,
     "display_duration": 30,
     "update_interval": 5,
-    "skyaware_url": "http://localhost:8080/data/aircraft.json",
+    "data_source": "adsbfi",
     "center_latitude": 27.9506,
     "center_longitude": -82.4572,
     "map_radius_miles": 10,
@@ -356,9 +364,8 @@ were reported. The normal rotation is unchanged.
 
 The 20 seconds count from when the position was true, not from when it
 arrived. A local receiver's positions are a second or two old, so with the
-usual 5-second polls the aircraft glide continuously. OpenSky's positions are
-often 10-25 seconds old on arrival, so with OpenSky (or an `update_interval`
-over about 15 seconds) aircraft can reach the limit, pause, and catch up when
+usual 5-second polls the aircraft glide continuously. With an `update_interval`
+over about 15 seconds aircraft can reach the limit, pause, and catch up when
 the next poll lands.
 
 - `map_glide` (default `true`) turns it on or off.
@@ -461,12 +468,12 @@ aircraft display loop.
 - Python 3.7+
 - `requests` library
 - `pillow` (PIL) library
-- Access to SkyAware ADS-B data (local or remote)
+- Internet access for the free feeds, or an ADS-B receiver on your network
 - FlightAware API key (optional, for flight plan data)
 
-## SkyAware Setup
+## SkyAware Setup (Optional)
 
-This plugin requires access to SkyAware ADS-B data. You can use:
+Only for `data_source: "skyaware"`. Set `skyaware_url` to one of:
 - Local SkyAware instance, e.g. `http://localhost/skyaware/data/aircraft.json`
 - Remote SkyAware instance
 - Any compatible ADS-B JSON endpoint

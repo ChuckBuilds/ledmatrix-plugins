@@ -8,6 +8,7 @@ Additions to the template. Each works on core 3.8.0 unless it says otherwise.
 - [Images and logos](#images-and-logos)
 - [API keys](#api-keys)
 - [Time and time zones](#time-and-time-zones)
+- [Dates](#dates)
 - [Taking over the screen](#taking-over-the-screen)
 - [Vegas mode](#vegas-mode)
 - [More Python files](#more-python-files)
@@ -133,6 +134,19 @@ now = datetime.now(ZoneInfo(self.global_config.get("timezone") or "UTC"))
 A bad name raises, so catch it and fall back. Compute countdowns in `display()`
 from a stored end time, so they tick between updates. For steady previews, set
 `"freeze_time": "2026-08-01 15:25:00"` in `test/harness.json`.
+
+## Dates
+
+```json
+"trip_date": {
+  "type": "string", "default": "", "x-widget": "date-picker",
+  "title": "Date", "description": "Nothing is shown until you set it"
+}
+```
+
+It is stored as `YYYY-MM-DD`. Parse it in `_load_config()` with
+`date.fromisoformat()`, catch `ValueError`, and return `False` from `display()` while
+it is empty or past. Compare with today in the user's time zone, as above.
 
 ## Taking over the screen
 

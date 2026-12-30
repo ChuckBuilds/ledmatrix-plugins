@@ -315,8 +315,8 @@ Not run by CI; use them by hand.
   `--apply` regenerates them.
 - `scripts/render_docs_assets.py` — renders a plugin README's screenshots from
   `docs/assets/<id>/shots.json` through the core renderer; `--check` diffs
-  against what is committed. `--all --check` is not in CI: it re-renders all
-  44 shot lists through the core renderer (each plugin's dependencies needed),
+  against what is committed. `--all --check` is not in CI: it re-renders every
+  shot list through the core renderer (each plugin's dependencies needed),
   and a local run was still rendering, with no output yet, after more than
   five minutes. Run it for the plugins you
   touched, e.g. `--plugin <id> --check`.

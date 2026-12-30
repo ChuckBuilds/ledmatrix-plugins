@@ -44,6 +44,23 @@ self.update_interval = config.get("update_interval", 3600)
 self.show_time = config.get("show_time", True)
 ```
 
+## Helpers for new plugins
+
+Use these before the lower-level members below. Signatures are in the core's
+[API reference](https://github.com/ChuckBuilds/LEDMatrix/blob/main/docs/PLUGIN_API_REFERENCE.md)
+and [adaptive layout guide](https://github.com/ChuckBuilds/LEDMatrix/blob/main/docs/ADAPTIVE_LAYOUT.md).
+
+| Member | Purpose |
+|--------|---------|
+| `self.layout` | The panel as regions you can split and inset, whatever its size |
+| `self.draw_fit(text, region)` | Draw text in the largest crisp font that fits |
+| `self.draw_image(img, region)` | Fit and draw an image |
+| `self.styles.style(element, ...)` | The font, colour and position the user chose for a text element |
+| `self.global_config` | LEDMatrix's own settings, such as `timezone` |
+| `self.request_on_demand(...)` | Take the screen for an event, such as a doorbell |
+| `src.common.api_helper.APIHelper` | Web requests with timeout and retries |
+| `src.common.scroll_helper`, `src.common.scroll_config` | Smooth scrolling |
+
 ## `self.display_manager`
 
 The drawing surface. The most common members:
@@ -51,7 +68,7 @@ The drawing surface. The most common members:
 | Member | Purpose |
 |--------|---------|
 | `.width` / `.height` | Logical panel dimensions in pixels |
-| `.matrix` | The raw matrix handle — `.matrix.width` / `.matrix.height` give live panel size |
+| `.matrix` | The raw matrix handle. It is `None` when the panel could not be started, so take the size from `.width` / `.height` |
 | `.image` | The PIL image buffer you can draw onto directly |
 | `.draw` | A PIL `ImageDraw` handle for the current buffer |
 | `.clear()` | Clear the buffer |
@@ -79,7 +96,7 @@ and multiple plugins don't re-hit APIs. Fetch in `update()`, never in
 | Method | Purpose |
 |--------|---------|
 | `get(key, max_age=<seconds>)` | Return the cached value, or `None` if missing/older than `max_age` |
-| `set(key, value, ttl=<seconds>)` | Store a value with an optional time-to-live |
+| `set(key, value)` | Store a value. With `ttl=` it is gone when that runs out, so there is no old data to fall back to |
 | `get_cached_data_with_strategy(key, data_type)` | Strategy-driven read (e.g. `'leaderboard'`) that layers a TTL/refresh policy on top of raw get/set |
 | `save_cache(key, data)` | Strategy-driven write partner to the above |
 | `get_with_auto_strategy(key)` | Same, with the data type inferred from the key |
@@ -93,7 +110,7 @@ key = f"{self.plugin_id}:standings:{league}"
 data = self.cache_manager.get(key, max_age=self.update_interval)
 if data is None:
     data = fetch_standings(league)
-    self.cache_manager.set(key, data, ttl=self.update_interval)
+    self.cache_manager.set(key, data)
 ```
 
 The strategy-based API is worth it for anything with a real refresh policy — see

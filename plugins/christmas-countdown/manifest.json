@@ -1,7 +1,7 @@
 {
   "id": "christmas-countdown",
   "name": "Christmas Countdown",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "author": "ChuckBuilds",
   "description": "Display a countdown to Christmas with a stylized Christmas tree logo and festive text",
   "category": "holiday",
@@ -17,6 +17,12 @@
     "christmas-countdown"
   ],
   "versions": [
+    {
+      "version": "2.0.6",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "README corrected; no change to the plugin itself."
+    },
     {
       "version": "2.0.5",
       "released": "2026-12-04",
@@ -82,7 +88,7 @@
       "ledmatrix_min_version": "2.0.0"
     }
   ],
-  "last_updated": "2026-10-02",
+  "last_updated": "2026-12-30",
   "stars": 0,
   "downloads": 0,
   "verified": true,

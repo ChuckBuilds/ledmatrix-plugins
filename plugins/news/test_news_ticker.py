@@ -383,3 +383,37 @@ def test_refresh_keeps_the_page_position():
 
     assert len(plugin.current_headlines) == 20
     assert plugin._page_start == 12, "a data refresh must not rewind to the first headline"
+
+
+@pytest.mark.parametrize("feeds, shown", [
+    ({"enabled_feeds": [], "custom_feeds": []}, False),
+    ({"enabled_feeds": [], "custom_feeds": [
+        {"name": "A", "url": "https://example.com/rss", "enabled": False}]}, False),
+    ({"enabled_feeds": ["NHL"], "custom_feeds": []}, True),
+    ({"enabled_feeds": [], "custom_feeds": [
+        {"name": "A", "url": "https://example.com/rss"}]}, True),
+])
+def test_the_turn_is_skipped_only_without_feeds(feeds, shown):
+    """False tells the display controller to go on with the next plugin."""
+    plugin = make_plugin({"feeds": {**feeds, "show_logos": False}})
+    plugin.current_headlines = []
+    result = plugin.display(force_clear=True)
+    assert (result is not False) == shown
+    assert (plugin.display_manager.image.getbbox() is not None) == shown
+
+
+def test_switching_off_the_last_custom_feed_stops_its_headlines():
+    feed = {"name": "TEST", "url": "https://example.com/rss", "enabled": True}
+    plugin = make_plugin({"feeds": {"enabled_feeds": [], "custom_feeds": [feed], "show_logos": False}})
+    plugin.current_headlines = headlines(3)
+    assert plugin.display(force_clear=True) is not False
+    plugin.on_config_change({"enabled": True, "feeds": {
+        "enabled_feeds": [], "custom_feeds": [{**feed, "enabled": False}], "show_logos": False}})
+    assert plugin.display() is False
+
+
+def test_it_is_shown_once_a_feed_is_switched_on():
+    plugin = make_plugin({"feeds": {"enabled_feeds": [], "custom_feeds": []}})
+    assert plugin.display() is False
+    plugin.on_config_change({"enabled": True, "feeds": {"enabled_feeds": ["NHL"]}})
+    assert plugin.display() is not False

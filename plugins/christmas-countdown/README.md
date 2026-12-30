@@ -87,7 +87,7 @@ further across a room.
 
 ### Settings that have no effect
 
-One setting still appears in the web UI with a description, and **does nothing**.
+One setting can still be in `config.json`, and **does nothing**.
 It is documented rather than quietly omitted, because a setting that silently
 ignores you is worse than one that is absent — and this is checked against the
 source, not guessed:
