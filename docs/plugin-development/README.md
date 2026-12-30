@@ -41,10 +41,12 @@ These trip up nearly every first plugin. Each is expanded in the topic pages:
 2. **Fetch in `update()`, draw in `display()`.** Never hit the network from
    `display()`. See [topic 1](./01-plugin-anatomy.md).
 3. **Cache anything you fetch** through `self.cache_manager`, namespaced by
-   plugin id. See [topic 2](./02-core-api.md#cache-manager).
+   plugin id. See [topic 2](./02-core-api.md#selfcache_manager).
 4. **Import optional core features defensively.** Newer capabilities
-   (`VegasDisplayMode`, `src.adaptive_layout`, `src.element_style`) don't exist on
-   older cores — guard every import with `try/except ImportError` and fall back.
+   don't exist on older cores. Guard an import with `try/except ImportError` if it
+   is newer than the oldest core your plugin supports (`ledmatrix_min_version`).
+   With the starter template's floor of 3.8.0, `src.adaptive_layout` and
+   `src.element_style` need no guard.
    See [topics 3](./03-advanced-features.md) and [5](./05-adaptive-layout.md).
 5. **Give deferred/subpackage modules plugin-unique names.** Two plugins sharing
    a bare module name (`data_model.py`) can bind each other's module and fail to

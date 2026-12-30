@@ -80,7 +80,9 @@ Related live-rotation knobs the sports plugins expose in config:
 ## High-FPS / smooth scrolling
 
 Scrolling plugins render much faster than the default loop for smooth motion.
-There are three mechanisms, used together:
+For a new plugin, use `ScrollHelper` with `scroll_config.configure()`, as in the
+[scrolling recipe](../../.claude/skills/ledmatrix-plugin/references/recipes.md#scrolling):
+it covers all of this. Older plugins do it by hand with three mechanisms:
 
 1. **Global target FPS.** Read it from the global config and push it into your
    scroll helper, with a clamp fallback for older cores:
@@ -176,7 +178,7 @@ is an enum:
 - `static` — the marquee pauses while the plugin shows for its duration
 
 Only `static` changes what Vegas does: `scroll` and `fixed` both join the strip
-(Vegas never told them apart, and core 3.9.0 drops the distinction).
+(Vegas never told them apart, and core 3.11.0 drops the distinction).
 
 `get_vegas_display_mode` should honor the config override, falling back to the
 plugin's natural default:
@@ -205,7 +207,7 @@ decide it when the manifest and the user's config say nothing (override
 `get_vegas_participation()` only when the answer depends on state), and only
 `STATIC` (pauses) and content type `'none'` (excluded) change anything. Do not
 implement `get_supported_vegas_modes`: core never read it and removes it in
-3.9.0. See the core's `docs/PLUGIN_API_REFERENCE.md`, "Vegas participation".
+3.11.0. See the core's `docs/PLUGIN_API_REFERENCE.md`, "Vegas participation".
 
 ---
 

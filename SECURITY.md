@@ -75,7 +75,7 @@ The official plugins in this repo go through a manual review (see
 [VERIFICATION.md](VERIFICATION.md)) before being added to the
 `plugins.json` registry. Third-party plugins installed via "Install
 from GitHub" in the LEDMatrix web UI do **not** go through this
-review and are flagged as **Custom** in the Plugin Store.
+review. Only official plugins carry the **Verified** badge.
 
 ## Supported versions
 

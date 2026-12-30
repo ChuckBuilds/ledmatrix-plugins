@@ -45,7 +45,7 @@ display? Helps maintainers prioritize. -->
 
 ## Are you offering to build it?
 
-- [ ] Yes — see [SUBMISSION.md](../SUBMISSION.md) for the contributor flow
+- [ ] Yes — see [SUBMISSION.md](https://github.com/ChuckBuilds/ledmatrix-plugins/blob/main/SUBMISSION.md) for the contributor flow
 - [ ] No, just a suggestion
 - [ ] Maybe, with some help
 

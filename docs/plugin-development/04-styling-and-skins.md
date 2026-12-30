@@ -121,40 +121,37 @@ See [`plugins/of-the-day/manager.py`](../../plugins/of-the-day/manager.py) for t
 full `_element_styles()` helper, including the `STYLE_AVAILABLE == False` fallback
 that loads bundled fonts directly with offset `(0, 0)`.
 
-> **Which should I use?** For a new plugin, the manual `customization` block is
-> the safe, universally-compatible choice. Reach for `x-style-elements` when you
-> want the richer core-driven style UI (with offsets) and are targeting a core
-> that ships `src.element_style`.
+> **Which should I use?** For a new plugin, `x-style-elements`, as in the starter
+> template. The manual `customization` block is in many existing plugins because
+> it is older; keep it there.
 
 ---
 
 ## `x-` config-form extensions
 
 Beyond styling, the web UI honors a family of custom `x-` keys in
-`config_schema.json`. They're all optional and standard-JSON-Schema-compatible
-(validators ignore unknown `x-` keys). The ones in active use:
+`config_schema.json`. They're all optional. A key the web UI doesn't know
+is ignored without a word, so use only these:
 
 | Extension | Shape | What it does |
 |-----------|-------|--------------|
 | `x-advanced` | `true` on a property | Hides the field behind the form's **Advanced Settings** disclosure. By far the most used — reach for it on fine-tuning knobs (intervals, pixel offsets, layout tweaks) |
 | `x-propertyOrder` | array of child keys | Explicit render order of an object's properties |
 | `x-widget` | string | Picks a custom editor widget (see below) |
-| `x-collapsed` | `true` | Renders a section collapsed by default |
-| `x-secret` / `x-sensitive` | `true` | Masks the value in the UI (API keys, passwords) |
+| `x-secret` | `true` | For API keys and passwords: masks the value and stores it in `config_secrets.json`. Nothing else does this; `x-sensitive`, seen in two plugins, has no effect |
 | `x-options` | `{ "labels": { value: label } }` | Friendly display labels for enum / checkbox items |
 | `x-upload-config` | object | File-upload endpoint + limits for a `file-upload` widget |
 | `x-widget-config` | object | Config payload for a complex widget (e.g. `plugin-file-manager`) |
 | `x-columns` | array | Column keys for the `array-table` widget |
-| `x-placeholder` | string | Input placeholder text |
 | `x-display` | string (e.g. `"hidden"`) | Field display mode |
 | `x-style-elements` / `x-style-modes` | object / array | Compact style declarations on `customization` (see above) |
 
-### `x-widget` values seen in the wild
+### `x-widget` values
 
-`color-picker` (the common one), `checkbox-group`, `file-upload` /
-`file-upload-single`, `array-table`, `radio`, `select`, `time-picker`,
-`date-picker`, `schedule`, `tag-input`, `custom-feeds`, `plugin-file-manager`,
-`google-calendar-picker`, `google-oauth`.
+The core's [widget guide](https://github.com/ChuckBuilds/LEDMatrix/blob/main/web_interface/static/v3/js/widgets/README.md)
+lists every one with its settings. Take names from there and not from existing
+plugins: some use `radio`, `select`, `schedule` or `tag-input`, which don't exist
+(`radio-group`, `select-dropdown` and `schedule-picker` do).
 
 Examples: `color-picker` in
 [`plugins/baseball-scoreboard/config_schema.json`](../../plugins/baseball-scoreboard/config_schema.json);

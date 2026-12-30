@@ -45,11 +45,10 @@ You'll typically work on a plugin alongside the main LEDMatrix repo:
 git clone https://github.com/ChuckBuilds/LEDMatrix.git
 git clone https://github.com/ChuckBuilds/ledmatrix-plugins.git
 
-# Symlink the plugin you want to work on into LEDMatrix's
-# plugin loader path. Default plugin location in LEDMatrix is
-# plugin-repos/ (or plugins/ as a fallback for the dev workflow).
+# Link the plugin you want to work on into plugin-repos/, the folder
+# LEDMatrix loads plugins from. The path must be absolute.
 cd LEDMatrix
-ln -s ../ledmatrix-plugins/plugins/<plugin-id> plugin-repos/<plugin-id>
+ln -s "$(realpath ../ledmatrix-plugins/plugins/<plugin-id>)" plugin-repos/<plugin-id>
 
 # Test without hardware
 python3 scripts/dev_server.py    # then open http://localhost:5001
@@ -59,7 +58,8 @@ EMULATOR=true python3 run.py
 
 For a more managed dev setup, LEDMatrix ships
 `scripts/dev/dev_plugin_setup.sh` which automates the symlink + clone
-flow. See LEDMatrix's
+flow. It links into `plugins/`, so also set **Plugins Directory** on the General tab
+(`plugin_system.plugins_directory`) to `plugins`. See LEDMatrix's
 [`docs/PLUGIN_DEVELOPMENT_GUIDE.md`](https://github.com/ChuckBuilds/LEDMatrix/blob/main/docs/PLUGIN_DEVELOPMENT_GUIDE.md).
 
 ## Working on an existing plugin
