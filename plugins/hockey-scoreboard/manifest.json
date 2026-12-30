@@ -1,7 +1,7 @@
 {
   "id": "hockey-scoreboard",
   "name": "Hockey Scoreboard",
-  "version": "1.56.0",
+  "version": "1.56.1",
   "author": "ChuckBuilds",
   "description": "Live, recent, and upcoming hockey games across NHL, NCAA Men's, NCAA Women's, OHL, PWHL and World Juniors hockey with real-time scores and schedules",
   "homepage": "https://github.com/ChuckBuilds/ledmatrix-plugins/tree/main/plugins/hockey-scoreboard",
@@ -83,6 +83,12 @@
     }
   ],
   "versions": [
+    {
+      "version": "1.56.1",
+      "released": "2026-12-28",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "Detroit, Hamilton, San Jose and Las Vegas (PWHL) show their own team logos instead of the league's placeholder badges. The wide Detroit and Hamilton marks are padded to draw no wider than the other crests on the full-screen cards."
+    },
     {
       "version": "1.56.0",
       "released": "2026-12-24",

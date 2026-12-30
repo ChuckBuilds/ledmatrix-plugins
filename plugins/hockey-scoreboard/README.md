@@ -149,7 +149,9 @@ the league's own codes:
   the feed's preseason and `VGS` in the regular season; games and a favourite
   saved as `VEG` are both read as `VGS`.
 
-PWHL crests ship with the plugin in `assets/pwhl_logos/`, trimmed to 128 px. A
+PWHL crests ship with the plugin in `assets/pwhl_logos/`, trimmed to 128 px; wide
+ones are padded top and bottom so they draw no wider than the rest on the full-screen
+cards (scroll and Vegas cards trim the padding and fit each logo to its slot). A
 club missing there, and every OHL club, is downloaded on first sight at full
 size (the PWHL feed names a 50×50 thumbnail; logos are only ever scaled down).
 

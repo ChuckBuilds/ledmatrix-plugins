@@ -9,7 +9,8 @@ shipped:
     "0:00" as zero, so a decided game at the horn would otherwise stay "live";
   * Las Vegas is VEG in the 2026-27 preseason and VGS in the regular season:
     games and a favourite saved under either spelling both arrive as VGS;
-  * crests ship with the plugin, one for every team the picker offers, and the
+  * crests ship with the plugin, one for every team the picker offers, none
+    wide enough to run far under the score, and the
     feed's 50x50 thumbnail URL is asked for at full size;
   * celebrations: a favourite's goal and win, seen through real live polls,
     arm the takeover as they do for ESPN leagues;
@@ -31,11 +32,15 @@ sys.path.insert(0, str(HERE))
 logging.disable(logging.CRITICAL)
 
 try:
+    from PIL import Image  # noqa: E402
     from data_sources import HockeyTechDataSource  # noqa: E402
     from pwhl_managers import PWHL_LOGO_DIR  # noqa: E402
 except ImportError as exc:  # needs the LEDMatrix core on PYTHONPATH
     print("SKIP: cannot import the plugin modules (%s)" % exc)
     sys.exit(2)
+
+#: Widest shipped crest, width over height (Ottawa's is 1.33).
+MAX_CREST_ASPECT = 1.35
 
 failures = []
 
@@ -124,6 +129,14 @@ def main():
     missing = [c for c in picker if not (PWHL_LOGO_DIR / ("%s.png" % c)).is_file()]
     check("every team in the picker has a shipped crest (%d teams)" % len(picker),
           picker and not missing, missing)
+    # A logo's box is wider than it is tall, so a wide mark is sized by its
+    # height and runs under the score. Transparent padding keeps it narrow.
+    wide = {}
+    for path in PWHL_LOGO_DIR.glob("*.png"):
+        with Image.open(path) as crest:
+            if crest.width > crest.height * MAX_CREST_ASPECT:
+                wide[path.stem] = crest.size
+    check("no shipped crest is wider than %s:1" % MAX_CREST_ASPECT, not wide, wide)
 
     print("\ncelebrations")
     games = []
