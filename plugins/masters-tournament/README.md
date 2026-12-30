@@ -65,9 +65,9 @@ Authentic Augusta National visual identity:
 ### Manual Installation
 
 ```bash
-cd ~/Github/ledmatrix-plugins/plugins
-git clone <repo-url> masters-tournament
-cd masters-tournament
+git clone https://github.com/ChuckBuilds/ledmatrix-plugins.git
+cp -r ledmatrix-plugins/plugins/masters-tournament ~/LEDMatrix/plugin-repos/
+cd ~/LEDMatrix/plugin-repos/masters-tournament
 pip install -r requirements.txt
 ```
 
@@ -163,16 +163,17 @@ Each of the fourteen modes takes `enabled`; a few carry extra keys. A mode's
 ### What the modes look like
 
 Which modes are available depends on where you are in the tournament calendar.
-During Masters week these eight render and the off-season set is blank:
+These eight are the ones of Masters week:
 
 ![The eight tournament-week modes](../../docs/assets/masters-tournament/tournament-modes.png)
 
-Outside it, that reverses — these six render and the tournament set is blank:
+These six are the ones for the rest of the year:
 
 ![The six off-season modes](../../docs/assets/masters-tournament/offseason-modes.png)
 
-Enabling only an off-season mode during Masters week therefore shows nothing;
-that is the phase gate, not a fault. On a 128-wide panel Amen Corner packs
+Course pages, Amen Corner, past champions and statistics also appear in the other
+phase. The leaderboard, player cards, live action and field overview need the
+tournament, so enabling only those shows nothing in the off-season. On a 128-wide panel Amen Corner packs
 three hole names against their par and yardage, so the two columns sit very
 close together.
 
@@ -329,17 +330,10 @@ Check these common issues:
 
 ### Text Too Small
 
-Adjust display size settings:
+Text sizes follow the panel size and can't be set. A longer `display_duration`
+gives more time to read.
 
-```json
-{
-  "display_duration": 30
-}
-```
-
-Longer duration allows easier reading of small text.
-
-### Favorite Players Not Showing
+## Favorite Players Not Showing
 
 Ensure exact name match:
 
@@ -355,8 +349,9 @@ Check ESPN leaderboard for correct spelling.
 
 The Masters is typically held:
 
-- **Practice Rounds**: Monday-Wednesday (April 6-8)
-- **Tournament**: Thursday-Sunday (April 9-12)
+- **Practice Rounds**: Monday to Wednesday
+- **Tournament**: Thursday to Sunday, in the first full week of April (2027: from
+  April 8)
 
 Plugin automatically detects tournament phase and adjusts:
 - Data cache lifetime (30s live, 5m in the three days before the start, 1h otherwise)

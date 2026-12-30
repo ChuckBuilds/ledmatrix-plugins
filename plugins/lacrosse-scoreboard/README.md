@@ -194,8 +194,6 @@ way to ask for an empty slate, and that is honoured.
 > for lacrosse, so every game passes. `other_games_min_quality` **does** work in
 > this plugin, because NCAA lacrosse has a national poll to rank against — its
 > `ranked` default restricts non-favorite games to those involving a poll team.
-> (The schema's help text for it mentions a `broadcast` option the enum does not
-> offer.)
 
 ### Live rotation
 
@@ -339,9 +337,7 @@ All **Advanced**.
 ### Mode durations
 
 How long the *whole mode* holds the board before the core rotates on. `null`
-means use the dynamic calculation. All **Advanced**, and read by the LEDMatrix
-core rather than by this plugin, which is why they do not appear in the plugin's
-own source.
+means use the dynamic calculation. All **Advanced**.
 
 | Key | Type | Default |
 |---|---|---|
@@ -510,10 +506,9 @@ why the keys do not appear in this plugin's source.
 
 ## Vegas ticker: seeing live games more often
 
-By default a live game **takes over** the display: the Vegas ticker stops and
-this scoreboard shows full screen until the game ends. To keep the marquee
-scrolling and still see scores, set this in the **core** config — not in this
-plugin's settings:
+With Vegas scrolling on, live games stay in the ticker. How often they come round
+is set in the **core** config, not in this plugin's settings. To have a live
+game take over the display full screen instead, set `live_in_ticker` to `false`:
 
 ```json
 {
@@ -554,7 +549,7 @@ and cached under `assets/sports/ncaa_logos/`. Rankings are cached for an hour.
 ## Requirements and installation
 
 - Python 3.9+
-- LEDMatrix core 2.0.0 or newer
+- LEDMatrix core 3.9.0 or newer
 - A 64x32 panel minimum; 128x32 or wider recommended
 - Internet access to reach ESPN
 

@@ -50,7 +50,7 @@ instant a scroll begins the panel is legitimately empty.
 ## Installation
 
 **From the Plugin Store (recommended).** Open the LEDMatrix web interface at
-`http://<your-pi-ip>:5000`, go to **Plugin Manager**, find **Scrolling Text** in
+`http://<your-pi-ip>:5000`, go to **Plugin Manager**, find **Text Display** in
 the **Plugin Store** section, and click **Install**.
 
 **Manually.** Copy this directory into your LEDMatrix `plugin-repos/` and

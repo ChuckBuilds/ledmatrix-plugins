@@ -145,7 +145,7 @@ python3 wowf_sync.py --mqtt-host 192.168.1.10
 
 # No broker? Copy a file to the Pi over SSH (key login), and set
 # Transport to "File on this Pi" with the same path
-python3 wowf_sync.py --scp ledpi@ledpi.local:/home/ledpi/wow-forever/state.json
+python3 wowf_sync.py --scp <user>@<your-pi>:/home/<user>/wow-forever/state.json
 ```
 
 On Linux, `wowf-sync.service` and `wowf-sync.env.example` run it as a

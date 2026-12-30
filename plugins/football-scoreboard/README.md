@@ -706,10 +706,9 @@ why the keys do not appear in this plugin's source.
 
 ## Vegas ticker: seeing live games more often
 
-By default a live game **takes over** the display: the Vegas ticker stops and
-this scoreboard shows full screen until the game ends. To keep the marquee
-scrolling and still see scores, set this in the **core** config — not in this
-plugin's settings:
+With Vegas scrolling on, live games stay in the ticker. How often they come round
+is set in the **core** config, not in this plugin's settings. To have a live
+game take over the display full screen instead, set `live_in_ticker` to `false`:
 
 ```json
 {
@@ -739,9 +738,9 @@ game is live but not *whose*.
 
 **NFL:** `TB`, `DAL`, `GB`, `KC`, `BUF`, `SF`, `PHI`, `NE`, `MIA`, `NYJ`, `LAC`,
 `DEN`, `LV`, `CIN`, `BAL`, `CLE`, `PIT`, `IND`, `HOU`, `TEN`, `JAX`, `ARI`,
-`LAR`, `SEA`, `WAS`, `NYG`, `MIN`, `DET`, `CHI`, `ATL`, `CAR`, `NO`.
+`LAR`, `SEA`, `WSH`, `NYG`, `MIN`, `DET`, `CHI`, `ATL`, `CAR`, `NO`.
 
-**NCAA Football:** `UGA` (Georgia), `AUB` (Auburn), `BAMA` (Alabama), `CLEM`
+**NCAA Football:** `UGA` (Georgia), `AUB` (Auburn), `ALA` (Alabama), `CLEM`
 (Clemson), `OSU` (Ohio State), `MICH` (Michigan), `FSU` (Florida State), `LSU`,
 `OU` (Oklahoma), `TEX` (Texas), `ORE` (Oregon), `MISS` (Mississippi), `GT`
 (Georgia Tech), `VAN` (Vanderbilt), `BYU`.
@@ -786,9 +785,9 @@ football-scoreboard --check`.
 ## Troubleshooting
 
 **Nothing appears.** Check that `enabled` is on, and that the league's own
-`enabled` is on — `ncaa_fb` is off by default. With
-`filtering.show_favorite_teams_only` at its default of `true` and no
-`favorite_teams` set, there is nothing to select from.
+`enabled` is on — `ncaa_fb` is off by default. Out of season, or when your
+favorites have no game within the days the plugin looks ahead and back, there is
+nothing to show. Check the team codes too: a wrong one matches nothing.
 
 **I disabled a mode and it still shows.** The keys here are `show_live`,
 `show_recent`, and `show_upcoming` — not `live`, `recent`, `upcoming`. A

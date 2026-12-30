@@ -266,12 +266,15 @@ automation:
             {
               "type": "reminder",
               "content": {
-                "text": "Take your vitamins!",
-                "image": "/config/www/images/vitamins.png"
+                "image": "/home/ledpi/images/vitamins.png"
               },
               "duration": 10.0
             }
 ```
+
+The path is a file on the Pi that runs LEDMatrix, not on the Home Assistant
+machine. A notification shows either an image or text: with a usable image, the
+text is not drawn.
 
 ### Example: Base64 Image
 

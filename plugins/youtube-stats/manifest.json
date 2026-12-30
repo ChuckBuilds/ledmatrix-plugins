@@ -1,7 +1,7 @@
 {
   "id": "youtube-stats",
   "name": "YouTube Stats",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "author": "ChuckBuilds",
   "description": "Display YouTube channel statistics including subscriber count, total views, and channel name on your LED matrix",
   "category": "social",
@@ -33,6 +33,12 @@
     }
   ],
   "versions": [
+    {
+      "version": "1.3.4",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "3.4.0",
+      "notes": "README corrected; no change to the plugin itself."
+    },
     {
       "released": "2026-10-02",
       "version": "1.3.3",
@@ -112,7 +118,7 @@
       "ledmatrix_min": "2.0.0"
     }
   ],
-  "last_updated": "2026-10-02",
+  "last_updated": "2026-12-30",
   "compatible_versions": [
     ">=3.4.0"
   ]

@@ -181,9 +181,9 @@ smoke test driven by the mocked responses in [`test/harness.json`](test/harness.
 
 ## Vegas ticker: seeing live games more often
 
-By default a live game **takes over** the display: the Vegas ticker stops and
-this scoreboard shows full screen until the game ends. If you would rather keep
-the marquee scrolling and still see scores, set this in the core config:
+With Vegas scrolling on, live games stay in the ticker. How often they come round
+is set in the **core** config, not in this plugin's settings. To have a live
+game take over the display full screen instead, set `live_in_ticker` to `false`:
 
 ```json
 {

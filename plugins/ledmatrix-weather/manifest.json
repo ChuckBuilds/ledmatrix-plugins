@@ -1,7 +1,7 @@
 {
   "id": "ledmatrix-weather",
   "name": "Weather Display",
-  "version": "2.8.1",
+  "version": "2.8.2",
   "author": "ChuckBuilds",
   "class_name": "WeatherPlugin",
   "update_interval": 60,
@@ -26,6 +26,12 @@
     "radar"
   ],
   "versions": [
+    {
+      "version": "2.8.2",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "3.8.0",
+      "notes": "README corrected; no change to the plugin itself."
+    },
     {
       "version": "2.8.1",
       "released": "2026-10-02",
@@ -252,7 +258,7 @@
       "ledmatrix_min_version": "2.0.0"
     }
   ],
-  "last_updated": "2026-10-02",
+  "last_updated": "2026-12-30",
   "stars": 0,
   "downloads": 0,
   "verified": true,

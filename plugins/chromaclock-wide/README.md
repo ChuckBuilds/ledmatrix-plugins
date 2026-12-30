@@ -11,11 +11,10 @@ On LEDMatrix releases supporting plugin-supplied custom widgets, the **Live LEDM
 ## Features
 
 - Native-width clock drawing; no stretched 64×32 bitmap.
-- 28 styles: neon, prism, starfield, matrix, fire, horizon, binary, minimal, pulse, wave, aurora, rain.
+- 28 styles, among them neon, prism, starfield, matrix, fire, horizon, binary, minimal, pulse, wave, aurora, rain.
 - **Cycle** mode changes styles every configurable number of seconds (default 20).
 - **Preview Mode** pins the configured **Preview Style** to the *physical display* while you edit settings. Disable Preview Mode to resume normal style cycling. **This is not an embedded live preview in the LEDMatrix browser UI.**
 - Date, seconds, progress bar, timezone, 12/24-hour setting, brightness, palette and glow.
-- [Open the simulated visual preview gallery](docs/index.html).
 
 ## Installation
 
@@ -27,7 +26,6 @@ LEDMatrix must already be configured with your physical 5-panel chain. The plugi
 
 ## Important limitations
 
-- The visual gallery is a simplified browser illustration, not a live feed from the Raspberry Pi or an exact rendering of its pixels.
 - Animation advances when the LEDMatrix plugin framework calls `display()`. Frame rate and the ability to show style transitions during a single slot depend on LEDMatrix's display scheduling.
 - The code is written against the LEDMatrix v2 `BasePlugin` API and has **not been tested on the user's physical hardware**. Plugin discovery and configuration schema behavior may vary by installed version.
 - This project is an independent adaptation; see upstream for the original 23-style design.

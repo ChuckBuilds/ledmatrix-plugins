@@ -265,11 +265,11 @@ image to use a wide panel, give it a wide source.
 ## Troubleshooting
 
 **Nothing appears.**
-`enabled` defaults to `false`. After that, check the `images` array is not
-empty and that at least one entry's `path` resolves.
+`enabled` defaults to `false`.
 
 **The panel shows "Image Error" in red.**
-The current entry's file could not be found or decoded. The log names the path
+No image has been uploaded yet, or the current entry's file could not be found or
+decoded. The log names the path
 it tried; check `path` as below.
 
 **The image is missing but others show.**

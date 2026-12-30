@@ -1,7 +1,7 @@
 {
   "id": "static-image",
   "name": "Static Image Display",
-  "version": "1.1.9",
+  "version": "1.1.10",
   "author": "ChuckBuilds",
   "description": "Display static images on your LED matrix with automatic scaling, aspect ratio preservation, and transparency support. Perfect for logos, artwork, or custom graphics.",
   "entry_point": "manager.py",
@@ -18,6 +18,12 @@
     "static_image"
   ],
   "versions": [
+    {
+      "version": "1.1.10",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "README corrected; no change to the plugin itself."
+    },
     {
       "version": "1.1.9",
       "released": "2026-12-04",
@@ -124,7 +130,7 @@
       "ledmatrix_min_version": "2.0.0"
     }
   ],
-  "last_updated": "2026-10-02",
+  "last_updated": "2026-12-30",
   "stars": 0,
   "downloads": 0,
   "verified": true,

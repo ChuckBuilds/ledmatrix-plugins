@@ -481,7 +481,7 @@ mosquitto_pub -h <broker-ip> -t ledmatrix/on-air/set -m OFF
 2. **Verify the broker host** — open the plugin config and confirm it matches your MQTT broker's IP or hostname.
 3. **Check LEDMatrix logs:**
    ```bash
-   ssh devpi@<your-matrix-ip> 'sudo journalctl -u ledmatrix -f'
+   ssh <user>@<your-matrix-ip> 'sudo journalctl -u ledmatrix -f'
    ```
    You should see `[on-air] MQTT connected — subscribed to ledmatrix/on-air/set` on startup.
 4. **Check the broker is reachable** from the matrix device with a quick ping.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-28",
+  "last_updated": "2026-12-30",
   "plugins": [
     {
       "id": "cricket-scoreboard",
@@ -24,12 +24,11 @@
       "plugin_path": "plugins/cricket-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.3.4",
-      "ledmatrix_min_version": "2.0.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.3.5",
+      "ledmatrix_min_version": "2.0.0"
     },
     {
       "id": "7-segment-clock",
@@ -77,12 +76,11 @@
       "plugin_path": "plugins/baseball-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-21",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.66.7",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
+      "latest_version": "1.66.8",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "basketball-scoreboard",
@@ -104,12 +102,11 @@
       "plugin_path": "plugins/basketball-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-21",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.53.5",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
+      "latest_version": "1.53.6",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "calendar",
@@ -129,12 +126,11 @@
       "plugin_path": "plugins/calendar",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-11-17",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.2.13",
-      "ledmatrix_min_version": "3.3.0",
-      "commit": "3d36f77c87d3a4bfd315c674f171e41eda1ecbd0"
+      "latest_version": "1.2.14",
+      "ledmatrix_min_version": "3.3.0"
     },
     {
       "id": "christmas-countdown",
@@ -153,12 +149,11 @@
       "plugin_path": "plugins/christmas-countdown",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.0.5",
-      "ledmatrix_min_version": "2.0.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "2.0.6",
+      "ledmatrix_min_version": "2.0.0"
     },
     {
       "id": "clock-simple",
@@ -176,12 +171,11 @@
       "plugin_path": "plugins/clock-simple",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.1.5",
-      "ledmatrix_min_version": "2.0.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.1.6",
+      "ledmatrix_min_version": "2.0.0"
     },
     {
       "id": "countdown",
@@ -228,12 +222,11 @@
       "plugin_path": "plugins/f1-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.10.2",
-      "ledmatrix_min_version": "3.6.1",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.10.3",
+      "ledmatrix_min_version": "3.6.1"
     },
     {
       "id": "f1-live",
@@ -311,12 +304,11 @@
       "plugin_path": "plugins/football-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-22",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "3.29.5",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "f6b007cd9c1dbb9bce1bef0218e2f5f567bc051f"
+      "latest_version": "3.29.6",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "geochron",
@@ -445,13 +437,12 @@
       "plugin_path": "plugins/lacrosse-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-22",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.45.7",
+      "latest_version": "1.45.8",
       "icon": "fas fa-baseball-ball",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "birdnet-go",
@@ -473,12 +464,11 @@
       "plugin_path": "plugins/birdnet-go",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.2.11",
-      "ledmatrix_min_version": "2.0.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.2.12",
+      "ledmatrix_min_version": "2.0.0"
     },
     {
       "id": "leaderboard",
@@ -502,15 +492,14 @@
       "plugin_path": "plugins/ledmatrix-leaderboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.5.8",
+      "latest_version": "1.5.9",
       "ledmatrix_min_version": "3.4.0",
       "aliases": [
         "ledmatrix-leaderboard"
-      ],
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      ]
     },
     {
       "id": "ledmatrix-flights",
@@ -534,12 +523,11 @@
       "plugin_path": "plugins/ledmatrix-flights",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.16.4",
-      "ledmatrix_min_version": "3.8.0",
-      "commit": "1487e7ffb8da79840aed5b295edc2efbd9e36c43"
+      "latest_version": "1.16.5",
+      "ledmatrix_min_version": "3.8.0"
     },
     {
       "id": "march-madness",
@@ -586,12 +574,11 @@
       "plugin_path": "plugins/masters-tournament",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "3.2.6",
-      "ledmatrix_min_version": "3.4.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "3.2.7",
+      "ledmatrix_min_version": "3.4.0"
     },
     {
       "id": "mqtt-notifications",
@@ -611,12 +598,11 @@
       "plugin_path": "plugins/mqtt-notifications",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-10-05",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.2.9",
-      "ledmatrix_min_version": "2.0.0",
-      "commit": "650b0f53b24d1ac830c8a97be49841974a12ca30"
+      "latest_version": "1.2.10",
+      "ledmatrix_min_version": "2.0.0"
     },
     {
       "id": "music",
@@ -691,13 +677,12 @@
       "plugin_path": "plugins/on-air",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.2.16",
+      "latest_version": "1.2.17",
       "icon": "fa-circle-dot",
-      "ledmatrix_min_version": "2.0.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "ledmatrix_min_version": "2.0.0"
     },
     {
       "id": "nfl-draft",
@@ -717,13 +702,12 @@
       "plugin_path": "plugins/nfl-draft",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.2.3",
+      "latest_version": "2.2.4",
       "icon": "fas fa-football-ball",
-      "ledmatrix_min_version": "3.4.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "ledmatrix_min_version": "3.4.0"
     },
     {
       "id": "odds-ticker",
@@ -747,12 +731,11 @@
       "plugin_path": "plugins/odds-ticker",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-11-17",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.8.1",
-      "ledmatrix_min_version": "3.8.1",
-      "commit": "3d36f77c87d3a4bfd315c674f171e41eda1ecbd0"
+      "latest_version": "1.8.2",
+      "ledmatrix_min_version": "3.8.1"
     },
     {
       "id": "of-the-day",
@@ -799,12 +782,11 @@
       "plugin_path": "plugins/olympics",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "3.1.6",
-      "ledmatrix_min_version": "2.0.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "3.1.7",
+      "ledmatrix_min_version": "2.0.0"
     },
     {
       "id": "pga-tour-leaderboard",
@@ -881,12 +863,11 @@
       "plugin_path": "plugins/soccer-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-22",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.51.2",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
+      "latest_version": "2.51.3",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "static-image",
@@ -906,12 +887,11 @@
       "plugin_path": "plugins/static-image",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.1.9",
-      "ledmatrix_min_version": "2.0.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.1.10",
+      "ledmatrix_min_version": "2.0.0"
     },
     {
       "id": "stock-news",
@@ -934,12 +914,11 @@
       "plugin_path": "plugins/stock-news",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.9.2",
-      "ledmatrix_min_version": "3.4.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "2.9.3",
+      "ledmatrix_min_version": "3.4.0"
     },
     {
       "id": "stocks",
@@ -959,16 +938,15 @@
       "plugin_path": "plugins/ledmatrix-stocks",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "2.11.6",
+      "latest_version": "2.11.7",
       "icon": "fas fa-chart-line",
       "ledmatrix_min_version": "3.4.0",
       "aliases": [
         "ledmatrix-stocks"
-      ],
-      "commit": "1487e7ffb8da79840aed5b295edc2efbd9e36c43"
+      ]
     },
     {
       "id": "text-display",
@@ -988,12 +966,11 @@
       "plugin_path": "plugins/text-display",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.3.4",
-      "ledmatrix_min_version": "3.4.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.3.5",
+      "ledmatrix_min_version": "3.4.0"
     },
     {
       "id": "tide-display",
@@ -1041,13 +1018,12 @@
       "plugin_path": "plugins/ufc-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-21",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.27.6",
+      "latest_version": "1.27.7",
       "icon": "fas fa-fist-raised",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "weather",
@@ -1069,17 +1045,16 @@
       "repo": "https://github.com/ChuckBuilds/ledmatrix-plugins",
       "branch": "main",
       "plugin_path": "plugins/ledmatrix-weather",
-      "latest_version": "2.8.1",
+      "latest_version": "2.8.2",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-10-02",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
       "ledmatrix_min_version": "3.8.0",
       "aliases": [
         "ledmatrix-weather"
-      ],
-      "commit": "886d2038d22a35c962beac0ea261543339cffec9"
+      ]
     },
     {
       "id": "web-ui-info",
@@ -1123,12 +1098,11 @@
       "plugin_path": "plugins/youtube-stats",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-10-02",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.3.3",
-      "ledmatrix_min_version": "3.4.0",
-      "commit": "886d2038d22a35c962beac0ea261543339cffec9"
+      "latest_version": "1.3.4",
+      "ledmatrix_min_version": "3.4.0"
     },
     {
       "id": "ledmatrix-elections",
@@ -1201,10 +1175,9 @@
       "downloads": 0,
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.44.7",
-      "last_updated": "2026-12-22",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
+      "latest_version": "1.44.8",
+      "last_updated": "2026-12-30",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "tidbyt-baseball-scoreboard",
@@ -1247,12 +1220,11 @@
       "plugin_path": "plugins/nrl-scoreboard",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-22",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "",
-      "latest_version": "1.43.7",
-      "ledmatrix_min_version": "3.9.0",
-      "commit": "4f064b9dcd9b7adbe4a5fe9d8d64360ebb43a941"
+      "latest_version": "1.43.8",
+      "ledmatrix_min_version": "3.9.0"
     },
     {
       "id": "jellyfin-now-playing",
@@ -1300,12 +1272,11 @@
       "plugin_path": "plugins/upcoming-media",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": false,
       "screenshot": "",
-      "latest_version": "1.0.1",
-      "ledmatrix_min_version": "3.8.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.0.2",
+      "ledmatrix_min_version": "3.8.0"
     },
     {
       "id": "incoming-packages",
@@ -1327,13 +1298,12 @@
       "plugin_path": "plugins/incoming-packages",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": true,
       "screenshot": "https://raw.githubusercontent.com/ChuckBuilds/ledmatrix-plugins/main/plugins/incoming-packages/assets/screenshot.png",
-      "latest_version": "1.2.1",
+      "latest_version": "1.2.2",
       "icon": "fas fa-box",
-      "ledmatrix_min_version": "3.4.0",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "ledmatrix_min_version": "3.4.0"
     },
     {
       "id": "pomodoro-timer",
@@ -1645,13 +1615,12 @@
       "plugin_path": "plugins/moonraker-klipper",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-11-18",
+      "last_updated": "2026-12-30",
       "verified": false,
       "screenshot": "",
-      "latest_version": "1.7.1",
+      "latest_version": "1.7.2",
       "icon": "fas fa-cube",
-      "ledmatrix_min_version": "2.0.0",
-      "commit": "793a4fe4f1e0327a7df699c7717c1dec40f36420"
+      "ledmatrix_min_version": "2.0.0"
     },
     {
       "id": "chromaclock-wide",
@@ -1670,13 +1639,12 @@
       "plugin_path": "plugins/chromaclock-wide",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-11-18",
+      "last_updated": "2026-12-30",
       "verified": false,
       "screenshot": "",
-      "latest_version": "1.4.0",
+      "latest_version": "1.4.1",
       "icon": "fas fa-clock",
-      "ledmatrix_min_version": "2.0.0",
-      "commit": "d1684f61b28ee308226cd5192e6aa0117e398d5f"
+      "ledmatrix_min_version": "2.0.0"
     },
     {
       "id": "wow-forever",
@@ -1700,12 +1668,11 @@
       "plugin_path": "plugins/wow-forever",
       "stars": 0,
       "downloads": 0,
-      "last_updated": "2026-12-04",
+      "last_updated": "2026-12-30",
       "verified": false,
       "screenshot": "",
-      "latest_version": "1.0.1",
-      "ledmatrix_min_version": "3.8.8",
-      "commit": "d9dd482f8c9912e2fcc7224f520b80e100caf321"
+      "latest_version": "1.0.2",
+      "ledmatrix_min_version": "3.8.8"
     },
     {
       "id": "latest-earthquake",

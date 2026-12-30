@@ -261,7 +261,6 @@ These nine sit at the top level, outside any league block.
 | `game_display_duration` | `15` | Seconds each individual game shows before the next one within the same mode |
 | `update_interval` | `3600` | **Hidden (still declared); has no effect.** The manifest's `update_interval` (60 s) wins in the core scheduler, and live games are polled at `live_update_interval`. |
 | `timezone` | `""` | **Advanced.** IANA timezone for start times, e.g. `America/Chicago`. Blank follows the global LEDMatrix timezone, then the system one |
-
 | `schedule_lookback_days` | `14` | **Advanced.** How far back the recent screens can see |
 | `schedule_lookahead_days` | `7` | **Advanced.** How far ahead the upcoming screens can see |
 | `no_data_interval_seconds` | `300` | **Advanced.** Gap between live checks when nothing is on, backing off the longer it stays quiet |
@@ -283,7 +282,7 @@ Set these inside `mlb`, `milb`, or `ncaa_baseball`.
 
 | Option | Default | What it does |
 |--------|---------|--------------|
-| `enabled` | `true` | Whether this league is fetched and displayed at all |
+| `enabled` | `true` for MLB, `false` for MiLB and NCAA | Whether this league is fetched and displayed at all |
 | `favorite_teams` | `[]` | Team abbreviations, e.g. `["STL", "LAD"]` |
 | `exclude_teams` | `[]` | Teams to always hide, from live *and* finished scores |
 | `sport_ids` | all four | **MiLB only, advanced.** Which levels to fetch: `11` Triple-A, `12` Double-A, `13` High-A, `14` Single-A. Narrow it to the level your affiliate plays at; clearing every box falls back to all four rather than showing nothing |
@@ -341,8 +340,7 @@ care about.
 | `dynamic_duration.enabled` | `false` | **Advanced.** Size a mode's duration from how many games it actually has |
 
 Every league block carries the same two duration groups. `<league>` below stands
-for `mlb`, `milb` or `ncaa_baseball` — the keys and defaults are identical in
-all three.
+for `mlb`, `milb` or `ncaa_baseball`; the keys are the same in all three.
 
 | Option | Default | What it does |
 |--------|---------|--------------|
@@ -840,10 +838,9 @@ advanced settings; leave them alone for the defaults above.
 
 ### Seeing live games more often in the Vegas ticker
 
-By default a live game **takes over** the display: the Vegas ticker stops and
-this scoreboard goes full screen until the game ends. To keep the marquee
-scrolling and still see scores, the settings live in the **core** LEDMatrix
-config rather than in this plugin:
+With Vegas scrolling on, live games stay in the ticker. How often they come round
+is set in the **core** config, not in this plugin's settings. To have a live
+game take over the display full screen instead, set `live_in_ticker` to `false`:
 
 ```json
 {
@@ -929,12 +926,12 @@ full-screen scoreboard, which pins its logos to the panel edges.
 name. If you are unsure of one, enable debug logging — the plugin logs
 `home_abbr` and `away_abbr` for every game it processes.
 
-**MLB.** `ARI` `ATL` `BAL` `BOS` `CHC` `CHW` `CIN` `CLE` `COL` `DET` `HOU`
-`KC` `LAA` `LAD` `MIA` `MIL` `MIN` `NYM` `NYY` `OAK` `PHI` `PIT` `SD` `SEA`
-`SF` `STL` `TB` `TEX` `TOR` `WAS`
+**MLB.** `ARI` `ATH` `ATL` `BAL` `BOS` `CHC` `CHW` `CIN` `CLE` `COL` `DET` `HOU`
+`KC` `LAA` `LAD` `MIA` `MIL` `MIN` `NYM` `NYY` `PHI` `PIT` `SD` `SEA`
+`SF` `STL` `TB` `TEX` `TOR` `WSH`
 
-**NCAA Baseball.** `LSU` `FLA` `VANDY` `ARK` `MISS` `TAMU` `TENN` `UK` `UGA`
-`BAMA` `AUB` `SCAR` `CLEM` `FSU` `MIA` `UNC` `DUKE` `WAKE` `VT` `LOU`, among
+**NCAA Baseball.** `LSU` `FLA` `VAN` `ARK` `MISS` `TA&M` `TENN` `UK` `UGA`
+`ALA` `AUB` `SC` `CLEM` `FSU` `MIA` `UNC` `DUKE` `WAKE` `VT` `LOU`, among
 many others.
 
 **MiLB.** Abbreviations vary by league and level (AAA, AA, A+, A) — for example
@@ -1028,8 +1025,9 @@ same change — see
 
 ### Data source
 
-ESPN's public scoreboard APIs for `baseball/mlb`,
-`baseball/college-baseball` and the MiLB feeds. No API key required.
+ESPN's public scoreboard APIs for `baseball/mlb` and
+`baseball/college-baseball`, and MLB's own API (`statsapi.mlb.com`) for MiLB. No
+API key required.
 
 One wrinkle worth knowing if you are testing: the recent and upcoming managers
 read through the cache, but the live manager calls
