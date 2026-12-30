@@ -258,7 +258,8 @@ else:
 
     # A new core module on HEAD that the table does not know about would be
     # silently treated as always-available.
-    # src/web_interface is the web UI's own code, not a plugin API.
+    # src/web_interface (the web UI) and src/frame_stream (network displays)
+    # are the core's own code, not a plugin API.
     def module_of(f):
         mod = f[:-3].replace("/", ".")
         return mod[: -len(".__init__")] if mod.endswith(".__init__") else mod
@@ -266,7 +267,7 @@ else:
     untracked = sorted(
         f for f in head - trees["3.0.0"]
         if f.endswith(".py") and "/tests/" not in f
-        and not f.startswith("src/web_interface/")
+        and not f.startswith(("src/web_interface/", "src/frame_stream/"))
         # a module that became a package (sports.py -> sports/__init__.py)
         # was importable all along
         and not present(trees["3.0.0"], module_of(f))
