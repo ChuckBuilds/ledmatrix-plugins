@@ -160,6 +160,9 @@ the first fetch has run. `No data` means a fetch ran and returned nothing: the
 network is down, the quota is exhausted or the channel was not found. The log
 says which, once rather than every frame.
 
+**The panel shows `YT: Set Channel`.** No channel is set yet: enter its ID in the
+plugin's tab.
+
 **The panel shows `YT: Update API Key`.** The plugin could not authenticate.
 Confirm the key is correct and unexpired, that **YouTube Data API v3** is
 enabled for the project, and that any key restrictions in the Google Cloud

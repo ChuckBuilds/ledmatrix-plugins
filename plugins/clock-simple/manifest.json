@@ -1,7 +1,7 @@
 {
   "id": "clock-simple",
   "name": "Simple Clock",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "author": "ChuckBuilds",
   "description": "A simple clock display with current time and date",
   "category": "time",
@@ -16,6 +16,12 @@
     "clock-simple"
   ],
   "versions": [
+    {
+      "version": "1.1.6",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "2.0.0",
+      "notes": "README corrected; no change to the plugin itself."
+    },
     {
       "version": "1.1.5",
       "released": "2026-12-04",
@@ -85,7 +91,7 @@
       "ledmatrix_min_version": "2.0.0"
     }
   ],
-  "last_updated": "2026-10-02",
+  "last_updated": "2026-12-30",
   "stars": 0,
   "downloads": 0,
   "verified": true,

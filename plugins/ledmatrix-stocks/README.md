@@ -23,7 +23,7 @@ size from a recorded quote so it reproduces exactly.*
 
 1. Open the LEDMatrix web interface (`http://your-pi-ip:5000`)
 2. Open the **Plugin Manager** tab
-3. Find **Stock Ticker** in the **Plugin Store** section and click
+3. Find **Stock & Crypto Ticker** in the **Plugin Store** section and click
    **Install**
 4. Open the plugin's tab in the second nav row to configure it
 
@@ -137,13 +137,15 @@ the crypto list is only for coin pairs.
 
 ```json
 {
-  "stocks": {
-    "enabled": true,
-    "symbols": ["AAPL", "NVDA", "^GSPC", "^VIX", "GC=F", "CL=F", "BRK-B"]
-  },
-  "crypto": {
-    "enabled": true,
-    "symbols": ["BTC-USD", "ETH-USD"]
+  "ledmatrix-stocks": {
+    "stocks": {
+      "enabled": true,
+      "symbols": ["AAPL", "NVDA", "^GSPC", "^VIX", "GC=F", "CL=F", "BRK-B"]
+    },
+    "crypto": {
+      "enabled": true,
+      "symbols": ["BTC-USD", "ETH-USD"]
+    }
   }
 }
 ```

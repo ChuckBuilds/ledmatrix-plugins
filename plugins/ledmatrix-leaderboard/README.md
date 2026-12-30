@@ -178,7 +178,7 @@ nothing.)
 
 ### `enabled_sports`
 
-Each league takes the same four or five keys.
+Each league takes two to five of these keys.
 
 | Key | Default | Notes |
 |---|---|---|
@@ -293,9 +293,7 @@ service.
 ## Advanced Features
 
 - **Dynamic Duration**: Automatically adjusts display time based on content width
-- **Conference Filtering**: Filter standings by conference or division
 - **NCAA Rankings**: Display college football and basketball rankings
-- **Team Records**: Show detailed win-loss records and statistics
 - **Continuous Loop**: Optionally loop the leaderboard continuously
 
 ## Performance Notes

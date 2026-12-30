@@ -521,9 +521,9 @@ why the keys do not appear in this plugin's source.
 
 ## Vegas ticker: seeing live games more often
 
-By default a live game **takes over** the display. To keep the marquee scrolling
-and still see scores, set this in the **core** config — not in this plugin's
-settings:
+With Vegas scrolling on, live games stay in the ticker. How often they come round
+is set in the **core** config, not in this plugin's settings. To have a live
+game take over the display full screen instead, set `live_in_ticker` to `false`:
 
 ```json
 {
@@ -551,23 +551,24 @@ live but not *whose*.
 
 ## Team abbreviations
 
-**NBA:** `LAL`, `BOS`, `GSW`, `MIL`, `PHI`, `DEN`, `MIA`, `BKN`, `ATL`, `CHA`,
-`NYK`, `IND`, `DET`, `TOR`, `CHI`, `CLE`, `ORL`, `WAS`, `HOU`, `SAS`, `MIN`,
-`POR`, `SAC`, `LAC`, `MEM`, `DAL`, `PHX`, `UTA`, `OKC`, `NOP`.
+**NBA:** `ATL`, `BKN`, `BOS`, `CHA`, `CHI`, `CLE`, `DAL`, `DEN`, `DET`, `GS`,
+`HOU`, `IND`, `LAC`, `LAL`, `MEM`, `MIA`, `MIL`, `MIN`, `NO`, `NY`, `OKC`,
+`ORL`, `PHI`, `PHX`, `POR`, `SA`, `SAC`, `TOR`, `UTAH`, `WSH`.
 
-**WNBA:** `LVA` (Las Vegas Aces), `NYL` (New York Liberty), `CHI` (Chicago Sky),
-`CONN` (Connecticut Sun), `DAL` (Dallas Wings), `ATL` (Atlanta Dream), `IND`
-(Indiana Fever), `MIN` (Minnesota Lynx), `PHX` (Phoenix Mercury), `SEA` (Seattle
-Storm), `WAS` (Washington Mystics), `LAC` (Los Angeles Sparks).
+**WNBA:** `ATL`, `CHI`, `DAL`, `GS`, `HOU`, `IND`, `LA`, `LV`, `MIN`, `NY`,
+`PHX`, `POR`, `SEA`, `TOR`, `WSH`.
 
-**NCAA Men's:** `DUKE`, `UNC`, `KANSAS`, `KENTUCKY`, `UCLA`, `ARIZONA`,
-`GONZAGA`, `BAYLOR`, `VILLANOVA`, `MICHIGAN`, `OHIOST`, `FLORIDA`, `WISCONSIN`,
-`MARYLAND`, `VIRGINIA`, `LOUISVILLE`, `SYRACUSE`, `INDIANA`, `PURDUE`, `IOWA`.
+**NCAA Men's:** `DUKE`, `UNC`, `KU` (Kansas), `UK` (Kentucky), `UCLA`, `ARIZ`
+(Arizona), `GONZ` (Gonzaga), `BAY` (Baylor), `VILL` (Villanova), `MICH`
+(Michigan), `OSU` (Ohio State), `FLA` (Florida), `WIS` (Wisconsin), `MD`
+(Maryland), `UVA` (Virginia), `LOU` (Louisville), `SYR` (Syracuse), `IU`
+(Indiana), `PUR` (Purdue), `IOWA`.
 
-**NCAA Women's:** `UCONN`, `SCAR` (South Carolina), `STAN` (Stanford), `BAYLOR`,
-`LOUISVILLE`, `OREGON`, `MISSST` (Mississippi State), `NDAME` (Notre Dame),
-`DUKE`, `MARYLAND`, `UCLA`, `ARIZONA`, `OREGONST` (Oregon State), `FLORIDA`,
-`TENNESSEE`, `TEXAS`, `OKLAHOMA`, `IOWA`.
+**NCAA Women's:** `CONN` (UConn), `SC` (South Carolina), `STAN` (Stanford), `BAY`
+(Baylor), `LOU` (Louisville), `ORE` (Oregon), `MSST` (Mississippi State), `ND`
+(Notre Dame), `DUKE`, `MD` (Maryland), `UCLA`, `ARIZ` (Arizona), `ORST` (Oregon
+State), `FLA` (Florida), `TENN` (Tennessee), `TEX` (Texas), `OU` (Oklahoma),
+`IOWA`.
 
 To check any team, read `events[].competitions[].competitors[].team.abbreviation`
 from the ESPN scoreboard endpoint for that league.

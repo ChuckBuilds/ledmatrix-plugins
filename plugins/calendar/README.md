@@ -282,9 +282,9 @@ Cycle through many events quickly:
 }
 ```
 
-### Minimal Updates
+### Quicker Updates
 
-Reduce API calls:
+Show changes sooner than the default of once an hour, at the cost of more calls:
 ```json
 {
   "update_interval": 900,

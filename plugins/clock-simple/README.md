@@ -63,7 +63,7 @@ the **Plugin Store** section, and click **Install**.
 restart the display service.
 
 Note that `enabled` defaults to **`false`**, so the clock does nothing until
-you switch it on — unlike most plugins in this repo.
+you switch it on.
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "id": "football-scoreboard",
   "name": "Football Scoreboard",
-  "version": "3.29.5",
+  "version": "3.29.6",
   "update_interval": 60,
   "author": "ChuckBuilds",
   "class_name": "FootballScoreboardPlugin",
@@ -25,6 +25,12 @@
     "ncaa_fb_live"
   ],
   "versions": [
+    {
+      "version": "3.29.6",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "3.9.0",
+      "notes": "README corrected; no change to the plugin itself."
+    },
     {
       "version": "3.29.5",
       "released": "2026-12-22",
@@ -1091,7 +1097,7 @@
       "ledmatrix_min_version": "2.0.0"
     }
   ],
-  "last_updated": "2026-10-05",
+  "last_updated": "2026-12-30",
   "stars": 0,
   "downloads": 0,
   "verified": true,

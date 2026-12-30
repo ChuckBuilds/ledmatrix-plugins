@@ -51,7 +51,7 @@ an HA URL + token and never accesses your email**.
    - `ha_base_url`: your HA URL, e.g. `http://homeassistant.local:8123`
      (use the IP, e.g. `http://192.168.1.50:8123`, if the name doesn't resolve)
    - `ha_token`: the long-lived token from step 4
-6. Enable the plugin and add `incoming_packages` to your display rotation.
+6. Enable the plugin. It joins the display rotation by itself.
 
 The provider **auto-discovers** the Mail and Packages sensors regardless of the
 integration's config-entry name (e.g. `sensor.imap_gmail_com_mail_*`) — no
@@ -66,7 +66,7 @@ Parcel's API is for premium users of the [Parcel](https://parcelapp.net) app.
 1. Generate an API key at [web.parcelapp.net](https://web.parcelapp.net).
 2. In the plugin's settings set `provider` to `parcel` and paste the key into
    `parcel_api_key`.
-3. Enable the plugin and add `incoming_packages` to your display rotation.
+3. Enable the plugin. It joins the display rotation by itself.
 
 Things to know:
 

@@ -176,7 +176,7 @@ its own schedule; drawing only ever reads what was fetched.
 
 The plugin can fetch from:
 
-1. **Stock-Specific Feeds**: News APIs for individual stocks (requires API keys in practice)
+1. **Stock-Specific Feeds**: Yahoo Finance's RSS feed for each symbol; no API key needed
 2. **Financial RSS Feeds**: General financial news RSS feeds
 3. **Custom URLs**: User-defined RSS feed URLs
 
@@ -186,10 +186,9 @@ This plugin requires the main LEDMatrix installation and uses the cache manager 
 
 ## Installation
 
-1. Copy this plugin directory to your `ledmatrix-plugins/plugins/` folder
-2. Ensure the plugin is enabled in your LEDMatrix configuration
-3. Configure your stock symbols and RSS feeds
-4. Restart LEDMatrix to load the new plugin
+1. In the LEDMatrix web interface, open **Plugin Manager** and install it from the
+   **Plugin Store**
+2. Switch it on, and add your stock symbols and RSS feeds in its own tab
 
 ## Troubleshooting
 
@@ -218,8 +217,6 @@ This plugin requires the main LEDMatrix installation and uses the cache manager 
 Popular financial RSS feeds you can add:
 
 - **MarketWatch**: `https://feeds.marketwatch.com/marketwatch/marketpulse/`
-- **Yahoo Finance**: `https://feeds.finance.yahoo.com/rss/2.0/headline`
-- **Reuters Business**: `https://feeds.reuters.com/reuters/businessNews`
 - **CNBC**: `https://www.cnbc.com/id/100003114/device/rss/rss.html`
 - **Bloomberg**: `https://feeds.bloomberg.com/markets/news.rss`
 

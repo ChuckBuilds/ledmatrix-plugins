@@ -292,10 +292,9 @@ Nudge any element in pixels. All default to `0`, all live under
 
 ## Vegas ticker: seeing live fights more often
 
-By default a live fight **takes over** the display: the Vegas ticker stops and
-this scoreboard shows full screen until the fight ends. To keep the marquee
-scrolling and still see results, set this in the **core** config — not in this
-plugin's settings:
+With Vegas scrolling on, live fights stay in the ticker. How often they come round
+is set in the **core** config, not in this plugin's settings. To have a live
+fight take over the display full screen instead, set `live_in_ticker` to `false`:
 
 ```json
 {

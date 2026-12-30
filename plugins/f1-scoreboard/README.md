@@ -218,7 +218,7 @@ used as written or scaled to the panel:
 | `customization.header_text.font_size` | `8` | Size in pixels (4–16; TTF fonts only). |
 | `customization.position_text.font_size` | `8` | Size in pixels (4–16; TTF fonts only). |
 | `customization.detail_text.font_size` | `6` | Size in pixels (4–16; TTF fonts only). |
-| `customization.small_text.font_size` | `6` | Size in pixels (4–16; TTF fonts only). |
+| `customization.small_text.font_size` | `6` | Size in pixels (4–12; TTF fonts only). |
 
 ### Driver and team codes
 
@@ -251,9 +251,8 @@ Set `favorite_team` to one of these constructor IDs:
 
 ### What the modes look like
 
-The two standings modes need no session data, so they are pictured here. The
-other six — recent races, upcoming, qualifying, practice, sprint and calendar
-— need a live race weekend to have anything to show.
+The two standings modes are pictured here. The others show the latest results
+available, or the next sessions, also between race weekends.
 
 ![Driver and constructor standings](../../docs/assets/f1-scoreboard/standings-modes.png)
 

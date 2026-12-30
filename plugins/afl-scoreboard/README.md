@@ -237,10 +237,9 @@ The live screen has its own selection:
 
 ### Seeing live games more often in the Vegas ticker
 
-By default a live game **takes over** the display: the Vegas ticker stops and
-this scoreboard goes full screen until the game ends. If you would rather keep
-the marquee scrolling and still see scores, the relevant settings live in the
-**core** LEDMatrix config rather than in this plugin:
+With Vegas scrolling on, live games stay in the ticker. How often they come round
+is set in the **core** config, not in this plugin's settings. To have a live
+game take over the display full screen instead, set `live_in_ticker` to `false`:
 
 ```json
 {
