@@ -44,8 +44,8 @@ the complete minimal implementation this page describes.
 
 ## The constructor
 
-The core loader instantiates every plugin with the **same 5-argument positional
-signature**:
+The core loader passes these five arguments **by name**, so keep the names exactly
+as they are:
 
 ```python
 def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
@@ -76,10 +76,12 @@ cannot be instantiated); the rest have working base implementations.
 
 ### `update(self)` — fetch and prepare, don't touch the display
 
-Called on the interval you set via the `update_interval` config key. This is the
+Called on the interval from `get_update_interval()` if you override it, else the
+manifest's `update_interval`, else the `update_interval` setting. The manifest value
+beats the user's setting, so leave it out of the manifest if people can change it. This is the
 **only** place you should hit the network or do expensive work. Store results on
 `self` for `display()` to render. Cache network responses through
-`self.cache_manager` (see [topic 2](./02-core-api.md#cache-manager)) so a restart
+`self.cache_manager` (see [topic 2](./02-core-api.md#selfcache_manager)) so a restart
 or a second plugin doesn't re-hit the API.
 
 "Don't draw here" means **don't touch `self.display_manager`** — don't paste into
@@ -92,12 +94,19 @@ below.
 
 ```python
 def update(self):
-    data = self.cache_manager.get(f"{self.plugin_id}:feed", max_age=self.update_interval)
+    key = f"{self.plugin_id}:feed"
+    data = self.cache_manager.get(key, max_age=self.update_interval)
     if data is None:
-        data = self._fetch_from_api()
-        self.cache_manager.set(f"{self.plugin_id}:feed", data, ttl=self.update_interval)
+        data = self._fetch_from_api()           # None when it fails
+        if data is not None:
+            self.cache_manager.set(key, data)   # no ttl, see below
+        else:
+            data = self.cache_manager.get(key, max_age=86400)
     self.latest = data
 ```
+
+Store without `ttl=`: an entry with one is gone when it runs out, so there is no old
+data to show when a fetch fails.
 
 ### `display(self, force_clear=False)` — draw, then push
 
@@ -108,21 +117,25 @@ more often than `update()`.
 
 ```python
 def display(self, force_clear=False):
+    if not self.message:
+        return False                     # nothing to show: skip this turn
     if force_clear:
         self.display_manager.clear()
     w, h = self.display_manager.width, self.display_manager.height
-    # x is the left edge unless centered=True; y is the top of the text
-    self.display_manager.draw_text(self.message, x=w // 2, y=h // 2,
-                                   color=self.color, font=self.bdf_font, centered=True)
+    self.display_manager.draw.rectangle((0, 0, w - 1, h - 1), fill=(0, 0, 0))
+    self.draw_fit(self.message, self.layout.bounds.inset(1), color=self.color)
     self.display_manager.update_display()
+    return True
 ```
+
+Return `False` when there is nothing to show. Anything else, `None` included, counts
+as shown and holds the panel for the whole turn.
 
 > **Multi-mode / scoreboard variant.** Plugins that expose several screens
 > (the sports scoreboards, elections, flights, …) use a wider signature that
 > returns a bool and accepts the active mode:
 > `def display(self, display_mode=None, force_clear=False) -> bool`. The core
-> passes `force_clear` positionally and `display_mode` as an optional keyword.
-> Returning `False` lets some plugins signal "nothing to show, skip me." See
+> passes both by name, and `display_mode` only if your signature has it. See
 > [`plugins/hockey-scoreboard/manager.py`](../../plugins/hockey-scoreboard/manager.py).
 
 ### Pre-rendering expensive frames
@@ -189,8 +202,8 @@ def validate_config(self):
 ### `get_info(self)` and `cleanup(self)`
 
 `get_info` returns a dict the web UI displays — extend the base's dict rather
-than replacing it. `cleanup` runs when the plugin unloads (config change,
-disable, shutdown); release timers, threads, file handles, then call
+than replacing it. `cleanup` runs when the plugin unloads (disable,
+update, shutdown), not when settings change: a save calls `on_config_change`; release timers, threads, file handles, then call
 `super().cleanup()`.
 
 ## Optional hooks
@@ -203,38 +216,42 @@ of them; a plugin participates in a feature only by defining the relevant hook.
 
 ## Minimal skeleton
 
+The best start is the [starter template](../../.claude/skills/ledmatrix-plugin/template/),
+filled in by a script (see [CONTRIBUTING.md](../../CONTRIBUTING.md#adding-a-new-plugin)).
+The smallest plugin that follows the rules:
+
 ```python
 from src.plugin_system.base_plugin import BasePlugin
-import time
+
 
 class MyPlugin(BasePlugin):
     def __init__(self, plugin_id, config, display_manager, cache_manager, plugin_manager):
         super().__init__(plugin_id, config, display_manager, cache_manager, plugin_manager)
-        self.message = config.get("message", "Hello, World!")
-        self.color = tuple(config.get("color", [255, 255, 255]))
-        self.last = None
+        self._load_config()
+
+    def _load_config(self):
+        # Every setting is read here, so a save in the web UI applies them all.
+        self.message = str(self.config.get("message", "Hello, World!"))
+        self.color = tuple(self.config.get("color", [255, 255, 255]))
+
+    def on_config_change(self, new_config):
+        super().on_config_change(new_config)
+        self._load_config()
 
     def update(self):
-        self.last = time.time()
+        pass  # fetch data here, never in display()
 
     def display(self, force_clear=False):
+        if not self.message:
+            return False  # nothing to show: skip this turn
         if force_clear:
             self.display_manager.clear()
         w, h = self.display_manager.width, self.display_manager.height
-        self.display_manager.draw_text(self.message, x=w // 2, y=h // 2,
-                                       color=self.color, centered=True)
+        # Erase the last frame; clear() blanks the panel and can flicker.
+        self.display_manager.draw.rectangle((0, 0, w - 1, h - 1), fill=(0, 0, 0))
+        self.draw_fit(self.message, self.layout.bounds.inset(1), color=self.color)
         self.display_manager.update_display()
-
-    def validate_config(self):
-        return super().validate_config()
-
-    def get_info(self):
-        info = super().get_info()
-        info["message"] = self.message
-        return info
-
-    def cleanup(self):
-        super().cleanup()
+        return True
 ```
 
 **Next:** [The core API surface →](./02-core-api.md)

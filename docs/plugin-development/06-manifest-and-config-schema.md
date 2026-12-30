@@ -44,7 +44,8 @@ Not in the schema's `required` list, but needed in practice:
 | `config_schema` | Path to the schema file (the string `"config_schema.json"`) |
 | `icon`, `homepage`, `license` | Store display / links |
 | `verified`, `stars`, `downloads`, `screenshot` | Store display fields |
-| `update_interval`, `default_duration` | Default timing hints |
+| `default_duration` | Default seconds on screen |
+| `update_interval` | Seconds between updates. **It beats the user's `update_interval` setting**, so leave it out if there is such a setting |
 
 ### The `versions[]` changelog
 

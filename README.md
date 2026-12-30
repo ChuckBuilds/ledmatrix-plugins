@@ -220,7 +220,7 @@ LEDMatrix is open to community plugin contributions! The following plugins were 
 ### Third-party plugins in the registry
 
 The plugin store also aggregates plugins hosted in their own repositories. These
-carry a **Custom** badge in the web UI and are installed the same way. They live
+are installed the same way, but have no **Verified** badge in the web UI. They live
 outside this monorepo, so review their source before installing.
 
 | Plugin | Author | Repository |
@@ -299,7 +299,7 @@ LEDMatrix supports installing plugins from any GitHub repository, not just this 
 
 ### Important Notes
 
-- 3rd party plugins show a **Custom** badge in the web UI
+- Plugins from a repository you added yourself show a **Custom** badge; official ones show **Verified**
 - Review plugin code before installing from untrusted sources
 - Manual updates required unless the repository is saved
 
@@ -397,7 +397,7 @@ See the [manifest schema](https://github.com/ChuckBuilds/LEDMatrix/blob/main/sch
    anatomy, the core API, advanced features (live priority, dynamic duration,
    high-FPS scrolling, Vegas mode), styling/skins, adaptive layout, and the
    testing/CI workflow
-2. Start with the [Hello World plugin](./plugins/hello-world/) as a template
+2. Create your plugin from the [starter template](./CONTRIBUTING.md#adding-a-new-plugin)
 3. Test without hardware: run the LEDMatrix dev preview server
    (`python3 scripts/dev_server.py` from the LEDMatrix repo, then open
    `http://localhost:5001`) — see
@@ -409,7 +409,8 @@ See the [manifest schema](https://github.com/ChuckBuilds/LEDMatrix/blob/main/sch
 
 To add your plugin to the official registry:
 
-1. Open an issue on this repository or reach out on [Discord](https://discord.gg/RdrC37rEag)
+1. Open a pull request, or an issue if the plugin stays in its own repository (see
+   [SUBMISSION.md](./SUBMISSION.md)). Questions: [Discord](https://discord.gg/RdrC37rEag)
 2. Include: repository URL, description, screenshots/video
 3. After review, your plugin will be added to the registry
 
