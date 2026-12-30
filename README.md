@@ -349,10 +349,22 @@ python update_registry.py --dry-run # Preview changes
 
 ## 3rd Party Plugin Development
 
-### Start with Claude Code
+### Let an AI assistant write it
 
-Describe the plugin you want and let [Claude Code](https://claude.com/claude-code)
-build it from our tested starter template. Install the skill once:
+You don't need to know Python. Pick the row that fits you:
+
+| You use | Do this |
+|---|---|
+| A chat (ChatGPT, Claude, Gemini, …) | Paste in [`docs/LLM_PLUGIN_GUIDE.md`](./docs/LLM_PLUGIN_GUIDE.md), then say what you want: "Make a plugin that shows how many days are left until my holiday, on a 128x32 panel." |
+| Claude Code | Install the skill below, then ask |
+| Codex, Cursor, Gemini CLI or another coding assistant | Open it in a clone of this repository: "Read AGENTS.md, then make a LEDMatrix plugin that shows …. My panel is 128x32. Run the check and show me the picture." |
+
+When something is wrong, tell the assistant what the panel shows and what you
+expected, and paste the lines from the **Logs** tab that name the plugin. Leave out
+keys and passwords. A plugin has full access to the device it runs on, so only
+install code you trust.
+
+**Claude Code.** Install the skill once:
 
 ```text
 /plugin install ledmatrix-plugin-dev --marketplace ChuckBuilds/ledmatrix-plugins

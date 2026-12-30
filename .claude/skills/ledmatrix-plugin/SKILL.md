@@ -36,7 +36,7 @@ requirements. No Pi or panel is needed.
 ```bash
 git clone https://github.com/ChuckBuilds/LEDMatrix.git
 cd LEDMatrix
-python3 -m venv .venv      # Python 3.11 to 3.13
+python3 -m venv .venv      # Python 3.11 to 3.13; with uv: uv venv --seed -p 3.13 .venv
 .venv/bin/pip install -r requirements.txt -r requirements-emulator.txt -r requirements-test.txt
 ```
 
@@ -70,7 +70,14 @@ Work through the files together. A setting or field usually touches all of them.
 | `test_*.py` | Keep each behaviour tested; change the sample data |
 | `README.md`, `manifest.json` | Settings table, tags, category |
 
-Remove what the plugin does not use. A clock needs no `APIHelper` or cache.
+Remove what the plugin does not use. One that fetches nothing, such as a clock or a
+countdown, needs none of these; `update()` stays, with only `pass` in it:
+
+- `manager.py`: `APIHelper`, `self.data`, `_cache_key`, `_fetch`,
+  `get_update_interval` and the constants at the top that only they use
+- `config_schema.json`: `update_interval`, also in `x-propertyOrder`
+- `test/fixtures/` and the `mock_data` line in `test/harness.json`
+- the tests about fetching, failed fetches and the cache
 
 Read [references/recipes.md](references/recipes.md) before adding scrolling,
 animation, several screens, images, API keys, time zones, alerts that take over
@@ -113,7 +120,9 @@ contact sheet. **Open that image every time.** The check cannot see cramped,
 ugly or cut-off text. Look for:
 
 - text shortened with "…", or touching the edge or its neighbour
-- small content in the middle of a large panel
+- small content in the middle of a large panel. "fill: extent" in the output says how
+  much of the width and height is used. For taller numbers put bigger steps first:
+  `(FontStep("press_start", 64), FontStep("press_start", 48)) + LADDER_ARCADE`
 - dim colors, thin detail, or more words than anyone can read in a few seconds
 
 Try awkward data too: the longest name, a huge number, zero, a missing field.
@@ -123,7 +132,9 @@ The fixture hides the network, so also run the real thing once:
 cd CORE && PY scripts/render_plugin.py --plugin surf-report --plugin-dir PARENT --output FILE.png
 ```
 
-`render_plugin.py` ignores the fixture and fetches for real. To let the person
+`render_plugin.py` ignores the fixture and fetches for real. Pass settings with
+`--config '{"key": "value"}'`. A black picture means `display()` drew nothing, usually
+because a setting is empty or the fetch failed. To let the person
 play with the settings, run `PY scripts/dev_server.py` in `CORE` after linking
 the plugin with `scripts/dev/dev_plugin_setup.sh link surf-report PATH`, then
 open http://localhost:5001.
