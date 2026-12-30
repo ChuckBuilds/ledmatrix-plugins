@@ -76,7 +76,8 @@ def _collect_live_modes(registered, plugin):
         return live
 
     class _Controller:
-        pass
+        def _hidden_plugins(self):  # core 3.10.0: plugins their schedule hides
+            return frozenset()
 
     ctrl = _Controller()
     ctrl.plugin_modes = plugin_modes
